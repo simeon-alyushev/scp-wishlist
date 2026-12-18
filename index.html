@@ -163,6 +163,7 @@ body:not(.inmain) #chatbtn{display:none!important}
 .msg .q{cursor:pointer;text-decoration:underline dotted}#qt{cursor:pointer}
 html.lw .ctabs .a,html.lw #chatbtn i{color:#fff!important}html.lw .ctabs .a i{background:#fff;color:#000}
 html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{border:2px solid var(--r);box-sizing:border-box}
+#bar button.cur{border-color:var(--r);color:var(--r)}#ideabox details{margin:10px 0}#ideabox summary{cursor:pointer;font-size:18px}#ideabox details[id]{scroll-margin-top:64px}#ideabox li{margin:.3em 0}#ideabox li small{color:var(--m)}
 </style>
 </head>
 <body class="crt">
@@ -175,7 +176,7 @@ html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{bord
 <label>C.A.S.S.I.E.<b id="vcv"></b><input type="range" id="vc" min="0" max="100"></label>
 <label>Effects (beeps)<b id="vfv"></b><input type="range" id="vf" min="0" max="100"></label>
 <div class="tools"><button id="mall" type="button">Mute all</button><button id="sndr" type="button">Reset</button><button id="sndx" type="button">Close</button></div></div>
-<div id="bar"><span id="who"></span><button id="back"><b class="f">← Back</b><b class="s">←</b></button><button id="hubbtn"><b class="f">Wishlists</b><b class="s">Lists</b></button><button id="bug"><b class="f">Report a bug</b><b class="s">Bug</b></button><button id="out">Logout</button></div>
+<div id="bar"><span id="who"></span><button id="back"><b class="f">← Back</b><b class="s">←</b></button><button id="hubbtn" data-go="/lists"><b class="f">Wishlists</b><b class="s">Lists</b></button><button id="navideas" data-go="/ideas"><b class="f">Gift ideas</b><b class="s">Ideas</b></button><button id="navabout" data-go="/about"><b class="f">About</b><b class="s">Info</b></button><button id="navlogin" data-go="/login"><b class="f">Log in</b><b class="s">Log in</b></button><button id="bug"><b class="f">Report a bug</b><b class="s">Bug</b></button><button id="out">Logout</button></div>
 
 <div id="auth" class="scr"><div class="box auth">
 <h2>Identification</h2>
@@ -195,6 +196,10 @@ html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{bord
 </div></div>
 
 <div id="hub" class="scr"><div class="tools"><h2 style="margin:.3em 0">Wishlists</h2><button id="hubadm" style="display:none">Admin panel</button></div><p style="color:var(--m)">Pick a wishlist. Everyone can create their own.</p><div id="hubnote" class="err"></div><div class="wlg" id="hubg"></div></div>
+
+<div id="ideas" class="scr"><h2>Gift ideas</h2><p style="color:var(--m)">Open to everyone, no login needed. Pick a section or jump straight to it with its own link.</p><div class="tools" id="ideanav"></div><div id="ideabox"></div><div class="box" style="margin-top:18px"><b>Want real wishlists?</b><p style="color:var(--m);margin:.4em 0 .8em">Log in to see lists, reserve gifts and chip in.</p><button data-go="/lists">Open wishlists</button></div></div>
+
+<div id="about" class="scr"><h2>About</h2><div class="box"><p>A wishlist where everyone can build their own list, see what is needed most and reserve or chip in for a gift without spoiling the surprise.</p><p style="color:var(--m)">Public sections: Gift ideas and About. Wishlists, events and chat need a login.</p><div class="tools"><button data-go="/ideas">Gift ideas</button><button data-go="/lists">Wishlists</button></div></div></div>
 
 <div id="holiday" class="scr"><h2>Select event</h2><div class="hol">
 <button data-h="Birthday">Birthday<small data-cd="Birthday"></small></button><button data-h="Boys' Day">Boys' Day<small data-cd="Boys' Day"></small></button><button data-h="New Year">New Year<small data-cd="New Year"></small></button></div></div>
@@ -350,13 +355,48 @@ function ann(){if(annOn)return;annOn=true;
 
 /* screens */
 let scr="start";
-const show=id=>{scr=id;if(chatOpen)closeChat();document.body.classList.toggle("inmain",id==="main");if(id!=="main"){unread.l=0;badge()}setTimeout(()=>{try{alignMute()}catch{}},0);sfx.open();document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("bar").classList.toggle("on",id!=="auth");if(id!=="main"){applyLook(null);$("plus").style.display="none"}scrollTo(0,0)};
+const show=id=>{scr=id;if(chatOpen)closeChat();document.body.classList.toggle("inmain",id==="main");if(id!=="main"){unread.l=0;badge()}setTimeout(()=>{try{alignMute()}catch{}},0);sfx.open();document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("bar").classList.toggle("on",id!=="auth");if(id!=="main"){applyLook(null);$("plus").style.display="none"}scrollTo(0,0);try{setHash(id)}catch{}};
 
 /* navigation: Back button, browser back, return to START */
-function showStart(){scr="start";document.body.classList.remove("inmain");started=false;skipped=false;$("pre").textContent="";$("con").classList.remove("on","off");document.querySelectorAll(".scr").forEach(x=>x.classList.remove("on"));$("bar").classList.remove("on");applyLook(null);$("plus").style.display="none";$("start").classList.add("on");sfx.open();scrollTo(0,0)}
-function goBack(){if(chatOpen){closeChat();return true}const t=({main:()=>cur&&cur.id==="main"?show("holiday"):toHub(),holiday:()=>toHub(),hub:()=>LM!=="0"?showStart():show("budget"),budget:()=>showStart(),auth:()=>showStart()})[scr];if(t){t();return true}return false}
+function showStart(){scr="start";try{setHash("start")}catch{}document.body.classList.remove("inmain");started=false;skipped=false;$("pre").textContent="";$("con").classList.remove("on","off");document.querySelectorAll(".scr").forEach(x=>x.classList.remove("on"));$("bar").classList.remove("on");applyLook(null);$("plus").style.display="none";$("start").classList.add("on");sfx.open();scrollTo(0,0)}
+function goBack(){if(chatOpen){closeChat();return true}const t=({main:()=>cur&&cur.id==="main"?show("holiday"):toHub(),holiday:()=>toHub(),hub:()=>LM!=="0"?showStart():show("budget"),budget:()=>showStart(),auth:()=>showStart(),ideas:()=>me()?toHub():showStart(),about:()=>me()?toHub():showStart()})[scr];if(t){t();return true}return false}
 $("back").onclick=goBack;$("aback").onclick=goBack;
 try{history.replaceState({a:1},"");history.pushState({b:1},"");addEventListener("popstate",()=>{if(scr!=="start"&&scr!=="con"){goBack();history.pushState({b:1},"")}else history.back()})}catch{}
+
+/* ===== routing: every section has its own link (#/path) ===== */
+let pendingR=null,curSec="";
+const GIFT_SECTIONS=[
+{k:"desk",n:"Desk & workspace",i:[["Desk mat","40-120 zł"],["Monitor light bar","100-250 zł"],["Cable organiser set","20-60 zł"],["Laptop / monitor stand","60-200 zł"]]},
+{k:"gaming",n:"Gaming",i:[["Mouse pad / mouse","50-300 zł"],["Headset","150-500 zł"],["Controller","150-350 zł"],["Game gift card","50-200 zł"]]},
+{k:"tech",n:"Tech & smart home",i:[["Smart plug","30-80 zł"],["Motion sensor","40-120 zł"],["Bluetooth speaker","100-400 zł"],["USB hub / charger","50-200 zł"]]},
+{k:"books",n:"Books & learning",i:[["Programming book","60-180 zł"],["Notebook + pens","30-100 zł"],["Online course","50-300 zł"]]},
+{k:"small",n:"Small gifts (under 50 zł)",i:[["Keychain / sticker pack","10-30 zł"],["Candle or tea set","20-50 zł"],["Snack box","20-50 zł"]]},
+{k:"exp",n:"Experiences",i:[["Cinema or escape room","40-120 zł"],["Concert ticket","80-300 zł"],["Day trip","50-200 zł"]]}
+];
+const ROUTE_OF={start:"/",ideas:"/ideas",about:"/about",auth:"/login",hub:"/lists",holiday:"/events",budget:"/budget"};
+function setHash(id){let p=ROUTE_OF[id];if(id==="main"&&cur)p="/list/"+cur.id;if(id==="ideas"&&curSec)p="/ideas/"+curSec;if(!p)return;
+ if(location.hash!=="#"+p)history.replaceState(history.state,"","#"+p);
+ const a=p.split("/")[1]||"";document.querySelectorAll("#bar [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go.split("/")[1]===(a==="list"?"lists":a)));
+ const nl=$("navlogin");if(nl)nl.style.display=me()?"none":""}
+function openSec(k){const d=$("sec-"+k);if(!d)return;d.open=true;d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
+function buildIdeas(){$("ideanav").innerHTML=GIFT_SECTIONS.map(s=>'<button type="button" data-go="/ideas/'+s.k+'">'+s.n+'</button>').join("");
+ $("ideabox").innerHTML=GIFT_SECTIONS.map(s=>'<details class="box" id="sec-'+s.k+'"><summary>'+s.n+'</summary><ul>'+s.i.map(x=>'<li>'+x[0]+' <small>approx. '+x[1]+'</small></li>').join("")+'</ul></details>').join("")}
+function go(p){const [a,b]=String(p).replace(/^#?\/*/,"").split("/");
+ const leave=()=>{$("start").classList.remove("on");$("con").classList.remove("on")};
+ if(!a){showStart();return}
+ if(a==="ideas"||a==="about"){leave();curSec=a==="ideas"&&b?b:"";show(a);if(curSec)openSec(curSec);return}
+ if(a==="login"){if(me()){go("/lists");return}leave();show("auth");return}
+ if(!me()){pendingR="/"+[a,b].filter(Boolean).join("/");leave();show("auth");return}
+ if(a==="events")show("holiday");
+ else if(a==="budget")show("budget");
+ else if(a==="list"&&b){let t=0;const iv=setInterval(()=>{if(getWl(b)){clearInterval(iv);openWl(b)}else if(++t>30){clearInterval(iv);toHub()}},200)}
+ else toHub()}
+setTimeout(()=>{buildIdeas();
+ document.querySelectorAll("[data-go]").forEach(b=>{b.onclick=e=>{e.preventDefault();go(b.dataset.go)}});
+ $("ideanav").addEventListener("click",()=>{});
+ addEventListener("hashchange",()=>{const h=location.hash.replace(/^#/,"");if(h)go(h)});
+ const h=location.hash.replace(/^#/,"");if(h&&h!=="/")go(h)},60);
+
 
 /* intro */
 const lines=["BIOS v2.04 ........ OK","MEMORY CHECK ........ 65536 KB OK","MOUNTING /SECTOR/GIFTS ...","CONNECTING TO FACILITY NETWORK ...","> LINK ESTABLISHED","LOADING WISHLIST DATABASE ... DONE","","C.A.S.S.I.E. ONLINE","> STANDBY"];
@@ -383,7 +423,7 @@ $("asub").onclick=async()=>{const l=$("lg").value.trim().toLowerCase(),p=$("pw")
 $("out").onclick=async()=>{allPledges=[];users=[];gifts=[];msgs=[];allGifts=[];allMsgs=[];wls=[];cur=null;seenAll=null;seen=null;seenL=null;seenG=null;unread={l:0,g:0};badge();loaded=false;say("goodbye","Facility lockdown terminated, personnel.");unsubs.forEach(u=>u());unsubs=[];await signOut(auth);budget=null;show("auth")};
 
 /* flow */
-function afterLogin(isNew){setDoc(doc(db,"users",me().uid),{name:name(),last:serverTimestamp(),...(isNew?{created:serverTimestamp()}:{})},{merge:true}).catch(()=>{});$("who").textContent=name()+(isAdmin()?" [ADMIN]":"");startData();if(LM!=="0"){budget=null;toHub()}else show("budget")}
+function afterLogin(isNew){setDoc(doc(db,"users",me().uid),{name:name(),last:serverTimestamp(),...(isNew?{created:serverTimestamp()}:{})},{merge:true}).catch(()=>{});$("who").textContent=name()+(isAdmin()?" [ADMIN]":"");startData();if(LM!=="0"){budget=null;toHub()}else show("budget");if(pendingR){const p=pendingR;pendingR=null;setTimeout(()=>go(p),350)}}
 $("bok").onclick=()=>{budget=parseFloat($("bv").value)||null;toHub()};$("bskip").onclick=()=>{budget=null;toHub()};
 document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hol=b.dataset.h;say("event_selected","Enter zone.",sfx.ok);enterMain()});
 $("chg").onclick=()=>{say("change_event","Enter zone.");$("plus").style.display="none";show("holiday")};
