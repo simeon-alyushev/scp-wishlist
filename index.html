@@ -165,7 +165,7 @@ html.lw .ctabs .a,html.lw #chatbtn i{color:#fff!important}html.lw .ctabs .a i{ba
 html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{border:2px solid var(--r);box-sizing:border-box}
 #bar button.cur,#secs button.cur{border-color:var(--r);color:var(--r)}
 #secs{margin-top:10px;overflow-x:auto;flex-wrap:nowrap!important;gap:6px;padding-bottom:4px}#secs button{flex:0 0 auto;white-space:nowrap}#secs small{color:var(--m)}
-body.demo #chatbtn,body.demo #plus,body.demo #mside{display:none!important}
+body.demo #chatbtn,body.demo #plus,body.demo #mside,body.guest #chatbtn,body.guest #plus,body.guest #mside,body.guest #bug,body.guest #cbtn,body.guest #fxbtn,body.guest #admbtn,body.guest #seed,body.guest .wl:has(#wlnew){display:none!important}
 html #bar.on{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;padding:8px 12px!important}
 html #bar.on>button{flex:0 0 auto!important;width:auto!important;height:auto!important;min-height:38px!important;padding:6px 14px!important;font-size:14px!important;white-space:nowrap;margin:0!important;display:inline-flex;align-items:center;justify-content:center}
 html #bar #back,html #bar #hubbtn,html #bar #navdemo,html #bar #navabout,html #bar #navlogin{order:1}
@@ -199,7 +199,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 <input id="lg" placeholder="Login" autocomplete="username" autocapitalize="none">
 <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
 <div class="err" id="aerr"></div>
-<button id="asub" style="width:100%">Enter</button><button id="aback" style="width:100%;border-color:var(--rd)">← Back</button>
+<button id="asub" style="width:100%">Enter</button><button id="aguest" style="width:100%">Continue without account (view only)</button><button id="aback" style="width:100%;border-color:var(--rd)">← Back</button>
 <p style="color:var(--m);font-size:14px">Do not use your real password. Login: 3-20 letters, digits or _. Password: 6+ characters.</p>
 </div></div>
 
@@ -212,7 +212,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 
 <div id="hub" class="scr"><div class="tools"><h2 style="margin:.3em 0">Wishlists</h2><button id="hubadm" style="display:none">Admin panel</button></div><p style="color:var(--m)">Pick a wishlist. Everyone can create their own.</p><div id="hubnote" class="err"></div><div class="wlg" id="hubg"></div></div>
 
-<div id="about" class="scr"><h2>About</h2><div class="box"><p>A wishlist where everyone can build their own list, split it into sections (pages), see what is needed most and reserve or chip in for a gift without spoiling the surprise.</p><p style="color:var(--m)">Registering takes a login and a password only, no email. Want to look around first? Open the preview.</p><div class="tools"><button data-go="/demo">Preview (no account)</button><button data-go="/login">Log in / Register</button></div></div></div>
+<div id="about" class="scr"><h2>About</h2><div class="box"><p>A wishlist where everyone can build their own list, split it into sections (pages), see what is needed most and reserve or chip in for a gift without spoiling the surprise.</p><p style="color:var(--m)">Registering takes a login and a password only, no email. Want to look around first? Open the preview.</p><div class="tools"><button id="aguest2">Continue without account (view only)</button><button data-go="/demo">Preview (sample data)</button><button data-go="/login">Log in / Register</button></div></div></div>
 
 <div id="holiday" class="scr"><h2>Select event</h2><div class="hol">
 <button data-h="Birthday">Birthday<small data-cd="Birthday"></small></button><button data-h="Boys' Day">Boys' Day<small data-cd="Boys' Day"></small></button><button data-h="New Year">New Year<small data-cd="New Year"></small></button></div></div>
@@ -280,7 +280,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,addDoc,setDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyDp1XT1znUwjkNllYvcimihJUIZ4fnPsZM",authDomain:"scp-wishlist.firebaseapp.com",projectId:"scp-wishlist",storageBucket:"scp-wishlist.firebasestorage.app",messagingSenderId:"155539421278",appId:"1:155539421278:web:3ce17fab66de7a493b9ccf"});
@@ -288,7 +288,7 @@ const auth=getAuth(app),db=getFirestore(app);
 const ADMIN="simeon_alyushev",MAIL="simeon.alyushev@gmail.com",DOM="@wishlist.app";
 const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let allPledges=[],users=[],allGifts=[],allMsgs=[],wls=[],cur=null,seenAll=null,wlErr="",loaded=false,muted=false,gifts=[],msgs=[],hol="",budget=null,quote="",editId=null,mode="login",unsubs=[];
-const cssUrl=u=>String(u).replace(/["'()\s<>]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase()).replace(/&/g,"&amp;"),me=()=>auth.currentUser,name=()=>me()?.email.split("@")[0],isAdmin=()=>name()===ADMIN,isOwner=()=>!!cur&&cur.ownerName===name(),canEd=()=>isAdmin()||isOwner(),inCur=g=>!!cur&&(g.wl||"main")===cur.id,inChat=m=>!!cur&&((m.wl||"main")===cur.id||m.wl==="*");
+const cssUrl=u=>String(u).replace(/["'()\s<>]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase()).replace(/&/g,"&amp;"),me=()=>auth.currentUser,name=()=>me()?.email?.split("@")[0],isAdmin=()=>name()===ADMIN,isOwner=()=>!!cur&&cur.ownerName===name(),canEd=()=>isAdmin()||isOwner(),inCur=g=>!!cur&&(g.wl||"main")===cur.id,inChat=m=>!!cur&&((m.wl||"main")===cur.id||m.wl==="*");
 
 /* sound: everything goes through ONE AudioContext (music / CASSIE / effects have their own volume), so beeps can never cut the voice */
 const DEF={music:20,cassie:100,fx:100};let vol={...DEF};
@@ -378,7 +378,11 @@ $("back").onclick=goBack;$("aback").onclick=goBack;
 try{history.replaceState({a:1},"");history.pushState({b:1},"");addEventListener("popstate",()=>{if(scr!=="start"&&scr!=="con"){goBack();history.pushState({b:1},"")}else history.back()})}catch{}
 
 /* ===== routing (#/path per page), wishlist sections (book pages), read-only demo ===== */
-let pendingR=null,curTab="*",demo=false;
+let pendingR=null,curTab="*",demo=false,guestMode=false;
+const authed=()=>!!me()&&!me().isAnonymous;
+async function guestEnter(){const er=$("aerr");er.textContent="Opening guest view...";
+ try{await signInAnonymously(auth)}catch(e){er.textContent="Guest mode is not enabled on the server ("+(e.code||"error")+"). Opening the preview instead.";setTimeout(()=>go("/demo"),1200);return}
+ er.textContent="";$("start").classList.remove("on");$("con").classList.remove("on");guestMode=true;document.body.classList.add("guest");startData();budget=null;toHub();$("who").textContent="Guest · view only"}
 const ROUTE_OF={start:"/",about:"/about",auth:"/login",hub:"/lists",holiday:"/events",budget:"/budget"};
 const secT=g=>(g.sec||"").trim();
 const secF=a=>curTab==="*"?a:curTab==="~"?a.filter(g=>!secT(g)):a.filter(g=>secT(g)===curTab);
@@ -393,7 +397,7 @@ function setHash(id){let p=ROUTE_OF[id];if(id!=="main")endDemo();
  if(id==="main"&&cur)p=(cur.id==="demo"?"/demo":"/list/"+cur.id)+(curTab!=="*"?"/"+encodeURIComponent(curTab):"");if(!p)return;
  if(location.hash!=="#"+p)history.replaceState(history.state,"","#"+p);
  const a=p.split("/")[1]||"";document.querySelectorAll("#bar [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go.split("/")[1]===(a==="list"?"lists":a)));
- const nl=$("navlogin");if(nl)nl.style.display=me()?"none":"";const nd=$("navdemo");if(nd)nd.style.display=me()?"none":"";const ou=$("out");if(ou)ou.style.display=me()?"":"none"}
+ const nl=$("navlogin");if(nl)nl.style.display=authed()?"none":"";const nd=$("navdemo");if(nd)nd.style.display=me()?"none":"";const ou=$("out");if(ou)ou.style.display=me()?"":"none"}
 const DEMO=[["Mechanical keyboard","Hot-swap, quiet switches",320,9,"PC"],["Monitor light bar","For the desk",180,7,"PC"],["Headset","Closed-back, good mic",400,8,"Games"],["Controller","Wireless",230,6,"Games"],["Strategy game","Gift card",120,5,"Games"],["Desk mat","90x40 cm",90,6,"Room"],["LED strip","Warm white, 5 m",70,5,"Room"],["Bean bag","For the reading corner",350,3,"Room"]].map((a,i)=>({id:"d"+i,title:a[0],desc:a[1],price:a[2],need:a[3],sec:a[4],urls:[],ord:i,...(i===4?{reservedBy:"x",reservedByName:"Someone"}:{})}));
 function endDemo(){if(!demo)return;demo=false;document.body.classList.remove("demo");allGifts=[];gifts=[]}
 function openDemo(t){demo=true;document.body.classList.add("demo");cur={id:"demo",title:"Demo wishlist",ownerName:"demo",owner:"demo"};allGifts=DEMO;gifts=DEMO;curTab=t||"*";budget=null;$("ht").textContent="Demo wishlist";$("hsub").textContent="Preview without an account: read-only sample data";show("main");render()}
@@ -403,7 +407,7 @@ function go(p){const [a,b,c]=String(p).replace(/^#?\/*/,"").split("/");
  if(!a){showStart();return}
  if(a==="about"){leave();show("about");return}
  if(a==="demo"){if(me()){go("/lists");return}leave();openDemo(b?decodeURIComponent(b):"");return}
- if(a==="login"){if(me()){go("/lists");return}leave();show("auth");return}
+ if(a==="login"){if(authed()){go("/lists");return}leave();show("auth");return}
  if(!me()){pendingR="/"+[a,b,c].filter(Boolean).join("/");leave();show("auth");return}
  if(a==="events")show("holiday");
  else if(a==="budget")show("budget");
@@ -414,7 +418,9 @@ setTimeout(()=>{
  $("secs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="addsec"){const n=(prompt("Section name (e.g. Games, PC, Room):")||"").trim().slice(0,30);if(!n)return;curTab=n;render();setHash("main");newGift();return}
   if(b.dataset.sec!==undefined)setSecTab(b.dataset.sec)};
- $("grid").addEventListener("click",e=>{if(demo&&e.target.closest("button[data-a]")&&e.target.closest("button").dataset.a!=="view"){e.stopImmediatePropagation();alert("The preview is read-only. Registering takes a login and a password only, no email.")}},true);
+ $("grid").addEventListener("click",e=>{if((demo||guestMode)&&e.target.closest("button[data-a]")&&e.target.closest("button").dataset.a!=="view"){e.stopImmediatePropagation();alert("View only. Log in or register (login + password, no email) to reserve gifts, chip in and chat.")}},true);
+ $("aguest").onclick=guestEnter;$("aguest2").onclick=guestEnter;
+ $("out").addEventListener("click",()=>{guestMode=false;document.body.classList.remove("guest")});
  addEventListener("hashchange",()=>{const h=location.hash.replace(/^#/,"");if(h)go(h)});
  const h=location.hash.replace(/^#/,"");if(h&&h!=="/")go(h)},60);
 
@@ -444,7 +450,7 @@ $("asub").onclick=async()=>{const l=$("lg").value.trim().toLowerCase(),p=$("pw")
 $("out").onclick=async()=>{allPledges=[];users=[];gifts=[];msgs=[];allGifts=[];allMsgs=[];wls=[];cur=null;seenAll=null;seen=null;seenL=null;seenG=null;unread={l:0,g:0};badge();loaded=false;say("goodbye","Facility lockdown terminated, personnel.");unsubs.forEach(u=>u());unsubs=[];await signOut(auth);budget=null;show("auth")};
 
 /* flow */
-function afterLogin(isNew){setDoc(doc(db,"users",me().uid),{name:name(),last:serverTimestamp(),...(isNew?{created:serverTimestamp()}:{})},{merge:true}).catch(()=>{});$("who").textContent=name()+(isAdmin()?" [ADMIN]":"");startData();if(LM!=="0"){budget=null;toHub()}else show("budget");if(pendingR){const p=pendingR;pendingR=null;setTimeout(()=>go(p),350)}}
+function afterLogin(isNew){setDoc(doc(db,"users",me().uid),{name:name(),last:serverTimestamp(),...(isNew?{created:serverTimestamp()}:{})},{merge:true}).catch(()=>{});$("who").textContent=name()+(isAdmin()?" [ADMIN]":"");if(guestMode){guestMode=false;document.body.classList.remove("guest");unsubs.forEach(u=>u());unsubs=[];allGifts=[];allMsgs=[];wls=[]}startData();if(LM!=="0"){budget=null;toHub()}else show("budget");if(pendingR){const p=pendingR;pendingR=null;setTimeout(()=>go(p),350)}}
 $("bok").onclick=()=>{budget=parseFloat($("bv").value)||null;toHub()};$("bskip").onclick=()=>{budget=null;toHub()};
 document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hol=b.dataset.h;say("event_selected","Enter zone.",sfx.ok);enterMain()});
 $("chg").onclick=()=>{say("change_event","Enter zone.");$("plus").style.display="none";show("holiday")};
@@ -768,7 +774,7 @@ $("hubg").onclick=e=>{const o=e.target.closest("[data-wl]"),d=e.target.closest("
 $("hubbtn").onclick=()=>{say("change_event","Enter zone.");toHub()};
 function openWl(id){const w=getWl(id);if(!w)return;cur=w;curTab="*";endDemo();gifts=allGifts.filter(inCur);msgs=allMsgs.filter(inChat);seen=null;seenL=null;quote="";quoteId="";unread.l=0;badge();$("qt").style.display="none";if(id==="main")show("holiday");else{say("event_selected","Enter zone.",sfx.ok);enterMain()}}
 function enterMain(){payShown.clear();$("ht").textContent=cur.id==="main"?hol:cur.title;$("hsub").textContent=cur.id==="main"?"Main wishlist · "+cur.ownerName:"by "+cur.ownerName;$("bm").value=budget||"";show("main");applyLook(cur);ann();$("plus").style.display=canEd()?"block":"none";render();renderChat()}
-async function createWl(){const id=me().uid,d={owner:id,ownerName:name(),title:name()+"'s wishlist",theme:null,bg:null,dim:35,music:null};
+async function createWl(){if(me().isAnonymous){alert("Log in or register to create your own wishlist.");return}const id=me().uid,d={owner:id,ownerName:name(),title:name()+"'s wishlist",theme:null,bg:null,dim:35,music:null};
  try{await setDoc(doc(db,"wishlists",id),{...d,created:serverTimestamp()})}catch(e){say("error","Warning. System malfunction.",sfx.err);alert("Could not create the wishlist ("+(e.code||e.message)+"). Check the Firestore rules for 'wishlists'.");return}
  if(!wls.find(w=>w.id===id))wls.push({id,...d,created:null});openWl(id);openCust()}
 async function delChunks(id,n){for(let i=0;i<n;i++)await deleteDoc(doc(db,"blobs",id+"_"+i)).catch(()=>{})}
