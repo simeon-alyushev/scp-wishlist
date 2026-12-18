@@ -163,7 +163,22 @@ body:not(.inmain) #chatbtn{display:none!important}
 .msg .q{cursor:pointer;text-decoration:underline dotted}#qt{cursor:pointer}
 html.lw .ctabs .a,html.lw #chatbtn i{color:#fff!important}html.lw .ctabs .a i{background:#fff;color:#000}
 html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{border:2px solid var(--r);box-sizing:border-box}
-#bar button.cur{border-color:var(--r);color:var(--r)}#ideabox details{margin:10px 0}#ideabox summary{cursor:pointer;font-size:18px}#ideabox details[id]{scroll-margin-top:64px}#ideabox li{margin:.3em 0}#ideabox li small{color:var(--m)}
+#bar button.cur,#secs button.cur{border-color:var(--r);color:var(--r)}
+#secs{margin-top:10px;overflow-x:auto;flex-wrap:nowrap!important;gap:6px;padding-bottom:4px}#secs button{flex:0 0 auto;white-space:nowrap}#secs small{color:var(--m)}
+body.demo #chatbtn,body.demo #plus,body.demo #mside{display:none!important}
+html #bar.on{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;padding:8px 12px!important}
+html #bar.on>button{flex:0 0 auto!important;width:auto!important;height:auto!important;min-height:38px!important;padding:6px 14px!important;font-size:14px!important;white-space:nowrap;margin:0!important;display:inline-flex;align-items:center;justify-content:center}
+html #bar #back,html #bar #hubbtn,html #bar #navdemo,html #bar #navabout,html #bar #navlogin{order:1}
+html #bar #who{order:2;flex:1 1 140px!important;width:auto!important;grid-column:auto;margin:0!important;text-align:right!important;font-size:14px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0}
+html #bar #who:empty{display:none}
+html #bar #mute,html #bar #lite,html #bar #bug,html #bar #out{order:3}
+@media (min-width:601px) and (max-width:1100px){html #bar.on{gap:6px!important;padding:8px!important}html #bar.on>button{padding:6px 8px!important;font-size:12px!important;min-height:36px!important}html #bar #who{flex:1 1 100%!important;order:4;text-align:center!important;font-size:13px!important}}
+@media (max-width:600px){
+html #bar.on{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;padding:6px 8px!important}
+html #bar.on>button{width:100%!important;min-height:36px!important;padding:4px 2px!important;font-size:11px!important;letter-spacing:0!important}
+html #bar .f{display:none!important}html #bar .s{display:inline!important}
+html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!important;flex:none!important}}
+@media (max-width:360px){html #bar.on>button{font-size:10px!important;padding:4px 1px!important}}
 </style>
 </head>
 <body class="crt">
@@ -176,7 +191,7 @@ html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{bord
 <label>C.A.S.S.I.E.<b id="vcv"></b><input type="range" id="vc" min="0" max="100"></label>
 <label>Effects (beeps)<b id="vfv"></b><input type="range" id="vf" min="0" max="100"></label>
 <div class="tools"><button id="mall" type="button">Mute all</button><button id="sndr" type="button">Reset</button><button id="sndx" type="button">Close</button></div></div>
-<div id="bar"><span id="who"></span><button id="back"><b class="f">← Back</b><b class="s">←</b></button><button id="hubbtn" data-go="/lists"><b class="f">Wishlists</b><b class="s">Lists</b></button><button id="navideas" data-go="/ideas"><b class="f">Gift ideas</b><b class="s">Ideas</b></button><button id="navabout" data-go="/about"><b class="f">About</b><b class="s">Info</b></button><button id="navlogin" data-go="/login"><b class="f">Log in</b><b class="s">Log in</b></button><button id="bug"><b class="f">Report a bug</b><b class="s">Bug</b></button><button id="out">Logout</button></div>
+<div id="bar"><span id="who"></span><button id="back"><b class="f">← Back</b><b class="s">←</b></button><button id="hubbtn" data-go="/lists"><b class="f">Wishlists</b><b class="s">Lists</b></button><button id="navdemo" data-go="/demo"><b class="f">Preview</b><b class="s">Preview</b></button><button id="navabout" data-go="/about"><b class="f">About</b><b class="s">Info</b></button><button id="navlogin" data-go="/login"><b class="f">Log in</b><b class="s">Log in</b></button><button id="bug"><b class="f">Report a bug</b><b class="s">Bug</b></button><button id="out">Logout</button></div>
 
 <div id="auth" class="scr"><div class="box auth">
 <h2>Identification</h2>
@@ -197,9 +212,7 @@ html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{bord
 
 <div id="hub" class="scr"><div class="tools"><h2 style="margin:.3em 0">Wishlists</h2><button id="hubadm" style="display:none">Admin panel</button></div><p style="color:var(--m)">Pick a wishlist. Everyone can create their own.</p><div id="hubnote" class="err"></div><div class="wlg" id="hubg"></div></div>
 
-<div id="ideas" class="scr"><h2>Gift ideas</h2><p style="color:var(--m)">Open to everyone, no login needed. Pick a section or jump straight to it with its own link.</p><div class="tools" id="ideanav"></div><div id="ideabox"></div><div class="box" style="margin-top:18px"><b>Want real wishlists?</b><p style="color:var(--m);margin:.4em 0 .8em">Log in to see lists, reserve gifts and chip in.</p><button data-go="/lists">Open wishlists</button></div></div>
-
-<div id="about" class="scr"><h2>About</h2><div class="box"><p>A wishlist where everyone can build their own list, see what is needed most and reserve or chip in for a gift without spoiling the surprise.</p><p style="color:var(--m)">Public sections: Gift ideas and About. Wishlists, events and chat need a login.</p><div class="tools"><button data-go="/ideas">Gift ideas</button><button data-go="/lists">Wishlists</button></div></div></div>
+<div id="about" class="scr"><h2>About</h2><div class="box"><p>A wishlist where everyone can build their own list, split it into sections (pages), see what is needed most and reserve or chip in for a gift without spoiling the surprise.</p><p style="color:var(--m)">Registering takes a login and a password only, no email. Want to look around first? Open the preview.</p><div class="tools"><button data-go="/demo">Preview (no account)</button><button data-go="/login">Log in / Register</button></div></div></div>
 
 <div id="holiday" class="scr"><h2>Select event</h2><div class="hol">
 <button data-h="Birthday">Birthday<small data-cd="Birthday"></small></button><button data-h="Boys' Day">Boys' Day<small data-cd="Boys' Day"></small></button><button data-h="New Year">New Year<small data-cd="New Year"></small></button></div></div>
@@ -209,6 +222,7 @@ html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{bord
 <div class="tools"><input id="bm" type="number" min="0" inputmode="numeric" placeholder="Budget" style="width:150px"><button id="bset">Set budget</button>
 <select id="sort"><option value="need">Sort: most needed</option><option value="price">Sort: price low-high</option></select>
 <button id="chg">Change event</button><button id="cbtn" style="display:none">Customize</button><button id="fxbtn" style="display:none">CRT effects</button><button id="admbtn" style="display:none">Admin panel</button><button id="seed" style="display:none">Load starter gifts</button><button id="dedupe" style="display:none">Remove duplicates</button></div>
+<div class="tools" id="secs" style="display:none"></div>
 <div class="mlay"><div class="mleft"><div class="grid" id="grid"></div></div>
 <aside class="mside" id="mside">
 <div class="chead"><h2 style="margin-top:34px">Chat</h2><button type="button" id="chatx" aria-label="Close chat">✕</button></div>
@@ -251,7 +265,7 @@ html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{bord
 <input id="pa" type="number" min="1" inputmode="numeric" placeholder="Your amount, zł"><div class="err" id="perr"></div>
 <button id="ps" type="button">Save my amount</button> <button id="pr" type="button">Remove mine</button> <button id="px" type="button">Close</button></dialog>
 <dialog id="gf"><form method="dialog" id="gform"><h3 id="gt">Gift</h3>
-<input id="f1" placeholder="Title" required><textarea id="f2" placeholder="Description" rows="3"></textarea><textarea id="fw" placeholder="Why do I need this? (optional)" rows="3"></textarea>
+<input id="f1" placeholder="Title" required><textarea id="f2" placeholder="Description" rows="3"></textarea><textarea id="fw" placeholder="Why do I need this? (optional)" rows="3"></textarea><input id="fsec" list="seclist" maxlength="30" placeholder="Section / page (e.g. Games, PC, Room)"><datalist id="seclist"></datalist>
 <input id="f3" type="number" placeholder="Price (zł)" required><input id="f4" type="number" min="0" max="10" placeholder="Need 0-10" required>
 <input id="f5" type="hidden"><div id="lnk"></div>
 <button type="button" id="f8" style="width:100%">Auto-fill price and image from link</button><div class="st" id="f8s"></div>
@@ -359,41 +373,47 @@ const show=id=>{scr=id;if(chatOpen)closeChat();document.body.classList.toggle("i
 
 /* navigation: Back button, browser back, return to START */
 function showStart(){scr="start";try{setHash("start")}catch{}document.body.classList.remove("inmain");started=false;skipped=false;$("pre").textContent="";$("con").classList.remove("on","off");document.querySelectorAll(".scr").forEach(x=>x.classList.remove("on"));$("bar").classList.remove("on");applyLook(null);$("plus").style.display="none";$("start").classList.add("on");sfx.open();scrollTo(0,0)}
-function goBack(){if(chatOpen){closeChat();return true}const t=({main:()=>cur&&cur.id==="main"?show("holiday"):toHub(),holiday:()=>toHub(),hub:()=>LM!=="0"?showStart():show("budget"),budget:()=>showStart(),auth:()=>showStart(),ideas:()=>me()?toHub():showStart(),about:()=>me()?toHub():showStart()})[scr];if(t){t();return true}return false}
+function goBack(){if(chatOpen){closeChat();return true}const t=({main:()=>demo?go("/"):cur&&cur.id==="main"?show("holiday"):toHub(),holiday:()=>toHub(),hub:()=>LM!=="0"?showStart():show("budget"),budget:()=>showStart(),auth:()=>showStart(),about:()=>me()?toHub():showStart()})[scr];if(t){t();return true}return false}
 $("back").onclick=goBack;$("aback").onclick=goBack;
 try{history.replaceState({a:1},"");history.pushState({b:1},"");addEventListener("popstate",()=>{if(scr!=="start"&&scr!=="con"){goBack();history.pushState({b:1},"")}else history.back()})}catch{}
 
-/* ===== routing: every section has its own link (#/path) ===== */
-let pendingR=null,curSec="";
-const GIFT_SECTIONS=[
-{k:"desk",n:"Desk & workspace",i:[["Desk mat","40-120 zł"],["Monitor light bar","100-250 zł"],["Cable organiser set","20-60 zł"],["Laptop / monitor stand","60-200 zł"]]},
-{k:"gaming",n:"Gaming",i:[["Mouse pad / mouse","50-300 zł"],["Headset","150-500 zł"],["Controller","150-350 zł"],["Game gift card","50-200 zł"]]},
-{k:"tech",n:"Tech & smart home",i:[["Smart plug","30-80 zł"],["Motion sensor","40-120 zł"],["Bluetooth speaker","100-400 zł"],["USB hub / charger","50-200 zł"]]},
-{k:"books",n:"Books & learning",i:[["Programming book","60-180 zł"],["Notebook + pens","30-100 zł"],["Online course","50-300 zł"]]},
-{k:"small",n:"Small gifts (under 50 zł)",i:[["Keychain / sticker pack","10-30 zł"],["Candle or tea set","20-50 zł"],["Snack box","20-50 zł"]]},
-{k:"exp",n:"Experiences",i:[["Cinema or escape room","40-120 zł"],["Concert ticket","80-300 zł"],["Day trip","50-200 zł"]]}
-];
-const ROUTE_OF={start:"/",ideas:"/ideas",about:"/about",auth:"/login",hub:"/lists",holiday:"/events",budget:"/budget"};
-function setHash(id){let p=ROUTE_OF[id];if(id==="main"&&cur)p="/list/"+cur.id;if(id==="ideas"&&curSec)p="/ideas/"+curSec;if(!p)return;
+/* ===== routing (#/path per page), wishlist sections (book pages), read-only demo ===== */
+let pendingR=null,curTab="*",demo=false;
+const ROUTE_OF={start:"/",about:"/about",auth:"/login",hub:"/lists",holiday:"/events",budget:"/budget"};
+const secT=g=>(g.sec||"").trim();
+const secF=a=>curTab==="*"?a:curTab==="~"?a.filter(g=>!secT(g)):a.filter(g=>secT(g)===curTab);
+const secList=()=>{const m=[];for(const g of gifts){const s=secT(g);if(s&&!m.includes(s))m.push(s)}return m};
+function fillSecList(){$("seclist").innerHTML=secList().map(s=>'<option value="'+E(s)+'">').join("")}
+function renderTabs(){const el=$("secs"),ss=secList();if(!ss.length&&!canEd()&&curTab==="*"){el.style.display="none";return}
+ const all=curTab==="*"||curTab==="~"||ss.includes(curTab)?ss:[...ss,curTab],nO=gifts.filter(g=>!secT(g)).length,
+ tab=(k,l,n)=>'<button type="button" data-sec="'+E(k)+'" class="'+(curTab===k?"cur":"")+'">'+E(l)+' <small>'+n+'</small></button>';
+ el.style.display="";el.innerHTML=tab("*","All",gifts.length)+all.map(s=>tab(s,s,gifts.filter(g=>secT(g)===s).length)).join("")+(ss.length&&nO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button>':"")}
+function setSecTab(t){curTab=t;render();setHash("main")}
+function setHash(id){let p=ROUTE_OF[id];if(id!=="main"&&demo){demo=false;document.body.classList.remove("demo")}
+ if(id==="main"&&cur)p=(cur.id==="demo"?"/demo":"/list/"+cur.id)+(curTab!=="*"?"/"+encodeURIComponent(curTab):"");if(!p)return;
  if(location.hash!=="#"+p)history.replaceState(history.state,"","#"+p);
  const a=p.split("/")[1]||"";document.querySelectorAll("#bar [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go.split("/")[1]===(a==="list"?"lists":a)));
- const nl=$("navlogin");if(nl)nl.style.display=me()?"none":""}
-function openSec(k){const d=$("sec-"+k);if(!d)return;d.open=true;d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
-function buildIdeas(){$("ideanav").innerHTML=GIFT_SECTIONS.map(s=>'<button type="button" data-go="/ideas/'+s.k+'">'+s.n+'</button>').join("");
- $("ideabox").innerHTML=GIFT_SECTIONS.map(s=>'<details class="box" id="sec-'+s.k+'"><summary>'+s.n+'</summary><ul>'+s.i.map(x=>'<li>'+x[0]+' <small>approx. '+x[1]+'</small></li>').join("")+'</ul></details>').join("")}
-function go(p){const [a,b]=String(p).replace(/^#?\/*/,"").split("/");
+ const nl=$("navlogin");if(nl)nl.style.display=me()?"none":"";const ou=$("out");if(ou)ou.style.display=me()?"":"none"}
+const DEMO=[["Mechanical keyboard","Hot-swap, quiet switches",320,9,"PC"],["Monitor light bar","For the desk",180,7,"PC"],["Headset","Closed-back, good mic",400,8,"Games"],["Controller","Wireless",230,6,"Games"],["Strategy game","Gift card",120,5,"Games"],["Desk mat","90x40 cm",90,6,"Room"],["LED strip","Warm white, 5 m",70,5,"Room"],["Bean bag","For the reading corner",350,3,"Room"]].map((a,i)=>({id:"d"+i,title:a[0],desc:a[1],price:a[2],need:a[3],sec:a[4],urls:[],ord:i,...(i===4?{reservedBy:"x",reservedByName:"Someone"}:{})}));
+function openDemo(t){demo=true;document.body.classList.add("demo");cur={id:"demo",title:"Demo wishlist",ownerName:"demo",owner:"demo"};allGifts=DEMO;gifts=DEMO;curTab=t||"*";budget=null;$("ht").textContent="Demo wishlist";$("hsub").textContent="Preview without an account: read-only sample data";show("main");render()}
+function go(p){const [a,b,c]=String(p).replace(/^#?\/*/,"").split("/");
  const leave=()=>{$("start").classList.remove("on");$("con").classList.remove("on")};
+ if(a!=="demo"&&demo){demo=false;document.body.classList.remove("demo")}
  if(!a){showStart();return}
- if(a==="ideas"||a==="about"){leave();curSec=a==="ideas"&&b?b:"";show(a);if(curSec)openSec(curSec);return}
+ if(a==="about"){leave();show("about");return}
+ if(a==="demo"){leave();openDemo(b?decodeURIComponent(b):"");return}
  if(a==="login"){if(me()){go("/lists");return}leave();show("auth");return}
- if(!me()){pendingR="/"+[a,b].filter(Boolean).join("/");leave();show("auth");return}
+ if(!me()){pendingR="/"+[a,b,c].filter(Boolean).join("/");leave();show("auth");return}
  if(a==="events")show("holiday");
  else if(a==="budget")show("budget");
- else if(a==="list"&&b){let t=0;const iv=setInterval(()=>{if(getWl(b)){clearInterval(iv);openWl(b)}else if(++t>30){clearInterval(iv);toHub()}},200)}
+ else if(a==="list"&&b){let t=0;const iv=setInterval(()=>{if(getWl(b)){clearInterval(iv);openWl(b);if(c){curTab=decodeURIComponent(c);render();setHash("main")}}else if(++t>30){clearInterval(iv);toHub()}},200)}
  else toHub()}
-setTimeout(()=>{buildIdeas();
+setTimeout(()=>{
  document.querySelectorAll("[data-go]").forEach(b=>{b.onclick=e=>{e.preventDefault();go(b.dataset.go)}});
- $("ideanav").addEventListener("click",()=>{});
+ $("secs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="addsec"){const n=(prompt("Section name (e.g. Games, PC, Room):")||"").trim().slice(0,30);if(!n)return;curTab=n;render();setHash("main");newGift();return}
+  if(b.dataset.sec!==undefined)setSecTab(b.dataset.sec)};
+ $("grid").addEventListener("click",e=>{if(demo&&e.target.closest("button[data-a]")&&e.target.closest("button").dataset.a!=="view"){e.stopImmediatePropagation();alert("The preview is read-only. Registering takes a login and a password only, no email.")}},true);
  addEventListener("hashchange",()=>{const h=location.hash.replace(/^#/,"");if(h)go(h)});
  const h=location.hash.replace(/^#/,"");if(h&&h!=="/")go(h)},60);
 
@@ -440,7 +460,7 @@ function startData(){if(unsubs.length)return;
  unsubs.push(onSnapshot(query(collection(db,"messages"),orderBy("ts","desc"),limit(300)),s=>{allMsgs=s.docs.map(d=>({id:d.id,...d.data()})).reverse();
   if(seenAll){const b=allMsgs.find(m=>!seenAll.has(m.id)&&m.sys&&ANN.some(a=>a[0]===m.sys));if(b){const a=ANN.find(a=>a[0]===b.sys);say(a[0],a[1])}}seenAll=new Set(allMsgs.map(m=>m.id));
   msgs=allMsgs.filter(inChat);renderChat();if($("adm").open&&aTab=="chat")renderAdm()}))}
-function render(){cdRefresh();if(!cur)return;renderPay();$("cbtn").style.display=$("fxbtn").style.display=isOwner()?"inline-block":"none";$("chg").style.display=cur.id==="main"?"inline-block":"none";$("admbtn").style.display=isAdmin()?"inline-block":"none";$("seed").style.display=isAdmin()&&cur.id==="main"&&loaded&&!gifts.length?"inline-block":"none";$("dedupe").style.display=isAdmin()&&gifts.length>new Set(gifts.map(g=>g.title)).size?"inline-block":"none";const s=$("sort").value,fit=g=>!budget||g.price<=budget,l=[...gifts].sort((a,b)=>(fit(b)-fit(a))||(s=="need"?(b.need||0)-(a.need||0):(a.price||0)-(b.price||0)));
+function render(){cdRefresh();if(!cur)return;try{renderTabs()}catch{}renderPay();$("cbtn").style.display=$("fxbtn").style.display=isOwner()?"inline-block":"none";$("chg").style.display=cur.id==="main"?"inline-block":"none";$("admbtn").style.display=isAdmin()?"inline-block":"none";$("seed").style.display=isAdmin()&&cur.id==="main"&&loaded&&!gifts.length?"inline-block":"none";$("dedupe").style.display=isAdmin()&&gifts.length>new Set(gifts.map(g=>g.title)).size?"inline-block":"none";const s=$("sort").value,fit=g=>!budget||g.price<=budget,l=[...secF(gifts)].sort((a,b)=>(fit(b)-fit(a))||(s=="need"?(b.need||0)-(a.need||0):(a.price||0)-(b.price||0)));
  $("grid").innerHTML=l.map((g,i)=>{const over=budget&&g.price>budget,mine=g.reservedBy===me()?.uid,res=!!g.reservedBy,ad=canEd(),cl=clsOf(g.price),pl=poolInfo(g),ip=pl.l.some(p=>p.uid===me()?.uid),pr=isPoolRes(g),canRel=res&&(mine||ad||(pr&&ip));
   const urls=(g.urls||[]).map((u,i)=>`<a class="btn" target="_blank" rel="noopener" href="${E(u)}">Buy #${i+1}</a>`).join("");
   return (over&&(i===0||l[i-1].price<=budget)?`<div class="sep">Over budget: more than ${budget} zł</div>`:"")+`<div class="card ${over?"over":""}"><div class="img" style="${g.img?`background-image:url(${cssUrl(g.img)});background-position:${ipos(g)}`:""}">${g.img?"":"NO IMAGE"}</div><div class="in"><h3 style="font-size:17px">${E(g.title)}</h3><div>${E(g.desc)}</div>
@@ -500,7 +520,7 @@ async function gAct(b){const g=allGifts.find(x=>x.id===b.dataset.id),a=b.dataset
  if(a=="q"){say("discuss_open","System activated.",sfx.open);quote=g.title;quoteId=g.id;$("qt").style.display="block";$("qt").textContent="Re: "+g.title;chatTab="list";openChat("list");$("mt").focus()}
  if(a=="del"&&confirm("Delete?")){$("view").open&&$("view").close();say("gift_deleted","Data destroyed.",sfx.del);dropPool(g);deleteDoc(doc(db,"gifts",g.id))}
  if(a=="ed")editGift(g)}
-function editGift(g){editId=g.id;$("gt").textContent="Edit gift";$("gform").reset();$("f1").value=g.title;$("f2").value=g.desc||"";$("fw").value=g.why||"";$("f3").value=g.price;$("f4").value=g.need;$("f5").value=(g.urls||[]).join(" ");setLinks(g.urls||[]);$("f7").value=/^https?:/.test(g.img||"")?g.img:"";$("f8s").textContent="";ipEdit=g.img||"";ipX=50;ipY=50;{const m=/^(\d{1,3})% (\d{1,3})%$/.exec(g.imgPos||"");if(m){ipX=+m[1];ipY=+m[2]}}imgEd(true);$("gf").showModal()}
+function editGift(g){editId=g.id;$("gt").textContent="Edit gift";$("gform").reset();$("f1").value=g.title;$("fsec").value=g.sec||"";fillSecList();$("f2").value=g.desc||"";$("fw").value=g.why||"";$("f3").value=g.price;$("f4").value=g.need;$("f5").value=(g.urls||[]).join(" ");setLinks(g.urls||[]);$("f7").value=/^https?:/.test(g.img||"")?g.img:"";$("f8s").textContent="";ipEdit=g.img||"";ipX=50;ipY=50;{const m=/^(\d{1,3})% (\d{1,3})%$/.exec(g.imgPos||"");if(m){ipX=+m[1];ipY=+m[2]}}imgEd(true);$("gf").showModal()}
 
 /* chat */
 let seen=null,lastIn=0;const inc=()=>{if(Date.now()-lastIn>8000){lastIn=Date.now();say("msg_received","New announcement activated.",sfx.recv)}else sfx.recv()};
@@ -562,12 +582,12 @@ function ipApply(){$("ip").style.backgroundPosition=ipX+"% "+ipY+"%";const[ox,oy
  const end=()=>{d=null;ip.classList.remove("dr")};ip.addEventListener("pointerup",end);ip.addEventListener("pointercancel",end)}
 $("f6").addEventListener("change",()=>imgEd());$("f7").addEventListener("input",()=>imgEd());
 $("gform").addEventListener("reset",()=>{ipEdit="";ipSrc="";ipFile=null;ipX=50;ipY=50;$("ipw").hidden=true});
-$("gform").onsubmit=async e=>{e.preventDefault();const d={title:$("f1").value,desc:$("f2").value,why:$("fw").value.trim(),price:+$("f3").value,need:Math.min(10,Math.max(0,+$("f4").value)),urls:$("f5").value.split(/\s+/).filter(Boolean)};
+$("gform").onsubmit=async e=>{e.preventDefault();const d={title:$("f1").value,desc:$("f2").value,why:$("fw").value.trim(),price:+$("f3").value,need:Math.min(10,Math.max(0,+$("f4").value)),urls:$("f5").value.split(/\s+/).filter(Boolean)};{const sc=$("fsec").value.trim().slice(0,30),o0=editId?allGifts.find(x=>x.id===editId):null;if(sc||(o0&&o0.sec))d.sec=sc}
  if(d.urls.length>10){$("ferr").textContent="At most 10 shop links (Buy #1 - #10).";return}$("ferr").textContent="";
  const f=$("f6").files[0];if(f)d.img=await shrink(f);else if($("f7").value.trim())d.img=$("f7").value.trim();
  if(!$("ipw").hidden)d.imgPos=Math.round(ipX)+"% "+Math.round(ipY)+"%";
  const old=editId?allGifts.find(x=>x.id===editId):null;if(old&&d.price!==old.price){d.prevPrice=old.price;d.priceAt=Date.now()}
- try{editId?await updGift(editId,d):await addDoc(collection(db,"gifts"),{...d,ord:Date.now(),...(cur&&cur.id!=="main"?{wl:cur.id}:{})});$("gf").close();say("gift_saved","Data entered.",sfx.ok)}catch{say("error","Warning. System malfunction.",sfx.err);$("ferr").textContent="Save failed (photo too big?)"}};
+ try{const sv=x=>editId?updGift(editId,x):addDoc(collection(db,"gifts"),{...x,ord:Date.now(),...(cur&&cur.id!=="main"?{wl:cur.id}:{})});try{await sv(d)}catch(e){if(/permission/i.test(e.code||"")&&d.sec){const {sec,...r}=d;await sv(r);alert("Gift saved, but its section was not stored: the Firestore rules block the new field \"sec\". Allow it in the rules.")}else throw e}$("gf").close();say("gift_saved","Data entered.",sfx.ok)}catch{say("error","Warning. System malfunction.",sfx.err);$("ferr").textContent="Save failed (photo too big?)"}};
 let viewId="";
 function refreshView(){if(!$("view").open)return;const g=allGifts.find(x=>x.id===viewId);g?openView(g,true):$("view").close()}
 function openView(g,quiet){viewId=g.id;const cl=clsOf(g.price),pl=poolInfo(g),pr=isPoolRes(g),res=!!g.reservedBy,mine=g.reservedBy===me()?.uid;
@@ -629,7 +649,7 @@ $("f8").onclick=async()=>{const url=$("f5").value.trim().split(/\s+/)[0],st=$("f
  st.className="st ok";st.textContent=got.length?"Loaded: "+got.join(", "):"Page read, but nothing new to fill in."};
 
 /* ---------- admin (global: every wishlist, pools, people, chat) ---------- */
-function newGift(){editId=null;$("gt").textContent="New gift";$("gform").reset();$("f8s").textContent="";$("gf").showModal()}
+function newGift(){editId=null;$("gt").textContent="New gift";$("gform").reset();$("fsec").value=curTab!=="*"&&curTab!=="~"?curTab:"";fillSecList();$("f8s").textContent="";$("gf").showModal()}
 const fmt=t=>{try{return t.toDate().toLocaleString()}catch{return "-"}};
 const money=n=>Math.round(n).toLocaleString("pl-PL")+" zł",sumP=l=>l.reduce((s,g)=>s+(+g.price||0),0);
 const dl=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
@@ -745,7 +765,7 @@ function renderHub(){if(!me())return;const mine=wls.find(w=>w.ownerName===name()
  +(!mine&&name()!==ADMIN?`<div class="wl" style="--c:var(--r);border-style:dashed"><h3>+ Your wishlist</h3><div class="st">You do not have one yet. Create it and make it yours: title, colors, background, music.</div><div class="row"><button id="wlnew">Create</button></div></div>`:"")}
 $("hubg").onclick=e=>{const o=e.target.closest("[data-wl]"),d=e.target.closest("[data-wd]");if(o)openWl(o.dataset.wl);if(d&&confirm("Delete this wishlist with all its gifts and chat?"))deleteWl(d.dataset.wd);if(e.target.closest("#wlnew"))createWl()};
 $("hubbtn").onclick=()=>{say("change_event","Enter zone.");toHub()};
-function openWl(id){const w=getWl(id);if(!w)return;cur=w;gifts=allGifts.filter(inCur);msgs=allMsgs.filter(inChat);seen=null;seenL=null;quote="";quoteId="";unread.l=0;badge();$("qt").style.display="none";if(id==="main")show("holiday");else{say("event_selected","Enter zone.",sfx.ok);enterMain()}}
+function openWl(id){const w=getWl(id);if(!w)return;cur=w;curTab="*";demo=false;document.body.classList.remove("demo");gifts=allGifts.filter(inCur);msgs=allMsgs.filter(inChat);seen=null;seenL=null;quote="";quoteId="";unread.l=0;badge();$("qt").style.display="none";if(id==="main")show("holiday");else{say("event_selected","Enter zone.",sfx.ok);enterMain()}}
 function enterMain(){payShown.clear();$("ht").textContent=cur.id==="main"?hol:cur.title;$("hsub").textContent=cur.id==="main"?"Main wishlist · "+cur.ownerName:"by "+cur.ownerName;$("bm").value=budget||"";show("main");applyLook(cur);ann();$("plus").style.display=canEd()?"block":"none";render();renderChat()}
 async function createWl(){const id=me().uid,d={owner:id,ownerName:name(),title:name()+"'s wishlist",theme:null,bg:null,dim:35,music:null};
  try{await setDoc(doc(db,"wishlists",id),{...d,created:serverTimestamp()})}catch(e){say("error","Warning. System malfunction.",sfx.err);alert("Could not create the wishlist ("+(e.code||e.message)+"). Check the Firestore rules for 'wishlists'.");return}
