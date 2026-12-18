@@ -389,19 +389,20 @@ function renderTabs(){const el=$("secs"),ss=secList();if(!ss.length&&!canEd()&&c
  tab=(k,l,n)=>'<button type="button" data-sec="'+E(k)+'" class="'+(curTab===k?"cur":"")+'">'+E(l)+' <small>'+n+'</small></button>';
  el.style.display="";el.innerHTML=tab("*","All",gifts.length)+all.map(s=>tab(s,s,gifts.filter(g=>secT(g)===s).length)).join("")+(ss.length&&nO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button>':"")}
 function setSecTab(t){curTab=t;render();setHash("main")}
-function setHash(id){let p=ROUTE_OF[id];if(id!=="main"&&demo){demo=false;document.body.classList.remove("demo")}
+function setHash(id){let p=ROUTE_OF[id];if(id!=="main")endDemo();
  if(id==="main"&&cur)p=(cur.id==="demo"?"/demo":"/list/"+cur.id)+(curTab!=="*"?"/"+encodeURIComponent(curTab):"");if(!p)return;
  if(location.hash!=="#"+p)history.replaceState(history.state,"","#"+p);
  const a=p.split("/")[1]||"";document.querySelectorAll("#bar [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go.split("/")[1]===(a==="list"?"lists":a)));
- const nl=$("navlogin");if(nl)nl.style.display=me()?"none":"";const ou=$("out");if(ou)ou.style.display=me()?"":"none"}
+ const nl=$("navlogin");if(nl)nl.style.display=me()?"none":"";const nd=$("navdemo");if(nd)nd.style.display=me()?"none":"";const ou=$("out");if(ou)ou.style.display=me()?"":"none"}
 const DEMO=[["Mechanical keyboard","Hot-swap, quiet switches",320,9,"PC"],["Monitor light bar","For the desk",180,7,"PC"],["Headset","Closed-back, good mic",400,8,"Games"],["Controller","Wireless",230,6,"Games"],["Strategy game","Gift card",120,5,"Games"],["Desk mat","90x40 cm",90,6,"Room"],["LED strip","Warm white, 5 m",70,5,"Room"],["Bean bag","For the reading corner",350,3,"Room"]].map((a,i)=>({id:"d"+i,title:a[0],desc:a[1],price:a[2],need:a[3],sec:a[4],urls:[],ord:i,...(i===4?{reservedBy:"x",reservedByName:"Someone"}:{})}));
+function endDemo(){if(!demo)return;demo=false;document.body.classList.remove("demo");allGifts=[];gifts=[]}
 function openDemo(t){demo=true;document.body.classList.add("demo");cur={id:"demo",title:"Demo wishlist",ownerName:"demo",owner:"demo"};allGifts=DEMO;gifts=DEMO;curTab=t||"*";budget=null;$("ht").textContent="Demo wishlist";$("hsub").textContent="Preview without an account: read-only sample data";show("main");render()}
 function go(p){const [a,b,c]=String(p).replace(/^#?\/*/,"").split("/");
  const leave=()=>{$("start").classList.remove("on");$("con").classList.remove("on")};
- if(a!=="demo"&&demo){demo=false;document.body.classList.remove("demo")}
+ if(a!=="demo")endDemo();
  if(!a){showStart();return}
  if(a==="about"){leave();show("about");return}
- if(a==="demo"){leave();openDemo(b?decodeURIComponent(b):"");return}
+ if(a==="demo"){if(me()){go("/lists");return}leave();openDemo(b?decodeURIComponent(b):"");return}
  if(a==="login"){if(me()){go("/lists");return}leave();show("auth");return}
  if(!me()){pendingR="/"+[a,b,c].filter(Boolean).join("/");leave();show("auth");return}
  if(a==="events")show("holiday");
@@ -765,7 +766,7 @@ function renderHub(){if(!me())return;const mine=wls.find(w=>w.ownerName===name()
  +(!mine&&name()!==ADMIN?`<div class="wl" style="--c:var(--r);border-style:dashed"><h3>+ Your wishlist</h3><div class="st">You do not have one yet. Create it and make it yours: title, colors, background, music.</div><div class="row"><button id="wlnew">Create</button></div></div>`:"")}
 $("hubg").onclick=e=>{const o=e.target.closest("[data-wl]"),d=e.target.closest("[data-wd]");if(o)openWl(o.dataset.wl);if(d&&confirm("Delete this wishlist with all its gifts and chat?"))deleteWl(d.dataset.wd);if(e.target.closest("#wlnew"))createWl()};
 $("hubbtn").onclick=()=>{say("change_event","Enter zone.");toHub()};
-function openWl(id){const w=getWl(id);if(!w)return;cur=w;curTab="*";demo=false;document.body.classList.remove("demo");gifts=allGifts.filter(inCur);msgs=allMsgs.filter(inChat);seen=null;seenL=null;quote="";quoteId="";unread.l=0;badge();$("qt").style.display="none";if(id==="main")show("holiday");else{say("event_selected","Enter zone.",sfx.ok);enterMain()}}
+function openWl(id){const w=getWl(id);if(!w)return;cur=w;curTab="*";endDemo();gifts=allGifts.filter(inCur);msgs=allMsgs.filter(inChat);seen=null;seenL=null;quote="";quoteId="";unread.l=0;badge();$("qt").style.display="none";if(id==="main")show("holiday");else{say("event_selected","Enter zone.",sfx.ok);enterMain()}}
 function enterMain(){payShown.clear();$("ht").textContent=cur.id==="main"?hol:cur.title;$("hsub").textContent=cur.id==="main"?"Main wishlist · "+cur.ownerName:"by "+cur.ownerName;$("bm").value=budget||"";show("main");applyLook(cur);ann();$("plus").style.display=canEd()?"block":"none";render();renderChat()}
 async function createWl(){const id=me().uid,d={owner:id,ownerName:name(),title:name()+"'s wishlist",theme:null,bg:null,dim:35,music:null};
  try{await setDoc(doc(db,"wishlists",id),{...d,created:serverTimestamp()})}catch(e){say("error","Warning. System malfunction.",sfx.err);alert("Could not create the wishlist ("+(e.code||e.message)+"). Check the Firestore rules for 'wishlists'.");return}
