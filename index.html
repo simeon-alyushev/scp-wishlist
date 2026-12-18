@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SCP Wishlist</title>
+<style>
+:root{--r:#e0151b;--rd:#5a0a0d;--bg:#0a0707;--t:#e9dede;--m:#9a8a8a;--p1:#100808;--p2:#150c0c;--p3:#1c0f0f;--p4:#2a1515;--p5:#3a0c0e;--p6:#0d0606;--err:#ff6a6a;--bgimg:none;--dim:.6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:17px/1.5 "Courier New",monospace;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);z-index:99}
+h1,h2,h3{color:var(--r);text-transform:uppercase;letter-spacing:2px;margin:.3em 0;text-shadow:0 0 8px color-mix(in srgb,var(--r) 50%,transparent)}
+button,input,select,textarea{font:inherit;color:var(--t);background:var(--p2);border:1px solid var(--rd);padding:12px;border-radius:0;width:100%;margin:6px 0}
+button{width:auto;cursor:pointer;text-transform:uppercase;letter-spacing:1px;min-height:44px;border-color:var(--r)}
+button:hover:not(:disabled){background:var(--r);color:#000}
+button:disabled{opacity:.4;cursor:default}
+.scr{display:none;padding:18px;max-width:1400px;margin:0 auto}.scr.on{display:block}
+.center{text-align:center;padding-top:20vh}
+#start,#con{position:fixed;inset:0;background:#000;z-index:50;display:none;padding:18px;overflow:auto}
+#start.on{display:flex;align-items:center;justify-content:center}#con.on{display:block}
+#start button{font-size:28px;padding:18px 50px;box-shadow:0 0 20px color-mix(in srgb,var(--r) 50%,transparent)}
+#con pre{color:#fff;white-space:pre-wrap;margin:0}
+#con.off{animation:off .5s forwards}@keyframes off{50%{transform:scaleY(.01)}100%{transform:scale(0);opacity:0}}
+.box{border:1px solid var(--rd);background:var(--p1);padding:16px;box-shadow:0 0 12px color-mix(in srgb,var(--r) 15%,transparent)}
+.auth{max-width:380px;margin:12vh auto}
+.tabs{display:flex;gap:6px}.tabs button{flex:1}.tabs .a{background:var(--r);color:#000}
+.err{color:var(--err);min-height:1.3em}
+#sub{position:fixed;left:14px;right:auto;margin:0;width:fit-content;bottom:calc(12px + env(safe-area-inset-bottom));max-width:min(640px,calc(100vw - 28px));padding:2px 4px;color:#fff;font-weight:700;font-size:19px;line-height:1.35;z-index:200;display:none;text-align:left;pointer-events:none;background:none;border:0;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000}
+#sub .cp{color:#4da6ff}
+@media (max-width:600px){#sub{left:8px;font-size:15px;line-height:1.3;bottom:calc(8px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}}
+#sub.on{display:block}
+#bar{padding-left:136px!important;display:none;position:sticky;top:0;z-index:110;background:var(--bg);border-bottom:1px solid var(--rd);padding:8px 12px;gap:8px;align-items:center;flex-wrap:wrap}
+#bar.on{display:flex}#bar span{flex:1;color:var(--m)}#bar button{padding:6px 10px;min-height:36px}
+.hol{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.hol button{padding:28px 10px;font-size:18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools select{width:auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:12px}
+.card{border:1px solid var(--rd);background:var(--p1);display:flex;flex-direction:column}
+.card.over{opacity:.45}.arow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--p4);font-size:15px}.arow span{color:var(--m);text-align:right}#adm{max-height:85vh;overflow:auto}.sep{grid-column:1/-1;color:var(--r);border-top:1px solid var(--rd);padding-top:10px;text-transform:uppercase;letter-spacing:2px;font-size:15px}
+.img{height:170px;position:relative;z-index:100;background:var(--p3) center/cover;display:flex;align-items:center;justify-content:center;color:var(--rd)}
+.card .in{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{color:var(--r);font-size:18px}
+.need{display:flex;gap:2px;align-items:center}.need i{width:100%;height:8px;background:var(--p4)}.need i.f{background:var(--r);box-shadow:0 0 6px var(--r)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.row button,.row a{flex:1;padding:8px;font-size:14px;text-align:center}
+a.btn{display:inline-block;border:1px solid var(--r);color:var(--t);text-decoration:none;text-transform:uppercase;min-height:36px;line-height:20px}
+.st{font-size:14px;text-transform:uppercase;color:var(--m)}.st.res{color:var(--r)}
+#chat{height:max(420px,55vh);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px;background:var(--p6);border:1px solid var(--rd)}
+.msg{max-width:80%;padding:8px 10px;background:var(--p3);align-self:flex-start;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--p5)}.msg b{display:block;font-size:14px;color:var(--r)}.msg small{color:var(--m)}
+.q{border-left:3px solid var(--r);padding-left:6px;color:var(--m);font-size:15px}
+#qt{display:none;color:var(--m);border-left:3px solid var(--r);padding:4px 8px;margin-top:6px}
+.pay{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+dialog{background:var(--p1);color:var(--t);border:1px solid var(--r);max-width:420px;width:92vw}dialog::backdrop{background:#000b}
+#plus{display:none;position:fixed;right:16px;bottom:80px;width:56px;height:56px;border-radius:50%;font-size:30px;padding:0;z-index:120;background:var(--r);color:#000}
+#start.on~#mute,#con.on~#mute,#start.on~#snd,#con.on~#snd,#start.on~#lite,#con.on~#lite{display:none!important}
+#snd{display:none;position:fixed;left:8px;top:var(--st,50px);z-index:151;width:min(310px,calc(100vw - 16px));background:var(--p1)}
+#snd.on{display:block}#snd h3{margin:0 0 4px;font-size:16px}
+#snd label{display:block;margin-top:12px;font-size:14px;color:var(--m);text-transform:uppercase;letter-spacing:1px}
+#snd label b{display:block;color:var(--r);font-weight:400;letter-spacing:0;white-space:pre}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--r);margin:2px 0;height:26px}
+#snd .tools{margin-top:12px}
+#adm{max-width:940px;width:96vw}
+.atabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}.atabs button{flex:1;min-width:84px;padding:8px 6px;font-size:15px}.atabs .a{background:var(--r);color:#000}
+.stats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:10px}
+.stat{border:1px solid var(--rd);padding:8px 10px;background:var(--p2)}.stat b{display:block;font-size:20px;color:var(--r)}.stat span{font-size:13px;color:var(--m);text-transform:uppercase}
+#admc .arow{align-items:center}#admc .arow .row{flex:none;margin:0}#admc .arow .row button{flex:none;padding:6px 10px;min-height:32px}
+#admc h3{margin-top:16px}.bar2{display:inline-block;height:8px;background:var(--r);vertical-align:middle;box-shadow:0 0 6px var(--r)}
+.msg.sys{border-left:3px solid var(--r);background:var(--p5)}
+#f8s{min-height:1.3em;margin-bottom:4px}.ok{color:#7fd18b}.bad{color:var(--err)}
+
+#crt{position:fixed;inset:0;pointer-events:none;z-index:98;display:none;overflow:hidden;box-shadow:inset 0 0 130px rgba(0,0,0,var(--vig,.18));animation:crtf 5s steps(1) infinite}
+body.crt:not(.nofx) #crt{display:block}
+body.nofl #crt{animation:none}
+#crt:before{content:"";position:absolute;inset:0;background:var(--scan,repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px))}
+#crt:after{content:"";position:absolute;left:0;right:0;top:-25%;height:25%;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--gc,#fff) var(--gp,6%),transparent) 50%,transparent);animation:crtr var(--gs,6s) linear infinite}
+body.noglare #crt:after{display:none}
+body.nofx:after,body.crt:after{display:none}
+body.nofx h1,body.nofx h2,body.nofx h3{text-shadow:none}
+body.nofx .box,body.nofx .wl,body.nofx #start button{box-shadow:none}
+.hol button small{display:block;margin-top:6px;font-size:14px;opacity:.7;letter-spacing:1px}
+.cdl{color:var(--m);font-size:15px;margin:2px 0 6px}
+.cls{display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid;font-size:13px;letter-spacing:2px;vertical-align:middle}
+.c-s{color:#6fd06f}.c-e{color:#e6c84a}.c-k{color:var(--r)}
+.chg{font-size:14px;border-left:3px solid;padding-left:6px}.chg.dn{color:#6fd06f}.chg.up{color:#e6c84a}
+.pool{font-size:14px;color:var(--m)}
+#ipw{margin:8px 0}#ip{width:100%;max-width:340px;aspect-ratio:3/2;background:var(--p3) 50% 50%/cover no-repeat;border:1px solid var(--rd);cursor:grab;touch-action:none;user-select:none;position:relative;z-index:100}#ip.dr{cursor:grabbing;border-color:var(--r)}
+#view{max-width:560px;max-height:88vh;overflow:auto}.vimg{position:relative;z-index:100;height:240px;background:#000 center/contain no-repeat;margin-bottom:10px}#view h4{margin:12px 0 4px;color:var(--r);text-transform:uppercase;letter-spacing:2px;font-size:14px}#view p{margin:0;white-space:pre-wrap;text-align:left}
+.buys{display:flex;flex-wrap:wrap;gap:6px}.buys a.btn{white-space:nowrap;padding:10px 6px;flex:1 1 calc(33.33% - 6px);min-width:0;text-align:center;box-sizing:border-box;margin:0}.buys{margin-bottom:6px}
+#lnk .lk{margin-bottom:4px}
+.payr{display:flex;gap:6px}.payr select{flex:1;min-width:0}
+.pbar{height:8px;background:var(--p4);margin:8px 0}.pbar i{display:block;height:100%;background:var(--r)}
+#pool{max-height:85vh;overflow:auto}
+#bar b{font-weight:400}#bar .s{display:none}
+@media (max-width:600px){
+ #lite{font-size:11px!important;padding:4px 8px!important;min-height:30px!important;top:var(--mt,6px)!important;letter-spacing:0!important}
+ #mute{font-size:11px!important;padding:4px 8px!important;min-height:30px!important;left:6px!important;top:var(--mt,6px)!important;letter-spacing:0!important}
+ #bar{padding:6px 8px 6px 98px!important;gap:6px;flex-wrap:nowrap;min-height:42px}
+ #bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+ #bar button{padding:4px 8px;min-height:30px;font-size:11px;letter-spacing:0;flex:none;margin:0}
+ #bar .f{display:none}#bar .s{display:inline}
+ .scr{padding:12px}
+ h1{font-size:22px}
+ .tools{gap:6px}
+ .tools button,.tools select,.tools input{font-size:14px;padding:6px 9px;min-height:34px;margin:0;letter-spacing:0}
+ #main .tools #bm{width:100px!important}
+}
+input[type=checkbox]{accent-color:var(--r);width:auto;margin:0 8px 0 0;padding:0}.ck{display:flex!important;align-items:center;margin-top:10px!important}
+@keyframes crtr{to{transform:translateY(500%)}}@keyframes crtf{0%{opacity:1}7%{opacity:.9}9%{opacity:1}52%{opacity:.94}54%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#crt,#crt:after{animation:none}}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;background:linear-gradient(rgba(0,0,0,var(--dim)),rgba(0,0,0,var(--dim))),var(--bgimg) center/cover no-repeat}
+body.hasbg:before{display:block}
+.wlg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.wl{border:1px solid var(--c,var(--rd));border-left-width:5px;background:var(--p1);padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 12px color-mix(in srgb,var(--c,var(--r)) 18%,transparent)}
+.wl h3{margin:0;font-size:19px;color:var(--c,var(--r))}
+.wlt{display:flex;gap:6px;min-height:18px}.wlt span{font-size:12px;letter-spacing:1px;border:1px solid var(--c,var(--r));padding:1px 6px;color:var(--c,var(--r))}
+.wl .row{margin-top:auto}
+.sw{display:flex;gap:4px;flex-wrap:wrap}.sw button{flex:1;min-width:56px;padding:6px 4px;font-size:12px;min-height:34px;margin:0}.sw .a{outline:2px solid #fff}
+#cust{max-height:92vh;overflow:auto}#cust h4{margin:14px 0 2px;color:var(--r);text-transform:uppercase;letter-spacing:1px;font-size:15px}
+#hsub{margin:-4px 0 8px}
+#mute.inbar,#lite.inbar{position:static!important;left:auto!important;top:auto!important;margin:0!important;flex:none}
+#bar.hm{padding-left:12px!important}
+@media (max-width:600px){#bar.hm{padding-left:8px!important}#mute.inbar,#lite.inbar{min-height:30px!important}#bar{gap:4px!important}#bar button{padding:4px 6px!important}#mute.inbar,#lite.inbar{padding:4px 6px!important}}
+html.lite,html.lite body{--r:#fff!important;--rd:#9a9a9a!important;--bg:#000!important;--t:#fff!important;--m:#cfcfcf!important;--p1:#000!important;--p2:#080808!important;--p3:#101010!important;--p4:#4a4a4a!important;--p5:#222!important;--p6:#000!important;--err:#fff!important;--c:#fff!important}
+html.lite #sub .cp,html.lite .ok,html.lite .c-s,html.lite .c-e,html.lite .c-k,html.lite .chg.dn,html.lite .chg.up{color:#fff!important}
+html.lite .wl{--c:#fff!important}
+html.lite #crt{display:none!important}
+html.lite body:after{display:none!important}
+html.lw,html.lw body{--r:#000!important;--rd:#6a6a6a!important;--bg:#fff!important;--t:#000!important;--m:#222!important;--p1:#fff!important;--p2:#f5f5f5!important;--p3:#ececec!important;--p4:#b8b8b8!important;--p5:#ddd!important;--p6:#fff!important;--err:#000!important;--c:#000!important}
+html.lw .wl{--c:#000!important}
+html.lw button:hover:not(:disabled),html.lw .tabs .a,html.lw .atabs .a,html.lw #plus,html.lw #lite.on{background:#000!important;color:#fff!important}
+html.lw .sw .a{outline-color:#000}
+html.lw dialog::backdrop{background:#fffb}
+html.lite *,html.lite *:before,html.lite *:after{animation:none!important;transition:none!important;text-shadow:none!important;box-shadow:none!important;backdrop-filter:none!important}
+html.lite body.hasbg:before{display:none!important}
+#lite.on{background:var(--r);color:#000}
+@media (min-width:1000px){#main{max-width:1640px}.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}#adm{max-width:1100px}}
+#bar{flex-wrap:wrap!important}
+#bar>button{flex:1 1 auto!important;text-align:center}
+@media (max-width:600px){#bar>button{flex:1 1 calc(33% - 6px)!important;min-width:0!important;padding:6px 4px!important;min-height:34px!important}}
+#bar #who{order:10;flex:0 0 100%!important;width:100%;min-width:0;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;word-break:break-word;margin-top:2px}
+#bar.on{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px!important;align-items:stretch}
+#bar.on>button{flex:none!important;width:100%!important;min-height:42px!important;height:100%;padding:6px 4px!important;font-size:15px!important;letter-spacing:0!important;white-space:nowrap;margin:0!important;display:flex;align-items:center;justify-content:center;text-align:center}
+#bar .f{display:inline!important}#bar .s{display:none!important}
+#bar #who{grid-column:1/-1;text-align:center!important;margin:2px 0 0!important;font-size:16px}
+@media (max-width:600px){#bar.on{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}#bar.on>button{font-size:13px!important;min-height:40px!important}#bar #who{font-size:15px}}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px}#chatx,#chatbtn{display:none}
+ #mside:not(.open){display:none}
+ #mside.open{display:flex;flex-direction:column;position:fixed;inset:0;height:100vh;height:100dvh;z-index:130;background:var(--bg);padding:10px 12px calc(52px + env(safe-area-inset-bottom));box-sizing:border-box}
+ #mside.open{align-items:center}#mside.open>*{width:100%;max-width:1000px}#mside.open .chead{flex:none;padding-bottom:8px;border-bottom:1px solid var(--rd)}#mside.open .chead h2{margin:0!important}
+ #mside.open #chatx{display:flex;align-items:center;justify-content:center;width:46px;height:46px;font-size:22px;padding:0;margin:0}
+ #mside.open #chat{flex:1;height:auto;min-height:0;margin-top:8px}
+ #mside.open #qt,#mside.open>div:last-child{flex:none}
+ #chatbtn{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:16px;z-index:120;height:48px;padding:0 18px;border-radius:24px;background:var(--bg);margin:0}
+ #chatbtn i{display:none;min-width:22px;height:22px;line-height:22px;border-radius:11px;text-align:center;font-style:normal;font-size:13px;background:var(--r);color:#000;padding:0 5px}
+ #chatbtn i.on{display:inline-block}
+ body.chatopen #chatbtn,body.chatopen #plus{display:none!important}
+
+html.lw #chatbtn i{color:#fff}
+.ctabs{display:flex;gap:6px;margin:8px 0}.ctabs button{flex:1;margin:0;padding:10px 6px;display:flex;align-items:center;justify-content:center;gap:8px}.ctabs .a{background:var(--r);color:#000}
+.ctabs i{display:none;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;font-style:normal;font-size:12px;background:var(--r);color:#000;padding:0 5px}.ctabs i.on{display:inline-block}.ctabs .a i{background:#000;color:var(--r)}
+#mside:not(.open) .ctabs{display:none}#mside.open>.ctabs{flex:none}
+body:not(.inmain) #chatbtn{display:none!important}
+#view .vact{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}#view .vact button{flex:1 1 auto;margin:0}
+.msg .q{cursor:pointer;text-decoration:underline dotted}#qt{cursor:pointer}
+html.lw .ctabs .a,html.lw #chatbtn i{color:#fff!important}html.lw .ctabs .a i{background:#fff;color:#000}
+html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{border:2px solid var(--r);box-sizing:border-box}
+</style>
+</head>
+<body class="crt">
+<div id="start" class="on"><button id="go">START</button></div>
+<div id="con"><pre id="pre"></pre><button id="skip" style="position:fixed;right:14px;top:14px">Skip</button></div>
+<div id="sub"></div><div id="crt"></div>
+<button id="lite" title="Turn off all effects and sound: light black-and-white mode" style="margin:0;position:fixed;left:var(--ll,120px);top:var(--mt,8px);z-index:150;padding:6px 10px;min-height:36px;width:auto">Effects: on</button><button id="mute" style="margin:0;position:fixed;left:8px;top:var(--mt,8px);z-index:150;padding:6px 10px;min-height:36px;width:auto">Sound: on</button>
+<div id="snd" class="box"><h3>Audio configuration</h3>
+<label>Music<b id="vmv"></b><input type="range" id="vm" min="0" max="100"></label>
+<label>C.A.S.S.I.E.<b id="vcv"></b><input type="range" id="vc" min="0" max="100"></label>
+<label>Effects (beeps)<b id="vfv"></b><input type="range" id="vf" min="0" max="100"></label>
+<div class="tools"><button id="mall" type="button">Mute all</button><button id="sndr" type="button">Reset</button><button id="sndx" type="button">Close</button></div></div>
+<div id="bar"><span id="who"></span><button id="back"><b class="f">← Back</b><b class="s">←</b></button><button id="hubbtn"><b class="f">Wishlists</b><b class="s">Lists</b></button><button id="bug"><b class="f">Report a bug</b><b class="s">Bug</b></button><button id="out">Logout</button></div>
+
+<div id="auth" class="scr"><div class="box auth">
+<h2>Identification</h2>
+<div class="tabs"><button id="tl" class="a">Login</button><button id="tr">Register</button></div>
+<input id="lg" placeholder="Login" autocomplete="username" autocapitalize="none">
+<input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<div class="err" id="aerr"></div>
+<button id="asub" style="width:100%">Enter</button><button id="aback" style="width:100%;border-color:var(--rd)">← Back</button>
+<p style="color:var(--m);font-size:14px">Do not use your real password. Login: 3-20 letters, digits or _. Password: 6+ characters.</p>
+</div></div>
+
+<div id="budget" class="scr"><div class="box auth">
+<h2>Gift budget</h2><p>What amount do you have for a gift? (PLN / zł)</p>
+<input id="bv" type="number" min="0" inputmode="numeric" placeholder="e.g. 300">
+<button id="bok" style="width:100%">Confirm</button>
+<button id="bskip" style="width:100%;border-color:var(--rd)">Show everything</button>
+</div></div>
+
+<div id="hub" class="scr"><div class="tools"><h2 style="margin:.3em 0">Wishlists</h2><button id="hubadm" style="display:none">Admin panel</button></div><p style="color:var(--m)">Pick a wishlist. Everyone can create their own.</p><div id="hubnote" class="err"></div><div class="wlg" id="hubg"></div></div>
+
+<div id="holiday" class="scr"><h2>Select event</h2><div class="hol">
+<button data-h="Birthday">Birthday<small data-cd="Birthday"></small></button><button data-h="Boys' Day">Boys' Day<small data-cd="Boys' Day"></small></button><button data-h="New Year">New Year<small data-cd="New Year"></small></button></div></div>
+
+<div id="main" class="scr">
+<h1 id="ht"></h1><div class="st" id="hsub"></div><div class="cdl" id="cdl"></div>
+<div class="tools"><input id="bm" type="number" min="0" inputmode="numeric" placeholder="Budget" style="width:150px"><button id="bset">Set budget</button>
+<select id="sort"><option value="need">Sort: most needed</option><option value="price">Sort: price low-high</option></select>
+<button id="chg">Change event</button><button id="cbtn" style="display:none">Customize</button><button id="fxbtn" style="display:none">CRT effects</button><button id="admbtn" style="display:none">Admin panel</button><button id="seed" style="display:none">Load starter gifts</button><button id="dedupe" style="display:none">Remove duplicates</button></div>
+<div class="mlay"><div class="mleft"><div class="grid" id="grid"></div></div>
+<aside class="mside" id="mside">
+<div class="chead"><h2 style="margin-top:34px">Chat</h2><button type="button" id="chatx" aria-label="Close chat">✕</button></div>
+<div class="ctabs"><button type="button" data-ct="list">Current wishlist<i id="cbl"></i></button><button type="button" data-ct="global">Global chat<i id="cbg"></i></button></div>
+<div id="chat"></div>
+<div id="qt" title="Open this gift"></div>
+<div style="display:flex;gap:6px"><input id="mt" maxlength="500" placeholder="Message"><button id="ms">Send</button></div>
+
+</aside></div>
+<div id="paysec"><h2 style="margin-top:34px">Payment</h2><div class="pay" id="paybox"></div>
+<p style="color:var(--m);font-size:14px;margin-top:30px">Do not send CVV or expiry date anywhere.</p></div>
+
+</div>
+
+<button id="chatbtn">Chat<i id="chatbadge"></i></button>
+<button id="plus">+</button>
+<dialog id="adm"><h3>Admin panel</h3><div class="atabs" id="atabs"><button data-t="over">Overview</button><button data-t="lists">Lists</button><button data-t="gifts">Gifts</button><button data-t="pools">Pools</button><button data-t="people">People</button><button data-t="chat">Chat</button><button data-t="tools">Tools</button></div><div id="admc"></div><p style="color:var(--m);font-size:14px">People who registered before this update appear in "People" after their next login.</p><button id="admx" type="button">Close</button></dialog>
+<dialog id="cust"><h3>Customize my wishlist</h3>
+<input id="cn" maxlength="40" placeholder="Wishlist title">
+<h4>Color scheme</h4><div class="sw" id="sw"></div><input type="range" id="ch" min="0" max="359">
+<h4>Background image</h4><input id="cb" type="file" accept="image/*"><input id="cbu" placeholder="or image link (https://...)">
+<label style="font-size:14px;color:var(--m)">Dimming</label><input type="range" id="cd" min="0" max="90"><button type="button" id="cbx">Remove image</button>
+<h4>Music</h4><input id="cm" type="file" accept="audio/*"><input id="cmu" placeholder="or direct audio link (https://...mp3)"><div class="st" id="cms"></div><button type="button" id="cmx">Standard music</button>
+<h4>Payment details (shown at the bottom of your list)</h4>
+<div class="st">Slot 1</div><div class="payr"><select id="pt1" title="Method"><option value="blik" selected>BLIK</option><option value="card">Card</option><option value="iban">Bank transfer (IBAN)</option><option value="paypal">PayPal</option><option value="revolut">Revolut</option><option value="wise">Wise</option><option value="monobank">Monobank / UA bank</option><option value="zelle">Zelle</option><option value="venmo">Venmo</option><option value="cashapp">Cash App</option><option value="swish">Swish</option><option value="vipps">Vipps</option><option value="mobilepay">MobilePay</option><option value="twint">Twint</option><option value="ideal">iDEAL</option><option value="bizum">Bizum</option><option value="satispay">Satispay</option><option value="other">Other method</option></select><select id="pc1" title="Country"><option selected>PL</option><option>UA</option><option>DE</option><option>CZ</option><option>SK</option><option>LT</option><option>LV</option><option>EE</option><option>GB</option><option>US</option><option>CA</option><option>NL</option><option>BE</option><option>FR</option><option>IT</option><option>ES</option><option>PT</option><option>AT</option><option>CH</option><option>SE</option><option>NO</option><option>DK</option><option>FI</option><option>IE</option><option>HU</option><option>RO</option><option>BG</option><option>HR</option><option>GR</option><option>TR</option><option>GE</option><option>MD</option><option>KZ</option><option>BY</option><option>OTHER</option></select></div><input id="pv1" placeholder="" maxlength="80"><div class="st">Slot 2</div><div class="payr"><select id="pt2" title="Method"><option value="blik">BLIK</option><option value="card" selected>Card</option><option value="iban">Bank transfer (IBAN)</option><option value="paypal">PayPal</option><option value="revolut">Revolut</option><option value="wise">Wise</option><option value="monobank">Monobank / UA bank</option><option value="zelle">Zelle</option><option value="venmo">Venmo</option><option value="cashapp">Cash App</option><option value="swish">Swish</option><option value="vipps">Vipps</option><option value="mobilepay">MobilePay</option><option value="twint">Twint</option><option value="ideal">iDEAL</option><option value="bizum">Bizum</option><option value="satispay">Satispay</option><option value="other">Other method</option></select><select id="pc2" title="Country"><option>PL</option><option selected>UA</option><option>DE</option><option>CZ</option><option>SK</option><option>LT</option><option>LV</option><option>EE</option><option>GB</option><option>US</option><option>CA</option><option>NL</option><option>BE</option><option>FR</option><option>IT</option><option>ES</option><option>PT</option><option>AT</option><option>CH</option><option>SE</option><option>NO</option><option>DK</option><option>FI</option><option>IE</option><option>HU</option><option>RO</option><option>BG</option><option>HR</option><option>GR</option><option>TR</option><option>GE</option><option>MD</option><option>KZ</option><option>BY</option><option>OTHER</option></select></div><input id="pv2" placeholder="" maxlength="80"><div class="st">Choose a method and a country for each slot - you can use two BLIKs, two cards or any mix. Only the number / address. Never CVV or expiry date. Leave a slot empty to hide it.</div>
+<h4 id="fxh">Effects</h4>
+<label class="ck"><input type="checkbox" id="fxoff">Turn off ALL effects</label>
+<div id="fxset">
+<label style="font-size:14px;color:var(--m)">Scanline map</label><select id="fxs"><option value="lines">Lines</option><option value="grid">Grid</option><option value="dots">Dots</option><option value="none">None</option></select>
+<label style="font-size:14px;color:var(--m)">Scanline strength</label><input type="range" id="fxa" min="0" max="100">
+<label style="font-size:14px;color:var(--m)">Glare (shine) strength - 0 = off</label><input type="range" id="fxg" min="0" max="100">
+<label style="font-size:14px;color:var(--m)">Glare color</label><select id="fxc"><option value="white">White</option><option value="accent">Theme color</option></select>
+<label style="font-size:14px;color:var(--m)">Glare speed</label><select id="fxv"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select>
+<label style="font-size:14px;color:var(--m)">Edge shadow</label><input type="range" id="fxb" min="0" max="100">
+<label class="ck"><input type="checkbox" id="fxf">Screen flicker</label>
+</div><button type="button" id="fxr">Reset effects</button>
+<div class="err" id="cerr"></div>
+<button type="button" id="csave">Save</button> <button type="button" id="ccancel">Cancel</button> <button type="button" id="cdel" style="display:none">Delete wishlist</button></dialog>
+<dialog id="pool"><h3 id="pt">Chip in</h3><div id="pb"></div>
+<input id="pa" type="number" min="1" inputmode="numeric" placeholder="Your amount, zł"><div class="err" id="perr"></div>
+<button id="ps" type="button">Save my amount</button> <button id="pr" type="button">Remove mine</button> <button id="px" type="button">Close</button></dialog>
+<dialog id="gf"><form method="dialog" id="gform"><h3 id="gt">Gift</h3>
+<input id="f1" placeholder="Title" required><textarea id="f2" placeholder="Description" rows="3"></textarea><textarea id="fw" placeholder="Why do I need this? (optional)" rows="3"></textarea>
+<input id="f3" type="number" placeholder="Price (zł)" required><input id="f4" type="number" min="0" max="10" placeholder="Need 0-10" required>
+<input id="f5" type="hidden"><div id="lnk"></div>
+<button type="button" id="f8" style="width:100%">Auto-fill price and image from link</button><div class="st" id="f8s"></div>
+<input id="f7" placeholder="Image URL (optional)"><input id="f6" type="file" accept="image/*">
+<div id="ipw" hidden><div id="ip" title="Drag the photo"></div><div class="st" id="ipn">Drag the photo to choose which part is visible on the card</div></div>
+<div class="err" id="ferr"></div>
+<button type="submit">Save</button> <button type="button" id="fc">Cancel</button></form></dialog>
+
+<dialog id="fxm"><h3>Effects</h3><p style="color:var(--m);font-size:15px;margin-top:0">Black-and-white modes turn off all effects, animations, music, sound effects and C.A.S.S.I.E. (voice and subtitles). Photos stay in colour.</p>
+<button data-lm="0" style="width:100%">Full effects</button><button data-lm="bw" style="width:100%">Black &amp; white · dark</button><button data-lm="wb" style="width:100%">White &amp; black · light</button><button type="button" id="fxmx" style="width:100%;border-color:var(--rd)">Close</button></dialog>
+<dialog id="view"><div id="vb"></div><button type="button" id="vx" style="width:100%">Close</button></dialog>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,addDoc,setDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyDp1XT1znUwjkNllYvcimihJUIZ4fnPsZM",authDomain:"scp-wishlist.firebaseapp.com",projectId:"scp-wishlist",storageBucket:"scp-wishlist.firebasestorage.app",messagingSenderId:"155539421278",appId:"1:155539421278:web:3ce17fab66de7a493b9ccf"});
+const auth=getAuth(app),db=getFirestore(app);
+const ADMIN="simeon_alyushev",MAIL="simeon.alyushev@gmail.com",DOM="@wishlist.app";
+const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let allPledges=[],users=[],allGifts=[],allMsgs=[],wls=[],cur=null,seenAll=null,wlErr="",loaded=false,muted=false,gifts=[],msgs=[],hol="",budget=null,quote="",editId=null,mode="login",unsubs=[];
+const cssUrl=u=>String(u).replace(/["'()\s<>]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase()).replace(/&/g,"&amp;"),me=()=>auth.currentUser,name=()=>me()?.email.split("@")[0],isAdmin=()=>name()===ADMIN,isOwner=()=>!!cur&&cur.ownerName===name(),canEd=()=>isAdmin()||isOwner(),inCur=g=>!!cur&&(g.wl||"main")===cur.id,inChat=m=>!!cur&&((m.wl||"main")===cur.id||m.wl==="*");
+
+/* sound: everything goes through ONE AudioContext (music / CASSIE / effects have their own volume), so beeps can never cut the voice */
+const DEF={music:20,cassie:100,fx:100};let vol={...DEF};
+try{const o=JSON.parse(localStorage.getItem("vol")||"{}");for(const k in DEF)if(Number.isFinite(+o[k])&&o[k]!==null)vol[k]=Math.min(100,Math.max(0,+o[k]))}catch{}
+let ac=null,gM,gV,gF,va=null,vaR=false,bgR=false,bgVol=0;
+const applyVol=()=>{if(ac){gV.gain.value=vol.cassie/100;gF.gain.value=vol.fx/100}if(va&&!vaR)va.volume=vol.cassie/100};
+const ctx=()=>{if(ac)return ac;try{ac=new(window.AudioContext||window.webkitAudioContext)();gM=ac.createGain();gV=ac.createGain();gF=ac.createGain();gM.gain.value=0;gM.connect(ac.destination);gV.connect(ac.destination);gF.connect(ac.destination);applyVol()}catch{ac=null}return ac};
+const tone=(f,d,t="square",v=.04,w=0)=>{if(muted||vol.fx<=0)return;try{const a=ctx();if(!a)return;if(a.state==="suspended")a.resume();const o=a.createOscillator(),g=a.createGain(),st=a.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,st);g.gain.exponentialRampToValueAtTime(.0001,st+d);o.connect(g);g.connect(gF);o.start(st);o.stop(st+d)}catch{}};
+const beep=(f=700,d=.05,t="square")=>tone(f,d,t);
+const sfx={ok:()=>{tone(600,.08);tone(900,.14,"square",.04,.09)},err:()=>{tone(200,.3,"sawtooth",.05);tone(150,.3,"sawtooth",.05,.12)},send:()=>tone(1000,.06),recv:()=>{tone(700,.1,"sine",.07);tone(1050,.15,"sine",.07,.1)},open:()=>tone(450,.12,"triangle",.06),del:()=>{tone(520,.08);tone(300,.14,"square",.04,.09)},copy:()=>tone(1300,.06,"sine",.07)};
+document.addEventListener("click",e=>{if(e.target.closest("button,a.btn"))beep()});
+/* hover beeps stay silent while CASSIE is talking */
+document.addEventListener("mouseover",e=>{if(!busy&&e.target.closest("button")&&matchMedia("(hover:hover)").matches)beep(1200,.02)});
+const sub=$("sub");
+let q=[],busy=false,curAnn=false,curA=null,stopCur=null;
+/* SCP:SL-style subtitles: text is typed out in sync with the voice */
+const PFX="C.A.S.S.I.E.: ";let tRaf=0,tFull="",tTimed=0;
+function fillSub(n){const a=Math.min(n,PFX.length),c=document.createElement("span"),h=document.createElement("span");c.className="cp";c.textContent=tFull.slice(0,a);h.style.opacity="0";h.textContent=tFull.slice(n);sub.textContent="";sub.append(c,tFull.slice(a,n),h)}
+function paint(p){fillSub(PFX.length+Math.floor((tFull.length-PFX.length)*p))}
+function typeStart(text){cancelAnimationFrame(tRaf);tFull=PFX+text;tTimed=0;paint(0);
+ const tick=()=>{let p=0;const a=curA;if(a&&isFinite(a.duration)&&a.duration>0&&!a.paused)p=a.currentTime/(a.duration*.6);else if(tTimed)p=(performance.now()-tTimed)/Math.max(700,text.length*22);p=Math.min(1,p);paint(p);if(p<1)tRaf=requestAnimationFrame(tick)};tRaf=requestAnimationFrame(tick)}
+/* quick "erase" at the end: the text is wiped from the right in ~0.3 s */
+const paintN=fillSub;
+function eraseSub(){cancelAnimationFrame(tRaf);const t0=performance.now(),N=tFull.length,D=320,tick=()=>{const k=Math.min(1,(performance.now()-t0)/D);paintN(Math.floor(N*(1-k)));if(k<1)tRaf=requestAnimationFrame(tick);else sub.classList.remove("on")};tRaf=requestAnimationFrame(tick)}
+const timedEnd=end=>{tTimed=performance.now();return setTimeout(end,Math.max(3000,tFull.length*45+800))};
+/* a running announcement (MTF etc.) is not cut by small UI voice lines - the beep plays instead */
+var LM="0";
+function say(file,text,fb){if(LM!=="0")return;const seq=file==="welcome"||file==="login_request";if(busy&&curAnn&&!seq&&!file.startsWith("ann_")){fb&&fb();return}if(busy&&!seq){q.length=0;stopCur&&stopCur()}q.push([file,text,fb]);if(!busy)next()}
+function next(){const it=q.shift();if(!it){busy=false;return}busy=true;const [file,text,fb]=it;curAnn=file.startsWith("ann_");
+ typeStart(text);sub.classList.add("on");let fin=false;
+ const end=()=>{if(fin)return;fin=true;cancelAnimationFrame(tRaf);paint(1);if(curA){curA.onended=curA.onerror=null;curA.pause();curA=null}
+  if(q.length)next();else{busy=false;setTimeout(()=>{if(!busy)eraseSub()},900)}};
+ stopCur=end;if(muted)return timedEnd(end);play(file,end,["mp3","m4a","wav"],fb)}
+/* ONE persistent voice element: unlocked by the START click (works on iOS), routed through the shared AudioContext */
+const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function vaInit(){if(va)return;va=new Audio();va.preload="auto";const a=ctx();if(a){try{a.createMediaElementSource(va).connect(gV);vaR=true}catch{}}applyVol();va.src=SIL;va.play().catch(()=>{})}
+function play(file,end,ext,fb){const x=ext[0];if(!x){fb&&fb();return timedEnd(end)}vaInit();curA=va;va.onended=end;va.onerror=()=>play(file,end,ext.slice(1),fb);va.src="audio/"+file+"."+x;va.play().catch(e=>{if(e.name==="NotAllowedError")timedEnd(end)})}
+/* background music: endless loop, ducks while CASSIE speaks */
+const bg=new Audio("audio/music.mp3");bg.loop=true;bg.preload="auto";bg.volume=0;let bgOn=false;
+let mSig="null|",mTok=0,musicErr=null;const blobCache=new Map();
+function playSrc(src,ext){bg.onerror=null;bg.crossOrigin=ext?"anonymous":null;bg.src=src;bg.loop=true;bg.onerror=()=>{if(!/audio\/music\.mp3$/.test(bg.src)){musicErr&&musicErr();mSig="null|";bg.onerror=null;bg.crossOrigin=null;bg.src="audio/music.mp3";if(bgOn&&!muted)bg.play().catch(()=>{})}};if(bgOn&&!muted&&!document.hidden)bg.play().catch(()=>{})}
+async function blobUrl(id,m){const k=id+":"+m.v;if(blobCache.has(k))return blobCache.get(k);let b64="";for(let i=0;i<m.n;i++){const d=await getDoc(doc(db,"blobs",id+"_"+i));if(!d.exists())return null;b64+=d.data().data}
+ const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"}));blobCache.set(k,url);return url}
+function setMusic(m,id){const sig=JSON.stringify(m||null)+"|"+(id||"");if(sig===mSig)return;mSig=sig;const tok=++mTok;
+ (async()=>{let src="audio/music.mp3",ext=false;try{if(m&&m.type==="url"&&/^https?:\/\//i.test(m.url)){src=m.url;ext=true}else if(m&&m.type==="blob")src=await blobUrl(id,m)||src;else if(m&&m.type==="local")src=m.src}catch{}if(tok===mTok)playSrc(src,ext)})()}
+const bgStart=()=>{bgOn=true;const a=ctx();if(a){if(!bgR){try{a.createMediaElementSource(bg).connect(gM);bgR=true}catch{}}if(a.state==="suspended")a.resume()}vaInit();if(!muted&&!document.hidden)bg.play().catch(()=>{})};
+setInterval(()=>{const t=muted?0:(busy?.4:1)*vol.music/100*.5,d=t-bgVol;bgVol=Math.abs(d)<.0005?t:bgVol+d*.15;if(bgR){gM.gain.value=bgVol;bg.volume=1}else bg.volume=Math.min(1,bgVol)},80);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)bg.pause();else{if(ac&&ac.state!=="running")ac.resume().catch(()=>{});if(bgOn&&!muted)bg.play().catch(()=>{})}});
+const setMute=m=>{muted=m;if(m)bg.pause();else if(bgOn&&!document.hidden)bg.play().catch(()=>{});$("mute").textContent="Sound: "+(m?"off":"on");$("mall").textContent=m?"Unmute":"Mute all";try{localStorage.setItem("muted",m?"1":"0")}catch{}if(m){q.length=0;stopCur&&stopCur();document.querySelectorAll("audio").forEach(x=>x.pause())}};
+try{if(localStorage.getItem("muted")==="1")setMute(true)}catch{}
+/* volume panel */
+const VOLS=[["music","vm"],["cassie","vc"],["fx","vf"]],bars=v=>{const n=Math.round(v/10);return "["+"█".repeat(n)+"░".repeat(10-n)+"] "+v+"%"};
+const volUI=()=>VOLS.forEach(([k,id])=>{$(id).value=vol[k];$(id+"v").textContent=bars(vol[k])}),saveVol=()=>{try{localStorage.setItem("vol",JSON.stringify(vol))}catch{}};
+VOLS.forEach(([k,id])=>$(id).oninput=()=>{vol[k]=+$(id).value;applyVol();volUI();saveVol()});
+$("vc").onchange=()=>{if(!muted)say("msg_sent","Data entered.")};$("vf").onchange=()=>sfx.ok();
+$("mute").onclick=()=>{volUI();$("snd").classList.toggle("on")};$("sndx").onclick=()=>$("snd").classList.remove("on");
+$("mall").onclick=()=>setMute(!muted);$("sndr").onclick=()=>{vol={...DEF};applyVol();volUI();saveVol()};
+volUI();
+
+
+/* random facility announcements */
+const ANN=[
+["ann_mtf","Mobile Task Force Unit Epsilon-11, designated HOTEL-3, has entered the facility. All remaining personnel are advised to proceed with standard evacuation protocols until an MTF squad reaches your destination. Awaiting designation of 2 remaining SCP subjects."],
+["ann_scp","Unit entered zone. SCP detected."],
+["ann_hazard","Warning. Hazard activated."],
+["ann_granted_all","Access granted to all personnel."],
+["ann_lockdown","Access denied. Danger detected. Facility lockdown engaged."],
+["ann_danger","Access denied. Danger detected."]
+];
+let annOn=false,lastA=-1;
+/* MTF arrival: first after ~1 min on the list, then every 3-4 min. Other announcements: every 2-4 min.
+   If busy / muted / not on the list when the time comes, retry in 10 s instead of skipping. */
+function ann(){if(annOn)return;annOn=true;
+ const run=(first,again,fn)=>{const go=()=>{if($("main").classList.contains("on")&&!muted&&!busy){fn();setTimeout(go,again())}else setTimeout(go,10000)};setTimeout(go,first)};
+ const mtf=ANN.find(a=>a[0]==="ann_mtf"),others=ANN.filter(a=>a!==mtf);
+ run(50000+Math.random()*20000,()=>180000+Math.random()*60000,()=>say(...mtf));
+ run(120000+Math.random()*60000,()=>120000+Math.random()*120000,()=>{let i;do{i=Math.floor(Math.random()*others.length)}while(others.length>1&&i===lastA);lastA=i;say(...others[i])})}
+
+/* screens */
+let scr="start";
+const show=id=>{scr=id;if(chatOpen)closeChat();document.body.classList.toggle("inmain",id==="main");if(id!=="main"){unread.l=0;badge()}setTimeout(()=>{try{alignMute()}catch{}},0);sfx.open();document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$("bar").classList.toggle("on",id!=="auth");if(id!=="main"){applyLook(null);$("plus").style.display="none"}scrollTo(0,0)};
+
+/* navigation: Back button, browser back, return to START */
+function showStart(){scr="start";document.body.classList.remove("inmain");started=false;skipped=false;$("pre").textContent="";$("con").classList.remove("on","off");document.querySelectorAll(".scr").forEach(x=>x.classList.remove("on"));$("bar").classList.remove("on");applyLook(null);$("plus").style.display="none";$("start").classList.add("on");sfx.open();scrollTo(0,0)}
+function goBack(){if(chatOpen){closeChat();return true}const t=({main:()=>cur&&cur.id==="main"?show("holiday"):toHub(),holiday:()=>toHub(),hub:()=>LM!=="0"?showStart():show("budget"),budget:()=>showStart(),auth:()=>showStart()})[scr];if(t){t();return true}return false}
+$("back").onclick=goBack;$("aback").onclick=goBack;
+try{history.replaceState({a:1},"");history.pushState({b:1},"");addEventListener("popstate",()=>{if(scr!=="start"&&scr!=="con"){goBack();history.pushState({b:1},"")}else history.back()})}catch{}
+
+/* intro */
+const lines=["BIOS v2.04 ........ OK","MEMORY CHECK ........ 65536 KB OK","MOUNTING /SECTOR/GIFTS ...","CONNECTING TO FACILITY NETWORK ...","> LINK ESTABLISHED","LOADING WISHLIST DATABASE ... DONE","","C.A.S.S.I.E. ONLINE","> STANDBY"];
+let skipped=false,started=false;
+async function fastStart(){bgStart();$("start").classList.remove("on");started=true;await auth.authStateReady();me()?afterLogin():show("auth")}
+$("go").onclick=async()=>{if(LM!=="0")return fastStart();bgStart();$("start").classList.remove("on");$("con").classList.add("on");beep(300,.2,"sawtooth");
+ for(const l of lines){if(skipped)break;$("pre").textContent+=l+"\n";if(!busy)beep(900,.03);
+  if(l.includes("C.A.S.S.I.E.")){say("welcome","Attention, all personnel. The wishlist terminal is now online. Please proceed to identification.");await wait(1800)}
+  await wait(l?650:300)}
+ endIntro()};
+$("skip").onclick=()=>{skipped=true;endIntro()};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function endIntro(){if(started)return;started=true;$("con").classList.add("off");await wait(500);$("con").classList.remove("on");
+ await auth.authStateReady();me()?afterLogin():(show("auth"),say("login_request","Identification required. Unauthorized personnel are not welcome here."))}
+
+/* auth */
+const setMode=m=>{mode=m;$("tl").classList.toggle("a",m=="login");$("tr").classList.toggle("a",m=="reg");$("asub").textContent=m=="login"?"Enter":"Create account";$("aerr").textContent=""};
+$("tl").onclick=()=>setMode("login");$("tr").onclick=()=>setMode("reg");
+$("asub").onclick=async()=>{const l=$("lg").value.trim().toLowerCase(),p=$("pw").value;$("aerr").textContent="";
+ if(!/^[a-z0-9_]{3,20}$/.test(l))return $("aerr").textContent="Login: 3-20 letters, digits or _";
+ try{mode=="reg"?await createUserWithEmailAndPassword(auth,l+DOM,p):await signInWithEmailAndPassword(auth,l+DOM,p);sfx.ok();say("access_granted","Security clearance confirmed. Access granted. Welcome, personnel.");afterLogin(mode=="reg")}
+ catch(e){const c=e.code||"";sfx.err();say("access_denied","Access denied. User unauthorized. Facility security activated.");
+  $("aerr").textContent=c.includes("in-use")?"This login is taken":c.includes("weak")?"Password too short (6+)":c.includes("operation-not")?"Enable Email/Password in Firebase":/invalid-credential|user-not-found|wrong-password|invalid-login/.test(c)?"Wrong login or password":"Error: "+(c||e.message)}};
+$("out").onclick=async()=>{allPledges=[];users=[];gifts=[];msgs=[];allGifts=[];allMsgs=[];wls=[];cur=null;seenAll=null;seen=null;seenL=null;seenG=null;unread={l:0,g:0};badge();loaded=false;say("goodbye","Facility lockdown terminated, personnel.");unsubs.forEach(u=>u());unsubs=[];await signOut(auth);budget=null;show("auth")};
+
+/* flow */
+function afterLogin(isNew){setDoc(doc(db,"users",me().uid),{name:name(),last:serverTimestamp(),...(isNew?{created:serverTimestamp()}:{})},{merge:true}).catch(()=>{});$("who").textContent=name()+(isAdmin()?" [ADMIN]":"");startData();if(LM!=="0"){budget=null;toHub()}else show("budget")}
+$("bok").onclick=()=>{budget=parseFloat($("bv").value)||null;toHub()};$("bskip").onclick=()=>{budget=null;toHub()};
+document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hol=b.dataset.h;say("event_selected","Enter zone.",sfx.ok);enterMain()});
+$("chg").onclick=()=>{say("change_event","Enter zone.");$("plus").style.display="none";show("holiday")};
+$("bug").onclick=()=>{say("bug_report","Warning. System malfunction.");location.href="mailto:"+MAIL+"?subject=SCP%20Wishlist%20bug&body="+encodeURIComponent("User: "+name()+"\nDescribe the problem:\n")};
+
+/* data */
+function startData(){if(unsubs.length)return;
+ if(isAdmin())unsubs.push(onSnapshot(collection(db,"users"),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));if($("adm").open)renderAdm()},e=>console.error(e)));
+ unsubs.push(onSnapshot(collection(db,"wishlists"),s=>{wlErr="";wls=s.docs.map(d=>({id:d.id,...d.data()}));
+  if(cur){const w=getWl(cur.id);if(w){const o=JSON.stringify([cur.theme,cur.bg,cur.dim,cur.music,cur.fx,cur.pay]);cur=w;renderPay();if($("main").classList.contains("on")&&!$("cust").open){if(JSON.stringify([w.theme,w.bg,w.dim,w.music,w.fx,w.pay])!==o)applyLook(cur);$("ht").textContent=cur.id==="main"?hol:cur.title}}else if(cur.id!=="main"&&$("main").classList.contains("on")){cur=null;toHub()}}
+  hubRefresh();if($("adm").open)renderAdm()},e=>{wlErr=e.code||"error";console.error(e);hubRefresh()}));
+ unsubs.push(onSnapshot(collection(db,"pledges"),s=>{allPledges=s.docs.map(d=>({id:d.id,...d.data()}));render();refreshView();if($("pool").open)renderPool();if($("adm").open)renderAdm()},e=>console.error(e)));
+ unsubs.push(onSnapshot(collection(db,"gifts"),s=>{allGifts=s.docs.map(d=>({id:d.id,...d.data()}));gifts=allGifts.filter(inCur);loaded=true;render();refreshView();hubRefresh();if($("adm").open)renderAdm()},e=>console.error(e)));
+ unsubs.push(onSnapshot(query(collection(db,"messages"),orderBy("ts","desc"),limit(300)),s=>{allMsgs=s.docs.map(d=>({id:d.id,...d.data()})).reverse();
+  if(seenAll){const b=allMsgs.find(m=>!seenAll.has(m.id)&&m.sys&&ANN.some(a=>a[0]===m.sys));if(b){const a=ANN.find(a=>a[0]===b.sys);say(a[0],a[1])}}seenAll=new Set(allMsgs.map(m=>m.id));
+  msgs=allMsgs.filter(inChat);renderChat();if($("adm").open&&aTab=="chat")renderAdm()}))}
+function render(){cdRefresh();if(!cur)return;renderPay();$("cbtn").style.display=$("fxbtn").style.display=isOwner()?"inline-block":"none";$("chg").style.display=cur.id==="main"?"inline-block":"none";$("admbtn").style.display=isAdmin()?"inline-block":"none";$("seed").style.display=isAdmin()&&cur.id==="main"&&loaded&&!gifts.length?"inline-block":"none";$("dedupe").style.display=isAdmin()&&gifts.length>new Set(gifts.map(g=>g.title)).size?"inline-block":"none";const s=$("sort").value,fit=g=>!budget||g.price<=budget,l=[...gifts].sort((a,b)=>(fit(b)-fit(a))||(s=="need"?(b.need||0)-(a.need||0):(a.price||0)-(b.price||0)));
+ $("grid").innerHTML=l.map((g,i)=>{const over=budget&&g.price>budget,mine=g.reservedBy===me()?.uid,res=!!g.reservedBy,ad=canEd(),cl=clsOf(g.price),pl=poolInfo(g),ip=pl.l.some(p=>p.uid===me()?.uid),pr=isPoolRes(g),canRel=res&&(mine||ad||(pr&&ip));
+  const urls=(g.urls||[]).map((u,i)=>`<a class="btn" target="_blank" rel="noopener" href="${E(u)}">Buy #${i+1}</a>`).join("");
+  return (over&&(i===0||l[i-1].price<=budget)?`<div class="sep">Over budget: more than ${budget} zł</div>`:"")+`<div class="card ${over?"over":""}"><div class="img" style="${g.img?`background-image:url(${cssUrl(g.img)});background-position:${ipos(g)}`:""}">${g.img?"":"NO IMAGE"}</div><div class="in"><h3 style="font-size:17px">${E(g.title)}</h3><div>${E(g.desc)}</div>
+  <div class="price">≈ ${E(g.price)} zł<span class="cls ${cl[1]}">${cl[0]}</span>${over?" · OVER LIMIT":""}</div>${chgNote(g)}<div class="need">${Array.from({length:10},(_,i)=>`<i class="${i<g.need?"f":""}"></i>`).join("")}<b style="margin-left:6px">${g.need}/10</b></div>
+  <div class="st ${res?"res":""}">${res?(pr&&ip?"Reserved by you (pool)":mine?"Reserved by you":ad?"Reserved: "+E(pr?"pool ("+g.reservedByName.slice(POOLP.length)+")":g.reservedByName):"Reserved"):"Available"}</div>${pl.n?`<div class="pool">Pool: ${pl.n} ${pl.n==1?"person":"people"} · ${pl.sum} of ${E(g.price)} zł${pl.sum>=g.price?" · FUNDED":""}${pr?" · RESERVED":""}</div>`:""}
+  ${urls?`<div class="row buys">${urls}</div>`:""}<div class="row"><button data-a="res" data-id="${g.id}" ${res&&!canRel?"disabled":""}>${res?(canRel?"Unreserve":"Reserved"):"Reserve"}</button><button data-a="pool" data-id="${g.id}" ${res&&!(pr&&ip)?"disabled":""}>${pr&&ip?"My share":"Chip in"}</button><button data-a="view" data-id="${g.id}">View</button><button data-a="q" data-id="${g.id}">Discuss</button>
+  ${ad?`<button data-a="ed" data-id="${g.id}">Edit</button><button data-a="del" data-id="${g.id}">Delete</button>`:""}</div></div></div>`}).join("")||'<p style="color:var(--m)">No gifts yet.</p>'}
+$("sort").onchange=render;
+/* ---- object classes, countdown, price tag, pool ("Chip in") ---- */
+const clsOf=p=>p<=150?["SAFE","c-s"]:p<=600?["EUCLID","c-e"]:["KETER","c-k"];
+const HOLS={"Birthday":[1,31],"Boys' Day":[9,30],"New Year":[1,1]};
+const warsawToday=()=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-").map(Number);return Date.UTC(p[0],p[1]-1,p[2])};
+function daysTo(h){const t=warsawToday(),y=new Date(t).getUTCFullYear();let d=Date.UTC(y,HOLS[h][0]-1,HOLS[h][1]);if(d<t)d=Date.UTC(y+1,HOLS[h][0]-1,HOLS[h][1]);return Math.round((d-t)/864e5)}
+const cdText=h=>{const n=daysTo(h);return n===0?"Today!":n===1?"1 day left":n+" days left"};
+function cdRefresh(){document.querySelectorAll("[data-cd]").forEach(e=>e.textContent=cdText(e.dataset.cd));const c=$("cdl");if(c)c.textContent=cur&&cur.id==="main"&&HOLS[hol]?hol+": "+cdText(hol):""}
+setInterval(cdRefresh,36e5);cdRefresh();
+const chgNote=g=>{if(g.prevPrice==null||!g.priceAt||g.prevPrice===g.price||Date.now()-g.priceAt>5*864e5)return"";return `<div class="chg ${g.price>g.prevPrice?"up":"dn"}">Price changed: was ${E(g.prevPrice)}, now ${E(g.price)} zł</div>`};
+async function updGift(id,d){try{await updateDoc(doc(db,"gifts",id),d)}catch(e){if(d.prevPrice!==undefined&&/permission/.test(e.code||"")){const{prevPrice,priceAt,...rest}=d;await updateDoc(doc(db,"gifts",id),rest)}else throw e}}
+const poolInfo=g=>{const l=allPledges.filter(p=>p.gift===g.id);return{l,n:l.length,sum:l.reduce((a,p)=>a+(+p.amt||0),0)}};
+/* a gift reserved by a completed pool is marked with the "Pool: " prefix in reservedByName */
+const POOLP="Pool: ",isPoolRes=g=>!!g.reservedBy&&String(g.reservedByName||"").startsWith(POOLP);
+const dropPool=g=>poolInfo(g).l.forEach(p=>deleteDoc(doc(db,"pledges",p.id)).catch(()=>{}));
+/* someone leaves a completed pool (or owner/admin dissolves it): gift is released for EVERYONE, leaver's share is deleted */
+async function releasePool(g){const pl=poolInfo(g),mine=pl.l.find(p=>p.uid===me().uid);if(!mine&&!canEd())return;
+ if(mine){if(!confirm("Leave the pool? Your "+mine.amt+" zł share is removed and the gift is released for everyone."))return}
+ else if(!confirm("Release this pooled gift and remove all "+pl.n+" pledges?"))return;
+ try{await updateDoc(doc(db,"gifts",g.id),{reservedBy:null,reservedByName:null});
+  if(mine)await deleteDoc(doc(db,"pledges",mine.id));else dropPool(g);
+  say("gift_released","Engaged.",sfx.del);if($("pool").open)$("pool").close()}
+ catch(e){say("error","Warning. System malfunction.",sfx.err);alert("Could not release ("+(e.code||e.message)+"). The Firestore rules for gifts/pledges need the update.")}}
+let poolId=null;
+function openPool(id){poolId=id;const g=allGifts.find(x=>x.id===id);if(!g)return;const pl=poolInfo(g),m=pl.l.find(p=>p.uid===me().uid);$("pa").value=m?m.amt:Math.ceil(g.price/(pl.n+1));$("perr").textContent="";renderPool();if(!$("pool").open)$("pool").showModal();$("pool").scrollTop=0}
+function renderPool(){const g=allGifts.find(x=>x.id===poolId);if(!g){$("pool").close();return}
+ const pl=poolInfo(g),m=pl.l.find(p=>p.uid===me().uid),left=Math.max(0,g.price-pl.sum),pct=g.price?Math.min(100,Math.round(pl.sum/g.price*100)):0,n=pl.n+(m?0:1),pp=k=>k+" "+(k==1?"person":"people"),done=isPoolRes(g);
+ $("pt").textContent="Chip in: "+g.title;$("pr").style.display=m?"inline-block":"none";$("pr").textContent=done?"Leave pool":"Remove mine";$("pa").style.display=$("ps").style.display=done?"none":"";
+ $("pb").innerHTML=`<div class="price">${E(g.price)} zł</div><div class="pbar"><i style="width:${pct}%"></i></div><div class="st">Collected ${pl.sum} of ${E(g.price)} zł · ${pp(pl.n)} · ${left?left+" zł to go":"FUNDED"}</div>`
+ +(done?`<div class="st" style="color:var(--r);margin:6px 0">POOL COMPLETE · the gift is reserved for everyone who chipped in. If one of you leaves, it is released for all.</div>`:"")
+ +(pl.l.map(p=>`<div class="arow"><b>${E(p.name)}${p.uid===me().uid?" (you)":""}</b><span>${E(p.amt)} zł</span></div>`).join("")||'<div class="arow">Nobody yet</div>')
+ +(done?"":`<div class="st" style="margin:8px 0">Split equally between ${pp(n)}: ${Math.ceil(g.price/n)} zł each</div><div class="st">When the full amount is collected, the gift is reserved automatically for everyone in the pool.</div>`)}
+$("ps").onclick=async()=>{const g=allGifts.find(x=>x.id===poolId),amt=Math.round(+$("pa").value);$("perr").textContent="";if(!g||!(amt>=1&&amt<=100000))return $("perr").textContent="Enter an amount from 1 to 100000";
+ if(g.reservedBy)return $("perr").textContent="This gift is already reserved.";
+ try{await setDoc(doc(db,"pledges",g.id+"_"+me().uid),{gift:g.id,wl:g.wl||"main",uid:me().uid,name:name(),amt,ts:serverTimestamp()})}catch(e){$("perr").textContent="Could not save ("+(e.code||e.message)+"). The pledges rule is missing in Firestore.";return}
+ /* full amount collected -> reserve automatically for everyone who chipped in */
+ const all=[...allPledges.filter(p=>p.gift===g.id&&p.uid!==me().uid),{uid:me().uid,name:name(),amt}],sum=all.reduce((a,p)=>a+(+p.amt||0),0);
+ if(sum>=g.price){try{await updateDoc(doc(db,"gifts",g.id),{reservedBy:me().uid,reservedByName:POOLP+all.map(p=>p.name).join(", ")});say("gift_reserved","Access granted.",sfx.ok);$("pool").close()}catch(e){$("perr").textContent="Pool is full, but reserving failed ("+(e.code||e.message)+")."}}
+ else say("gift_saved","Data entered.",sfx.ok)};
+$("pr").onclick=async()=>{const g=allGifts.find(x=>x.id===poolId);if(!g)return;if(isPoolRes(g))return releasePool(g);
+ try{await deleteDoc(doc(db,"pledges",poolId+"_"+me().uid))}catch(e){$("perr").textContent="Could not remove ("+(e.code||e.message)+")"}};
+$("px").onclick=()=>$("pool").close();
+const setB=()=>{budget=parseFloat($("bm").value)||null;say("budget_set","Data entered.",sfx.ok);render()};$("bset").onclick=setB;$("bm").onkeydown=e=>{if(e.key=="Enter")setB()};
+$("grid").onclick=e=>{const b=e.target.closest("button[data-a]");if(b)gAct(b)};
+$("vb").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;if(["q","ed"].includes(b.dataset.a))$("view").close();gAct(b)};
+function gBtns(g){const me_=me()?.uid,res=!!g.reservedBy,mine=g.reservedBy===me_,ad=canEd()&&inCur(g),pl=poolInfo(g),ip=pl.l.some(p=>p.uid===me_),pr=isPoolRes(g),canRel=res&&(mine||canEd()||(pr&&ip));
+ return `<button data-a="res" data-id="${g.id}" ${res&&!canRel?"disabled":""}>${res?(canRel?"Unreserve":"Reserved"):"Reserve"}</button><button data-a="pool" data-id="${g.id}" ${res&&!(pr&&ip)?"disabled":""}>${pr&&ip?"My share":"Chip in"}</button>${inCur(g)?`<button data-a="q" data-id="${g.id}">Discuss</button>`:""}${ad?`<button data-a="ed" data-id="${g.id}">Edit</button><button data-a="del" data-id="${g.id}">Delete</button>`:""}`}
+async function gAct(b){const g=allGifts.find(x=>x.id===b.dataset.id),a=b.dataset.a;if(!g)return;if(a=="pool")return openPool(g.id);if(a=="view")return openView(g);
+ if(a=="res"){const free=!g.reservedBy;if(!free&&isPoolRes(g))return releasePool(g);await updateDoc(doc(db,"gifts",g.id),free?{reservedBy:me().uid,reservedByName:name()}:{reservedBy:null,reservedByName:null}).then(()=>{if(free)say("gift_reserved","Access granted.",sfx.ok);else say("gift_released","Engaged.",sfx.del)}).catch(()=>{say("error","Warning. System malfunction.",sfx.err);alert("Could not reserve (someone was faster?)")})}
+ if(a=="q"){say("discuss_open","System activated.",sfx.open);quote=g.title;quoteId=g.id;$("qt").style.display="block";$("qt").textContent="Re: "+g.title;chatTab="list";openChat("list");$("mt").focus()}
+ if(a=="del"&&confirm("Delete?")){$("view").open&&$("view").close();say("gift_deleted","Data destroyed.",sfx.del);dropPool(g);deleteDoc(doc(db,"gifts",g.id))}
+ if(a=="ed")editGift(g)}
+function editGift(g){editId=g.id;$("gt").textContent="Edit gift";$("gform").reset();$("f1").value=g.title;$("f2").value=g.desc||"";$("fw").value=g.why||"";$("f3").value=g.price;$("f4").value=g.need;$("f5").value=(g.urls||[]).join(" ");setLinks(g.urls||[]);$("f7").value=/^https?:/.test(g.img||"")?g.img:"";$("f8s").textContent="";ipEdit=g.img||"";ipX=50;ipY=50;{const m=/^(\d{1,3})% (\d{1,3})%$/.exec(g.imgPos||"");if(m){ipX=+m[1];ipY=+m[2]}}imgEd(true);$("gf").showModal()}
+
+/* chat */
+let seen=null,lastIn=0;const inc=()=>{if(Date.now()-lastIn>8000){lastIn=Date.now();say("msg_received","New announcement activated.",sfx.recv)}else sfx.recv()};
+let chatOpen=false,chatTab="list",unread={l:0,g:0},quoteId="";
+const gmsgs=()=>allMsgs.filter(m=>m.wl==="global"||m.wl==="*"),tmsgs=()=>chatTab==="global"?gmsgs():msgs;
+function badge(){const t=unread.l+unread.g,b=$("chatbadge");b.textContent=t>99?"99+":t;b.classList.toggle("on",t>0);[["cbl",unread.l],["cbg",unread.g]].forEach(([id,n])=>{$(id).textContent=n>99?"99+":n;$(id).classList.toggle("on",n>0)})}
+function tabUI(){document.querySelectorAll("[data-ct]").forEach(b=>b.classList.toggle("a",b.dataset.ct===chatTab));$("mt").placeholder=chatTab==="global"?"Message to everyone":"Message in this wishlist";if(chatTab==="global"){$("qt").style.display="none"}else if(quote){$("qt").style.display="block"}}
+function setTab(t){chatTab=t;unread[t==="global"?"g":"l"]=0;badge();tabUI();seen=null;renderChat(true);const c=$("chat");c.scrollTop=c.scrollHeight}
+function openChat(t){chatOpen=true;$("mside").classList.add("open");document.body.classList.add("chatopen");setTab(t||chatTab);const c=$("chat");setTimeout(()=>c.scrollTop=c.scrollHeight,30)}
+function closeChat(){chatOpen=false;$("mside").classList.remove("open");document.body.classList.remove("chatopen")}
+$("chatbtn").onclick=()=>{sfx.open();openChat()};$("chatx").onclick=()=>{sfx.open();closeChat()};
+document.querySelector(".ctabs").onclick=e=>{const b=e.target.closest("[data-ct]");if(b){sfx.open();setTab(b.dataset.ct)}};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&chatOpen&&!$("view").open)closeChat()});
+const quoteGift=m=>m.qid&&allGifts.find(g=>g.id===m.qid)||allGifts.find(g=>g.title===m.quote&&(m.wl==="global"||m.wl==="*"||(g.wl||"main")===(m.wl||"main")))||allGifts.find(g=>g.title===m.quote);
+let seenL=null,seenG=null;
+function renderChat(force){
+ const mine=m=>m.uid===me()?.uid,newL=seenL?msgs.filter(m=>!seenL.has(m.id)&&!mine(m)&&!m.sys):[],newG=seenG?gmsgs().filter(m=>!seenG.has(m.id)&&!mine(m)&&!m.sys):[];
+ if(newL.length||newG.length){inc();if(!(chatOpen&&chatTab==="list"))unread.l+=newL.length;if(!(chatOpen&&chatTab==="global"))unread.g+=newG.length;badge()}
+ seenL=new Set(msgs.map(m=>m.id));seenG=new Set(gmsgs().map(m=>m.id));seen=seenL;
+ const c=$("chat"),bot=force||c.scrollTop+c.clientHeight>=c.scrollHeight-40;
+ c.innerHTML=tmsgs().map(m=>`<div class="msg ${m.sys?"sys":m.uid===me()?.uid?"me":""}"><b>${E(m.name)}${isAdmin()?` <span data-d="${m.id}" style="cursor:pointer">✕</span>`:""}</b>${m.quote?`<div class="q" data-qg="${m.id}" title="Open this gift">↗ ${E(m.quote)}</div>`:""}${E(m.text)}<br><small>${m.ts?m.ts.toDate().toLocaleString():""}</small></div>`).join("");
+ if(bot)c.scrollTop=c.scrollHeight}
+$("chat").onclick=e=>{const d=e.target.dataset.d;if(d&&confirm("Delete message?"))return deleteDoc(doc(db,"messages",d));
+ const q=e.target.closest("[data-qg]");if(q){const m=allMsgs.find(x=>x.id===q.dataset.qg),g=m&&quoteGift(m);if(g)openView(g)}};
+$("qt").onclick=()=>{const g=allGifts.find(x=>x.id===quoteId);if(g)openView(g)};
+async function send(){const t=$("mt").value.trim();if(!t)return;$("mt").value="";say("msg_sent","Data entered.",sfx.send);const g=chatTab==="global";
+ await addDoc(collection(db,"messages"),{uid:me().uid,name:name(),text:t,quote:g?"":quote,qid:g?"":quoteId,wl:g?"global":(cur?cur.id:"main"),ts:serverTimestamp()}).catch(()=>alert("Send failed"));if(!g){quote="";quoteId="";$("qt").style.display="none"}}
+$("ms").onclick=send;$("mt").onkeydown=e=>{if(e.key=="Enter")send()};
+
+/* cards */
+document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{$(b.dataset.show).textContent=b.dataset.v});
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy).catch(()=>{});say("copied","Data entered.",sfx.copy);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)});
+
+/* admin */
+$("plus").onclick=()=>newGift();$("fc").onclick=()=>$("gf").close();
+const shrink=(f,M=640,Q=.7)=>new Promise((r,j)=>{const i=new Image();i.onerror=j;i.onload=()=>{const k=Math.min(1,M/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",Q))};i.src=URL.createObjectURL(f)});
+function setLinks(a){const box=$("lnk");a=a.filter(Boolean).slice(0,10);if(a.length<10)a=[...a,""];
+ box.innerHTML=a.map((u,i)=>`<input class="lk" placeholder="Shop link #${i+1}" value="${E(u)}">`).join("")+`<div class="st" id="lkn"></div>`;syncLinks(false)}
+function syncLinks(grow=true){const box=$("lnk"),ins=[...box.querySelectorAll(".lk")],v=ins.map(i=>i.value.trim().split(/\s+/)[0]||"").filter(Boolean);$("f5").value=v.join(" ");
+ const last=ins[ins.length-1];if(grow&&last&&last.value.trim()&&ins.length<10){const n=document.createElement("input");n.className="lk";n.placeholder="Shop link #"+(ins.length+1);box.insertBefore(n,$("lkn"))}
+ $("lkn").textContent=v.length>=10?"Limit: 10 links reached.":v.length+" / 10 links"}
+$("lnk").addEventListener("input",()=>syncLinks());
+$("gform").addEventListener("reset",()=>setLinks([]));
+setLinks([]);
+/* photo position editor: drag the photo to choose which part is visible on the card */
+let ipX=50,ipY=50,ipEdit="",ipSrc="",ipFile=null,ipObj="",ipW=0,ipH=0;
+const ipos=g=>/^\d{1,3}% \d{1,3}%$/.test(g.imgPos||"")?g.imgPos:"50% 50%";
+function imgEd(keep){const f=$("f6").files[0],u=$("f7").value.trim();let src="";
+ if(f){if(f!==ipFile){ipFile=f;if(ipObj)URL.revokeObjectURL(ipObj);ipObj=URL.createObjectURL(f)}src=ipObj}else{ipFile=null;src=/^https?:\/\//i.test(u)?u:ipEdit}
+ if(!src){$("ipw").hidden=true;ipSrc="";return}
+ if(src!==ipSrc&&!keep){ipX=50;ipY=50}
+ ipSrc=src;const im=new Image();im.onload=()=>{if(src!==ipSrc)return;ipW=im.naturalWidth;ipH=im.naturalHeight;$("ip").style.backgroundImage="url("+JSON.stringify(src)+")";$("ipw").hidden=false;ipApply()};im.onerror=()=>{if(src===ipSrc)$("ipw").hidden=true};im.src=src}
+function ipRange(){const fw=$("ip").clientWidth,fh=$("ip").clientHeight,k=Math.max(fw/ipW,fh/ipH);return[Math.max(0,ipW*k-fw),Math.max(0,ipH*k-fh)]}
+function ipApply(){$("ip").style.backgroundPosition=ipX+"% "+ipY+"%";const[ox,oy]=ipRange();$("ipn").textContent=ox<1&&oy<1?"The photo fits the card completely.":"Drag the photo to choose which part is visible on the card"}
+{let d=null;const ip=$("ip");
+ ip.addEventListener("pointerdown",e=>{const[ox,oy]=ipRange();d={x:e.clientX,y:e.clientY,ox,oy,px:ipX,py:ipY};ip.setPointerCapture(e.pointerId);ip.classList.add("dr");e.preventDefault()});
+ ip.addEventListener("pointermove",e=>{if(!d)return;const c=(v)=>Math.min(100,Math.max(0,v));
+  if(d.ox>=1)ipX=c(d.px-(e.clientX-d.x)/d.ox*100);if(d.oy>=1)ipY=c(d.py-(e.clientY-d.y)/d.oy*100);ipApply()});
+ const end=()=>{d=null;ip.classList.remove("dr")};ip.addEventListener("pointerup",end);ip.addEventListener("pointercancel",end)}
+$("f6").addEventListener("change",()=>imgEd());$("f7").addEventListener("input",()=>imgEd());
+$("gform").addEventListener("reset",()=>{ipEdit="";ipSrc="";ipFile=null;ipX=50;ipY=50;$("ipw").hidden=true});
+$("gform").onsubmit=async e=>{e.preventDefault();const d={title:$("f1").value,desc:$("f2").value,why:$("fw").value.trim(),price:+$("f3").value,need:Math.min(10,Math.max(0,+$("f4").value)),urls:$("f5").value.split(/\s+/).filter(Boolean)};
+ if(d.urls.length>10){$("ferr").textContent="At most 10 shop links (Buy #1 - #10).";return}$("ferr").textContent="";
+ const f=$("f6").files[0];if(f)d.img=await shrink(f);else if($("f7").value.trim())d.img=$("f7").value.trim();
+ if(!$("ipw").hidden)d.imgPos=Math.round(ipX)+"% "+Math.round(ipY)+"%";
+ const old=editId?allGifts.find(x=>x.id===editId):null;if(old&&d.price!==old.price){d.prevPrice=old.price;d.priceAt=Date.now()}
+ try{editId?await updGift(editId,d):await addDoc(collection(db,"gifts"),{...d,ord:Date.now(),...(cur&&cur.id!=="main"?{wl:cur.id}:{})});$("gf").close();say("gift_saved","Data entered.",sfx.ok)}catch{say("error","Warning. System malfunction.",sfx.err);$("ferr").textContent="Save failed (photo too big?)"}};
+let viewId="";
+function refreshView(){if(!$("view").open)return;const g=allGifts.find(x=>x.id===viewId);g?openView(g,true):$("view").close()}
+function openView(g,quiet){viewId=g.id;const cl=clsOf(g.price),pl=poolInfo(g),pr=isPoolRes(g),res=!!g.reservedBy,mine=g.reservedBy===me()?.uid;
+ $("vb").innerHTML=`${g.img?`<div class="vimg" style="background-image:url(${cssUrl(g.img)})"></div>`:""}<h3>${E(g.title)}</h3><div class="price">≈ ${E(g.price)} zł<span class="cls ${cl[1]}">${cl[0]}</span></div>${chgNote(g)}<div class="need">${Array.from({length:10},(_,i)=>`<i class="${i<g.need?"f":""}"></i>`).join("")}<b style="margin-left:6px">${g.need}/10</b></div>
+ ${g.desc?`<h4>Description</h4><p>${E(g.desc)}</p>`:""}<h4>Why I need this</h4><p>${g.why?E(g.why):'<span style="color:var(--m)">The owner did not say.</span>'}</p>
+ <div class="st ${res?"res":""}">${res?(mine?"Reserved by you":canEd()?"Reserved: "+E(pr?"pool ("+g.reservedByName.slice(POOLP.length)+")":g.reservedByName):"Reserved"):"Available"}</div>${pl.n?`<div class="pool">Pool: ${pl.n} ${pl.n==1?"person":"people"} · ${pl.sum} of ${E(g.price)} zł</div>`:""}
+ <div class="row buys" style="margin:10px 0">${(g.urls||[]).map((u,i)=>`<a class="btn" target="_blank" rel="noopener" href="${E(u)}">Buy #${i+1}</a>`).join("")}</div><div class="row vact">${gBtns(g)}</div>`;if(!quiet){sfx.open();$("view").showModal();$("view").scrollTop=0}}
+$("vx").onclick=()=>$("view").close();
+const A="https://allegro.pl/oferta/";
+const SEED=[
+["Dark Project ALU87A Midnight keyboard","Compact 87-key mechanical keyboard, aluminium case, ANSI layout.",230,5,["klawiatura-dark-project-alu87a-midnight-ansi-usa-ua-18303218691"]],
+['AIWA 27" gaming monitor 1440p 240Hz',"27 inch 2560x1440, 240 Hz, HDMI + DP, borderless.",900,7,["monitor-gamingowy-lcd-aiwa-27-2560x1440-240hz-hdmi-dp-bezramkowy-18955097955"]],
+['AIWA 24" gaming monitor 1080p 120Hz',"24 inch 1920x1080, 120 Hz, HDMI, borderless.",350,8,["monitor-gamingowy-lcd-aiwa-24-1920x1080-120hz-hdmi-bezramkowy-18955185304"]],
+["Goodram PX500 256GB SSD + heatsink","M.2 NVMe Gen3 SSD with passive aluminium heatsink.",150,10,["dysk-ssd-goodram-px500-gen-3-pcie-3x4-256gb-m-2-2280-ret-17945693340","pasywny-radiator-aluminiowy-do-dyskow-ssd-axagon-clr-m2l3-m-2-3mm-15309168161"]],
+["Goodram PX500 512GB SSD + heatsink","M.2 NVMe Gen3 SSD with passive aluminium heatsink.",250,6,["dysk-ssd-goodram-px500-gen-3-pcie-3x4-512gb-m-2-2280-16780069053","pasywny-radiator-aluminiowy-do-dyskow-ssd-axagon-clr-m2l3-m-2-3mm-15309168161"]],
+["Gaming chair, black and blue","Bucket-style swivel office/gaming chair.",400,6,["fotel-gamingowy-czarno-niebieski-obrotowy-kubelkowy-biurowy-gracza-obrotowy-17010025551"]],
+["ARGB motherboard extension cable","Simple, safe ARGB power extension.",25,1,["przedluzacz-zasilania-plyty-glownej-argb-bezpieczny-prosty-w-uzyciu-18994200744"]],
+["ARGB extension cable, 8 strips, black","Safe ARGB extension, black.",25,1,["przedluzacz-zasilania-plyty-glownej-argb-bezpieczne-przedluzenie-argb-czarne-8-paskow-17114220618"]],
+["Maono PD200X microphone","USB/XLR dynamic studio microphone for gaming and streaming.",350,4,["mikrofon-maono-pd200x-gamingowy-do-komputera-dynamiczny-studyjny-usb-xlr-17397785822"]],
+["GameMax Iceberg 240 AIO cooler","240 mm liquid CPU cooler, ARGB, black.",180,1,["chlodnica-procesora-wodnego-240mm-argb-czarna-gamemax-iceburg-240-digital-bk-17920997013"]],
+["Athletic gaming desk 120x60","Black gaming desk, 16 mm MDF top.",230,6,["produkt/biurko-gamingowe-athletic-czarne-120x60-cm-plyta-mdf-16-mm-22385c94-8109-4f21-9b19-4ec01aa5c465?offerId=18425838652"]],
+["Infinity F036 ARGB fans (3 + 1)","120 mm ARGB PWM quiet fans: 3-pack plus 1 extra.",130,5,["3x-wentylator-infinity-cased-f036-120mm-argb-pwm-ciche-zmiana-kolorow-17432838567","wentylator-argb-pwm-czarny-infinity-f036-cased-18775568614"]],
+["Programmer mug (code, coffee)","Mug for programmers.",35,0,["kubek-programista-informatyk-kod-algorytm-kawa-prezent-dla-programisty-10145267688"]],
+["White programmer mug","White mug for programmers.",35,0,["kubek-bialy-dla-programisty-02-prezent-gratis-10955540396"]]];
+$("seed").onclick=async()=>{if(!cur||cur.id!=="main"){alert("Starter gifts can only be loaded into the main wishlist");return}if(gifts.length&&!confirm("Gifts already exist. Add starter set anyway?"))return;
+ let i=0;for(const [title,desc,price,need,u] of SEED){if(gifts.some(g=>g.title===title))continue;await addDoc(collection(db,"gifts"),{title,desc,price,need,urls:u.map(x=>x.startsWith("produkt/")?"https://allegro.pl/"+x:A+x),ord:Date.now()+i++})}};
+$("dedupe").onclick=async()=>{const by={},del=[];gifts.forEach(g=>(by[g.title]=by[g.title]||[]).push(g));
+ for(const l of Object.values(by)){if(l.length<2)continue;l.sort((a,b)=>(!!b.img-!!a.img)||(!!b.reservedBy-!!a.reservedBy)||((a.ord||0)-(b.ord||0)));del.push(...l.slice(1))}
+ if(del.length&&confirm("Delete "+del.length+" duplicate gifts? Copies with photo are kept.")){sfx.del();for(const g of del)await deleteDoc(doc(db,"gifts",g.id))}};
+
+/* ---------- shop link auto-fill (prices / images) ---------- */
+/* Browsers cannot read other shops directly (CORS), so public CORS proxies are tried one by one. Big shops with anti-bot (Allegro) often refuse => "Unlucky". */
+const MYPROXY="silent-boat-5f91.simeon228alyushev332.workers.dev";/* optional: paste your Cloudflare Worker address here (see cloudflare-worker.js) */
+const MYP=MYPROXY&&(/^https?:\/\//.test(MYPROXY)?MYPROXY:"https://"+MYPROXY);
+const PROX=[...(MYP?[u=>MYP+(MYP.includes("?")?"&":"?")+"url="+encodeURIComponent(u)]:[]),u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://corsproxy.io/?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
+async function getHtml(u){for(const px of PROX){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(px(u),{signal:c.signal});clearTimeout(t);if(!r.ok)continue;const h=await r.text();if(h&&h.length>400&&!/captcha|datadome|access denied|are you a human|just a moment/i.test(h.slice(0,6000)))return h}catch{clearTimeout(t)}}return null}
+function normPrice(v){if(v==null||v==="")return NaN;if(typeof v==="number")return v;let s=String(v).replace(/[^\d.,]/g,"");if(!s)return NaN;const lc=s.lastIndexOf(","),ld=s.lastIndexOf(".");
+ if(lc>-1&&ld>-1)s=lc>ld?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");
+ else if(lc>-1)s=/,\d{1,2}$/.test(s)?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");
+ else if(ld>-1&&/\.\d{3}$/.test(s)&&s.split(".").length>1)s=s.replace(/\./g,"");
+ return parseFloat(s)}
+function parseShop(h,url){const d=new DOMParser().parseFromString(h,"text/html"),m=k=>d.querySelector(`meta[property="${k}"],meta[name="${k}"],meta[itemprop="${k}"]`)?.content?.trim();
+ let title=m("og:title")||m("twitter:title")||"",img=m("og:image:secure_url")||m("og:image")||m("twitter:image"),desc=m("og:description")||m("description")||"",price=m("product:price:amount")||m("og:price:amount")||m("price"),cur=m("product:price:currency")||m("og:price:currency")||m("priceCurrency");
+ const walk=o=>{if(!o||typeof o!=="object")return;if(Array.isArray(o))return o.forEach(walk);if(o.offers){const of=[].concat(o.offers)[0]||{};price=price||of.price||of.lowPrice||(of.priceSpecification||{}).price;cur=cur||of.priceCurrency}if(o.image&&!img){const i=[].concat(o.image)[0];img=typeof i=="string"?i:i&&i.url}if(o["@type"]=="Product"&&o.name&&!title)title=String(o.name);Object.values(o).forEach(v=>typeof v==="object"&&walk(v))};
+ d.querySelectorAll('script[type="application/ld+json"]').forEach(x=>{try{walk(JSON.parse(x.textContent))}catch{}});
+  title=title||d.title||"";
+ if(!price){const mp=d.querySelector('[itemprop="price"]');price=mp&&(mp.getAttribute("content")||mp.textContent)}
+  if(!price){const mt=(d.body?d.body.textContent:"").slice(0,200000).match(/(\d[\d\s.,]{0,9})\s?(?:zł|PLN)/i);if(mt){price=mt[1];cur=cur||"PLN"}}
+  try{if(img)img=new URL(img,url).href}catch{img=null}
+ price=normPrice(price);
+ return {title:title.slice(0,120),desc:desc.slice(0,300),img:img||null,price:isFinite(price)&&price>0?Math.round(price):null,cur:(cur||"").toUpperCase()}}
+const UNLUCKY="Could not read this page: the shop blocked the request. Fill in the price and image by hand (image: paste a link or upload a file).";
+$("f8").onclick=async()=>{const url=$("f5").value.trim().split(/\s+/)[0],st=$("f8s");st.className="st";
+ if(!/^https?:\/\//.test(url)){st.textContent="Put a shop link (https://...) in the links field first.";return}
+ st.textContent="Loading...";$("f8").disabled=true;const h=await getHtml(url);$("f8").disabled=false;
+ const r=h&&parseShop(h,url);if(!r||!(r.price||r.img||r.title)){st.className="st bad";st.textContent=UNLUCKY;return}
+ const got=[];if(r.title&&!$("f1").value){$("f1").value=r.title;got.push("title")}if(r.desc&&!$("f2").value){$("f2").value=r.desc;got.push("description")}
+ if(r.price&&!$("f3").value){$("f3").value=r.price;got.push("price"+(r.cur&&r.cur!=="PLN"?" ("+r.cur+"!)":""))}if(r.img){$("f7").value=r.img;imgEd();got.push("image")}
+ st.className="st ok";st.textContent=got.length?"Loaded: "+got.join(", "):"Page read, but nothing new to fill in."};
+
+/* ---------- admin (global: every wishlist, pools, people, chat) ---------- */
+function newGift(){editId=null;$("gt").textContent="New gift";$("gform").reset();$("f8s").textContent="";$("gf").showModal()}
+const fmt=t=>{try{return t.toDate().toLocaleString()}catch{return "-"}};
+const money=n=>Math.round(n).toLocaleString("pl-PL")+" zł",sumP=l=>l.reduce((s,g)=>s+(+g.price||0),0);
+const dl=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+let aTab="over",aQ="",aF="all",aS="all",aO="new";
+const tms=t=>{try{return t.toMillis?t.toMillis():(t.seconds||0)*1000}catch{return 0}},ago=ms=>{if(!ms)return"-";const m=Math.round((Date.now()-ms)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+const probs=g=>[!g.img&&"no image",!(g.urls&&g.urls.length)&&"no link",!(+g.price>0)&&"no price",!g.why&&"no reason"].filter(Boolean);
+const allLists=()=>[MAINWL(),...wls.filter(w=>w.id!=="main").sort((a,b)=>(a.created?.seconds||0)-(b.created?.seconds||0))];
+const gl=g=>g.wl||"main";
+const lname=id=>{if(id==="*")return"ALL";if(id==="global")return"Global chat";const w=getWl(id||"main");return w?(w.id==="main"?"Main wishlist":w.title+" · "+w.ownerName):String(id)};
+const uname=uid=>{const u=users.find(x=>x.id===uid);if(u)return u.name;const p=allPledges.find(x=>x.uid===uid);return p?p.name:String(uid||"?").slice(0,6)};
+const resTxt=g=>E(isPoolRes(g)?"pool ("+String(g.reservedByName).slice(POOLP.length)+")":g.reservedByName);
+const gRow=g=>`<div class="arow"><div style="flex:1;min-width:0"><b>${E(g.title)}</b> <span class="cls">${E(lname(gl(g)))}</span><br><span style="text-align:left">${E(g.price)} zł · ${clsOf(g.price)[0]} · need ${E(g.need)}/10 · ${g.reservedBy?"reserved: "+resTxt(g):"free"}${probs(g).filter(x=>x!="no reason").map(x=>" · "+x).join("")}${g.why?" · has reason":""}</span></div><div class="row"><button data-ga="ed" data-id="${g.id}">Edit</button><button data-ga="dup" data-id="${g.id}">Duplicate</button><button data-ga="mv" data-id="${g.id}">Move</button>${g.reservedBy?`<button data-ga="un" data-id="${g.id}">Unreserve</button>`:""}<button data-ga="del" data-id="${g.id}">Delete</button></div></div>`;
+function gList(){const ql=aQ.toLowerCase(),l=allGifts.filter(g=>(aS=="all"||gl(g)===aS)&&(aF=="all"||(aF=="prob"?probs(g).filter(x=>x!="no reason").length>0:(aF=="res")===!!g.reservedBy))&&(!ql||(g.title||"").toLowerCase().includes(ql))).sort(({new:(a,b)=>(b.ord||0)-(a.ord||0),old:(a,b)=>(a.ord||0)-(b.ord||0),pu:(a,b)=>a.price-b.price,pd:(a,b)=>b.price-a.price,need:(a,b)=>(b.need||0)-(a.need||0),az:(a,b)=>String(a.title).localeCompare(b.title)})[aO]);$("alist").innerHTML=l.map(gRow).join("")||"<div class='arow'>nothing found</div>"}
+const tag=t=>`<span class="cls">${t}</span>`;
+function renderAdm(){document.querySelectorAll("#atabs button").forEach(b=>b.classList.toggle("a",b.dataset.t===aTab));
+ const A=allGifts,res=A.filter(g=>g.reservedBy),free=A.filter(g=>!g.reservedBy),pooled=A.filter(isPoolRes),openP=A.filter(g=>!g.reservedBy&&allPledges.some(p=>p.gift===g.id)),us=[...users].sort((a,b)=>(b.last?.seconds||0)-(a.last?.seconds||0)),c=$("admc"),lists=allLists();let h="";
+ if(aTab=="over"){const st=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`,cl={SAFE:0,EUCLID:0,KETER:0};A.forEach(g=>cl[clsOf(g.price)[0]]++);
+  const per={},add=(uid,name,amt)=>{const x=per[uid]=per[uid]||{name,n:0,sum:0};x.n++;x.sum+=amt};
+  res.forEach(g=>{if(isPoolRes(g))allPledges.filter(p=>p.gift===g.id).forEach(p=>add(p.uid,p.name,+p.amt||0));else add(g.reservedBy,g.reservedByName||uname(g.reservedBy),+g.price||0)});
+  const pl=Object.values(per).sort((a,b)=>b.n-a.n||b.sum-a.sum),mx=Math.max(1,...pl.map(x=>x.n));
+  h=`<div class="stats">${st(us.length,"people")}${st(lists.length,"wishlists")}${st(A.length,"gifts")}${st(res.length+" / "+A.length,"reserved")}${st(pooled.length,"pools complete")}${st(openP.length,"pools open")}${st(money(allPledges.reduce((s,p)=>s+(+p.amt||0),0)),"pledged")}${st(money(sumP(A)),"total value")}${st(money(sumP(res)),"reserved value")}${st(money(sumP(free)),"still free")}${st(allMsgs.length,"chat messages")}${st(A.filter(g=>!g.img).length,"without image")}${st(lists.filter(w=>payItems(w).length).length,"with payment details")}</div>`
+  +`<div class="st">Classes: SAFE ${cl.SAFE} · EUCLID ${cl.EUCLID} · KETER ${cl.KETER}</div><div class="st">Payment methods: ${(()=>{const c={};lists.forEach(w=>payItems(w).forEach(x=>{const k=payLbl(x);c[k]=(c[k]||0)+1}));return Object.entries(c).map(([k,v])=>k+": "+v).join(" · ")||"none"})()}</div>`
+  +`<h3>Needs attention</h3><div class="arow"><span style="text-align:left;color:var(--t)">Gifts with problems (no image / link / price)</span><div class="row"><b>${A.filter(g=>probs(g).filter(x=>x!="no reason").length).length}</b><button data-ga="prob">Show</button></div></div><div class="arow"><span style="text-align:left;color:var(--t)">Gifts without "Why I need this"</span><b>${A.filter(g=>!g.why).length}</b></div><div class="arow"><span style="text-align:left;color:var(--t)">Price changed recently</span><b>${A.filter(g=>g.prevPrice!==undefined&&g.priceAt&&Date.now()-g.priceAt<7*864e5).length}</b></div>`
+  +`<h3>Recent activity</h3>`+(()=>{const ev=[...allMsgs.filter(m=>!m.sys).map(m=>[tms(m.ts),`${E(m.name)} wrote in ${E(lname(m.wl))}: ${E(String(m.text).slice(0,60))}`]),...allPledges.map(p=>[tms(p.ts),`${E(p.name)} chipped in ${E(p.amt)} zł${(x=>x?" for "+E(x.title):"")(allGifts.find(g=>g.id===p.gift))}`]),...us.map(u=>[tms(u.created),`${E(u.name)} registered`]),...us.map(u=>[tms(u.last),`${E(u.name)} was online`])].filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,12);return ev.map(([t,x])=>`<div class="arow"><span style="text-align:left;color:var(--t)">${x}</span><span>${ago(t)}</span></div>`).join("")||"<div class='arow'>no activity yet</div>"})()
+  +`<h3>Reservations by person</h3>`+(pl.map(x=>`<div class="arow"><b>${E(x.name)}</b><span><i class="bar2" style="width:${Math.round(x.n/mx*90)}px"></i> ${x.n} · ${money(x.sum)}</span></div>`).join("")||"<div class='arow'>nothing reserved yet</div>")
+  +`<h3>Still free (most needed first)</h3>`+([...free].sort((a,b)=>(b.need||0)-(a.need||0)).slice(0,12).map(g=>`<div class="arow"><b>${E(g.title)} ${tag(E(lname(gl(g))))}</b><span>need ${E(g.need)}/10 · ${E(g.price)} zł</span></div>`).join("")||"<div class='arow'>everything is reserved</div>")}
+ if(aTab=="lists"){h=`<h3>Wishlists (${lists.length})</h3>`+lists.map(w=>{const gs=A.filter(g=>gl(g)===w.id),pc=allPledges.filter(p=>(p.wl||"main")===w.id).length,mc=allMsgs.filter(m=>(m.wl||"main")===w.id).length,py=w.pay||(w.id==="main"&&w.pay===undefined?MAINPAY:null);
+   return `<div class="arow"><div style="flex:1;min-width:0"><b>${E(w.title)}</b> <i class="bar2" style="width:12px;background:${accentOf(w.theme)}"></i><br><span style="text-align:left">by ${E(w.ownerName)} · ${gs.length} gifts · ${gs.filter(g=>g.reservedBy).length} reserved · ${pc} pledges · ${mc} messages<br>${w.bg?tag("BG"):""}${w.music?tag("MUSIC"):""}${w.fx&&w.fx.off?tag("FX OFF"):w.fx?tag("FX"):""}${payItems(w).map(x=>tag(E(payLbl(x).toUpperCase()))).join("")}${Number.isFinite(w.theme)?tag("THEME"):""}</span></div><div class="row"><button data-la="open" data-id="${E(w.id)}">Open</button><button data-la="ren" data-id="${E(w.id)}">Rename</button><button data-la="reset" data-id="${E(w.id)}">Reset look</button>${w.id!=="main"?`<button data-la="del" data-id="${E(w.id)}">Delete</button>`:""}</div></div>`}).join("")}
+ if(aTab=="gifts"){h=`<div class="tools"><input id="aq" placeholder="Search gifts" value="${E(aQ)}" style="width:170px"><select id="as"><option value="all">All lists</option>${lists.map(w=>`<option value="${E(w.id)}"${aS===w.id?" selected":""}>${E(lname(w.id))}</option>`).join("")}</select><select id="af"><option value="all">All</option><option value="res"${aF=="res"?" selected":""}>Reserved</option><option value="free"${aF=="free"?" selected":""}>Free</option><option value="prob"${aF=="prob"?" selected":""}>Problems</option></select><select id="ao">${[["new","Newest"],["old","Oldest"],["pu","Price ↑"],["pd","Price ↓"],["need","Most needed"],["az","A-Z"]].map(([v,t])=>`<option value="${v}"${aO==v?" selected":""}>${t}</option>`).join("")}</select>${cur?`<button data-ga="new">+ New gift here</button>`:""}</div>${cur?`<div class="st">"New gift" adds to: ${E(lname(cur.id))}</div>`:""}<div id="alist"></div>`}
+ if(aTab=="pools"){const pg=A.filter(g=>allPledges.some(p=>p.gift===g.id)).sort((a,b)=>(isPoolRes(b)-isPoolRes(a)));
+  h=`<h3>Pools (${pg.length})</h3><p style="color:var(--m);font-size:14px;margin:0">Removing one pledge from a completed pool releases the gift for everyone, like when a person leaves.</p>`+(pg.map(g=>{const pi=poolInfo(g),pct=g.price?Math.min(100,Math.round(pi.sum/g.price*100)):0;
+   return `<div class="arow" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>${E(g.title)}</b><span>${pi.sum} / ${E(g.price)} zł · ${isPoolRes(g)?"RESERVED":pi.sum>=g.price?"FUNDED":"OPEN"}</span></div><div class="st">${E(lname(gl(g)))}</div><div class="pbar"><i style="width:${pct}%"></i></div>`
+    +pi.l.map(p=>`<div class="arow"><span style="text-align:left">${E(p.name)}: ${E(p.amt)} zł</span><div class="row"><button data-pa="rm" data-id="${p.id}" data-g="${g.id}">Remove</button></div></div>`).join("")+`<div class="tools"><button data-pa="dis" data-g="${g.id}">Dissolve pool</button></div></div>`}).join("")||"<div class='arow'>no pools yet</div>")}
+ if(aTab=="people"){h=`<h3>People registered: ${us.length}</h3>`+(us.map(u=>{const mine=A.filter(g=>g.reservedBy===u.id),pls=allPledges.filter(p=>p.uid===u.id),own=wls.find(w=>w.ownerName===u.name&&w.id!=="main");return `<div class="arow"><div style="flex:1;min-width:0"><b>${E(u.name)}${u.id===me()?.uid?" (you)":""}</b>${own?" "+tag("HAS WISHLIST"):""}<br><span style="text-align:left">joined ${E(fmt(u.created))} · last visit ${E(fmt(u.last))}<br>reserved: ${mine.length} (${money(sumP(mine))})${mine.length?" - "+mine.map(g=>E(g.title)).join(", "):""}<br>pledges: ${pls.length} (${money(pls.reduce((s,p)=>s+(+p.amt||0),0))})</span></div><div class="row">${mine.length?`<button data-ua="rel" data-id="${u.id}">Release all</button>`:""}${u.id!==me()?.uid?`<button data-ua="forget" data-id="${u.id}">Forget</button>`:""}</div></div>`}).join("")||"<div class='arow'>nobody yet</div>")}
+ if(aTab=="chat"){h=`<h3>Broadcast as C.A.S.S.I.E.</h3><p style="color:var(--m);font-size:14px;margin:0">Plays the voice line + subtitles for everyone who is online (any wishlist or menu) and posts it in every chat.</p><div class="tools"><select id="abc" style="max-width:100%">${ANN.map(a=>`<option value="${a[0]}">${E(a[1].slice(0,70))}</option>`).join("")}</select><button data-ca="bc">Broadcast</button></div>`
+  +`<h3>Messages (${allMsgs.length})</h3><div class="tools"><button data-ca="clear">Clear ALL chats</button></div>`+([...allMsgs].reverse().slice(0,150).map(m=>`<div class="arow"><div style="flex:1;min-width:0"><b>${E(m.name)}</b> ${tag(E(lname(m.wl)))}${m.sys?" [broadcast]":""}<br><span style="text-align:left">${E(m.text)}</span></div><div class="row"><button data-ca="del" data-id="${m.id}">Delete</button></div></div>`).join("")||"<div class='arow'>chat is empty</div>")}
+ if(aTab=="tools"){h=`<h3>Prices and images</h3><p style="color:var(--m);font-size:14px;margin:0">Reads the first shop link of every gift (all wishlists) and fills in missing images and changed prices. Shops that block this are skipped and counted as failed.</p><div class="tools"><button data-ta="auto">Update from shop links</button></div>
+  <h3>Data</h3><div class="tools"><button data-ta="csv">Export CSV (all)</button><button data-ta="json">Backup JSON (all)</button></div>
+  <h3>Restore</h3><p style="color:var(--m);font-size:14px;margin:0">Load a "Backup JSON" file. Gifts, wishlists and pledges with the same id are overwritten, the rest is added. Uploaded images and music are not part of the backup.</p><div class="tools"><input type="file" id="aimp" accept=".json,application/json"></div><h3>Chat cleanup</h3><div class="tools"><button data-ta="old">Delete messages older than 30 days</button></div><h3>Current list${cur?": "+E(lname(cur.id)):""}</h3><div class="tools"><button data-ta="seed">Load starter gifts</button><button data-ta="dedupe">Remove duplicates</button></div>
+  <h3>Danger zone</h3><div class="tools"><button data-ta="relall">Release ALL reservations</button><button data-ta="delpl">Delete ALL pledges</button></div><div id="atool" class="st" style="margin-top:10px;white-space:pre-wrap">${E(toolMsg)}</div>`}
+ c.innerHTML=h;if(aTab=="gifts")gList()}
+$("atabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b){aTab=b.dataset.t;renderAdm();$("adm").scrollTop=0}};
+$("admc").oninput=e=>{if(e.target.id=="aq"){aQ=e.target.value;gList()}};$("admc").onchange=e=>{if(e.target.id=="af"){aF=e.target.value;gList()}if(e.target.id=="ao"){aO=e.target.value;gList()}if(e.target.id=="aimp")importBackup(e.target.files[0]);if(e.target.id=="as"){aS=e.target.value;gList()}};
+const say2=(k,t,f)=>say(k,t,f);
+const relG=g=>updateDoc(doc(db,"gifts",g.id),{reservedBy:null,reservedByName:null});
+$("admc").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,g=allGifts.find(x=>x.id===(d.id&&d.ga||d.ua?d.id:d.g));
+ try{
+ if(d.ga=="new")newGift();
+ if(d.ga=="ed"&&g)editGift(g);
+ if(d.ga=="prob"){aF="prob";aTab="gifts";renderAdm()}
+ if(d.ga=="dup"&&g){const {id,reservedBy,reservedByName,prevPrice,priceAt,...c}=g;await addDoc(collection(db,"gifts"),{...c,title:g.title+" (copy)",ord:Date.now()});say2("gift_saved","Data entered.",sfx.ok)}
+ if(d.ga=="mv"&&g){const ls=allLists(),n=prompt("Move \""+g.title+"\" to which wishlist? Type a number:\n"+ls.map((w,i)=>(i+1)+". "+lname(w.id)).join("\n"));const w=ls[(+n||0)-1];
+  if(w&&w.id!==gl(g)){if(g.reservedBy&&!confirm("This gift is reserved / has a pool. Moving it releases the reservation and removes the pledges. Continue?"))return;if(g.reservedBy)await relG(g);dropPool(g);allPledges.filter(p=>p.gift===g.id).forEach(p=>deleteDoc(doc(db,"pledges",p.id)).catch(()=>{}));await updateDoc(doc(db,"gifts",g.id),{wl:w.id==="main"?null:w.id});say2("gift_saved","Data entered.",sfx.ok)}}
+ if(d.ga=="un"&&g){await relG(g);if(isPoolRes(g))dropPool(g);say2("gift_released","Engaged.",sfx.del)}
+ if(d.ga=="del"&&g&&confirm("Delete \""+g.title+"\"?")){say2("gift_deleted","Data destroyed.",sfx.del);dropPool(g);deleteDoc(doc(db,"gifts",g.id))}
+ if(d.la=="ren"){const w=getWl(d.id),t=prompt("New title for this wishlist:",w.title);if(t&&t.trim()){await setDoc(doc(db,"wishlists",d.id),{...(d.id==="main"?{owner:me().uid,ownerName:ADMIN}:{}),title:t.trim().slice(0,40)},{merge:true});say2("gift_saved","Data entered.",sfx.ok)}}
+ if(d.la=="open"){$("adm").close();openWl(d.id)}
+ if(d.la=="reset"&&confirm("Reset the look of this wishlist (colors, background, music, effects) to the standard one?")){const w=getWl(d.id);if(w&&w.music&&w.music.type==="blob")await delChunks(d.id,w.music.n);
+  await setDoc(doc(db,"wishlists",d.id),{...(d.id==="main"?{owner:me().uid,ownerName:ADMIN}:{}),theme:null,bg:null,dim:35,music:null,fx:null},{merge:true});say2("gift_saved","Data entered.",sfx.ok)}
+ if(d.la=="del"&&confirm("Delete this wishlist with all its gifts, pledges and chat?"))await deleteWl(d.id);
+ if(d.pa=="rm"&&g&&confirm("Remove this pledge?"+(isPoolRes(g)?" The completed pool is released for everyone.":""))){if(isPoolRes(g))await relG(g);await deleteDoc(doc(db,"pledges",d.id));say2("gift_deleted","Data destroyed.",sfx.del)}
+ if(d.pa=="dis"&&g&&confirm("Dissolve this pool and remove all its pledges?")){if(isPoolRes(g))await relG(g);dropPool(g);say2("gift_released","Engaged.",sfx.del)}
+ if(d.ua=="rel"&&confirm("Release all reservations of this person?")){for(const x of allGifts.filter(x=>x.reservedBy===d.id)){await relG(x);if(isPoolRes(x))dropPool(x)}say2("gift_released","Engaged.",sfx.del)}
+ if(d.ua=="forget"&&confirm("Remove this person from the list? (Their account stays; they reappear after the next login.)"))deleteDoc(doc(db,"users",d.id));
+ if(d.ca=="bc"){const k=$("abc").value,a=ANN.find(x=>x[0]===k);await addDoc(collection(db,"messages"),{uid:me().uid,name:"C.A.S.S.I.E.",text:a[1],sys:k,quote:"",wl:"*",ts:serverTimestamp()})}
+ if(d.ca=="del")deleteDoc(doc(db,"messages",d.id));
+ if(d.ca=="clear"&&confirm("Delete ALL "+allMsgs.length+" messages in every wishlist?")){say2("gift_deleted","Data destroyed.",sfx.del);for(const m of allMsgs)await deleteDoc(doc(db,"messages",m.id))}
+ if(d.ta)await tool(d.ta)}catch(err){say2("error","Warning. System malfunction.",sfx.err);alert("Failed: "+(err.code||err.message))}};
+let toolMsg="";const setOut=t=>{toolMsg=t;const o=$("atool");if(o)o.textContent=t};
+async function importBackup(f){if(!f)return;try{const j=JSON.parse(await f.text()),G=j.gifts||[],W=j.wishlists||[],P=j.pledges||[];if(!Array.isArray(G)||!G.length&&!W.length)throw 0;
+ if(!confirm("Import "+G.length+" gifts, "+W.length+" wishlists, "+P.length+" pledges?"))return;
+ for(const {id,...d} of W)if(id)await setDoc(doc(db,"wishlists",id),d,{merge:true});
+ for(const {id,...d} of G)if(id)await setDoc(doc(db,"gifts",id),d,{merge:true});
+ for(const {id,...d} of P)if(id)await setDoc(doc(db,"pledges",id),{...d,ts:serverTimestamp()},{merge:true});
+ setOut("Imported "+G.length+" gifts, "+W.length+" wishlists, "+P.length+" pledges.");say2("gift_saved","Data entered.",sfx.ok)}catch(e){setOut("This file is not a valid backup ("+(e&&e.code||"bad JSON")+")")}}
+async function tool(t){
+ if(t=="csv"){const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';dl("wishlist.csv","list,title,price,class,need,status,reserved_by,pool_sum,links\n"+allGifts.map(g=>[q(lname(gl(g))),q(g.title),g.price,clsOf(g.price)[0],g.need,g.reservedBy?(isPoolRes(g)?"reserved (pool)":"reserved"):"free",q(g.reservedByName),poolInfo(g).sum,q((g.urls||[]).join(" "))].join(",")).join("\n"),"text/csv");return}
+ if(t=="json"){dl("wishlist-backup.json",JSON.stringify({gifts:allGifts.map(({img,...g})=>({...g,img:/^https?:/.test(img||"")?img:undefined})),wishlists:wls.map(({bg,created,...w})=>({...w,bg:/^https?:/.test(bg||"")?bg:undefined})),pledges:allPledges.map(({ts,...p})=>p),users,messages:allMsgs.map(m=>({...m,ts:undefined}))},null,1),"application/json");return}
+ if(t=="old"){const l=allMsgs.filter(m=>tms(m.ts)&&Date.now()-tms(m.ts)>30*864e5);if(!l.length){setOut("No messages older than 30 days.");return}if(confirm("Delete "+l.length+" old messages?")){for(const m of l)await deleteDoc(doc(db,"messages",m.id));setOut("Deleted "+l.length+" messages.");say2("gift_deleted","Data destroyed.",sfx.del)}return}
+ if(t=="seed"){$("seed").click();return}
+ if(t=="dedupe"){if(!cur){alert("Open a wishlist first - duplicates are removed in the current list.");return}$("dedupe").click();return}
+ if(t=="relall"){const l=allGifts.filter(g=>g.reservedBy);if(l.length&&confirm("Release "+l.length+" reservations (all wishlists)?")){for(const g of l){await relG(g);if(isPoolRes(g))dropPool(g)}say2("gift_released","Engaged.",sfx.del)}return}
+ if(t=="delpl"){if(allPledges.length&&confirm("Delete ALL "+allPledges.length+" pledges? Completed pools are released.")){for(const g of allGifts.filter(isPoolRes))await relG(g);for(const p of allPledges)await deleteDoc(doc(db,"pledges",p.id));say2("gift_deleted","Data destroyed.",sfx.del)}return}
+ if(t=="auto"){const todo=allGifts.filter(g=>(g.urls||[])[0]),ch=[];let ok=0,bad=0,i=0;$("admc").querySelectorAll("button").forEach(b=>b.disabled=true);
+  for(const g of todo){setOut(`Reading shop links ${++i}/${todo.length} ...\nOK: ${ok}   Failed: ${bad}`);const h=await getHtml(g.urls[0]),r=h&&parseShop(h,g.urls[0]);if(!r||!(r.price||r.img)){bad++;continue}ok++;const u={};
+   if(r.img&&!g.img)u.img=r.img;if(r.price&&(!r.cur||r.cur==="PLN")&&r.price!==g.price){u.price=r.price;u.prevPrice=g.price;u.priceAt=Date.now()}if(Object.keys(u).length)ch.push([g,u])}
+  $("admc").querySelectorAll("button").forEach(b=>b.disabled=false);
+  const txt=`Read: ${ok}   Failed: ${bad}\n`+(ch.map(([g,u])=>g.title+": "+(u.price?g.price+" -> "+u.price+" zł ":"")+(u.img?"+image":"")).join("\n")||"No changes found.");setOut(txt);
+  if(ch.length&&confirm("Apply "+ch.length+" changes?\n\n"+txt.slice(0,900))){for(const [g,u] of ch)await updGift(g.id,u);setOut("Applied "+ch.length+" changes.\n"+txt);say2("gift_saved","Data entered.",sfx.ok)}}}
+const openAdm=()=>{sfx.open();aTab="over";renderAdm();$("adm").showModal();$("adm").scrollTop=0};$("admbtn").onclick=$("hubadm").onclick=openAdm;$("admx").onclick=()=>$("adm").close();
+
+/* ---------- wishlists: hub, looks, customization ---------- */
+const MAINWL=()=>({id:"main",ownerName:ADMIN,title:"Main wishlist",...(wls.find(w=>w.id==="main")||{})});
+const getWl=id=>id==="main"?MAINWL():wls.find(w=>w.id===id);
+const accentOf=h=>Number.isFinite(h)?`hsl(${h} 82% ${h>=190&&h<=290?60:50}%)`:"#e0151b";
+const rootS=document.documentElement.style,VARS=["--r","--rd","--bg","--t","--m","--p1","--p2","--p3","--p4","--p5","--p6","--err"];
+/* w = {theme(hue)|null, bg, dim, music, id} ; null = the standard look and standard music (menu, hub, start) */
+function applyLook(w){applyFx(w&&w.fx);const h=w&&Number.isFinite(w.theme)?w.theme:null;
+ if(h===null)VARS.forEach(v=>rootS.removeProperty(v));
+ else{const L=h>=190&&h<=290?60:50,S=(v,x)=>rootS.setProperty(v,x);S("--r",`hsl(${h} 82% ${L}%)`);S("--rd",`hsl(${h} 80% 18%)`);S("--bg",`hsl(${h} 22% 3.5%)`);S("--t",`hsl(${h} 14% 90%)`);S("--m",`hsl(${h} 8% 58%)`);
+  S("--p1",`hsl(${h} 33% 6%)`);S("--p2",`hsl(${h} 28% 7%)`);S("--p3",`hsl(${h} 28% 9%)`);S("--p4",`hsl(${h} 30% 13%)`);S("--p5",`hsl(${h} 60% 15%)`);S("--p6",`hsl(${h} 33% 4.5%)`);S("--err",`hsl(${h} 100% 71%)`)}
+ const b=w&&w.bg,bs=document.body.style;document.body.classList.toggle("hasbg",!!b);
+ if(b){bs.setProperty("--bgimg",`url(${cssUrl(b)})`);bs.setProperty("--dim",String((Number.isFinite(w.dim)?w.dim:35)/100))}else bs.removeProperty("--bgimg");
+ setMusic(w&&w.music,w&&w.id)}
+const hubRefresh=()=>{if($("hub").classList.contains("on"))renderHub()};
+function toHub(){cur=null;gifts=[];msgs=[];renderHub();show("hub")}
+function renderHub(){if(!me())return;const mine=wls.find(w=>w.ownerName===name()&&w.id!=="main"),
+ list=[MAINWL(),...(mine?[mine]:[]),...wls.filter(w=>w.id!=="main"&&w!==mine).sort((a,b)=>(a.created?.seconds||0)-(b.created?.seconds||0))];
+ $("hubadm").style.display=isAdmin()?"inline-block":"none";$("hubnote").textContent=wlErr?"Could not load other wishlists ("+wlErr+"). Check the Firestore rules for the 'wishlists' collection.":"";
+ $("hubg").innerHTML=list.map(w=>{const gl=allGifts.filter(g=>(g.wl||"main")===w.id),rs=gl.filter(g=>g.reservedBy).length,own=w.ownerName===name(),
+  bgs=w.bg?`background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url(${cssUrl(w.bg)});background-size:cover;background-position:center;`:"";
+  return `<div class="wl" style="--c:${accentOf(w.theme)};${bgs}"><div class="wlt">${w.id==="main"?"<span>MAIN</span>":""}${own?"<span>YOURS</span>":""}${w.music?"<span>MUSIC</span>":""}</div><h3>${E(w.title)}</h3><div class="st">by ${E(w.ownerName)}</div><div>${gl.length} gifts · ${rs} reserved</div><div class="row"><button data-wl="${E(w.id)}">Open</button>${isAdmin()&&w.id!=="main"?`<button data-wd="${E(w.id)}">Delete</button>`:""}</div></div>`}).join("")
+ +(!mine&&name()!==ADMIN?`<div class="wl" style="--c:var(--r);border-style:dashed"><h3>+ Your wishlist</h3><div class="st">You do not have one yet. Create it and make it yours: title, colors, background, music.</div><div class="row"><button id="wlnew">Create</button></div></div>`:"")}
+$("hubg").onclick=e=>{const o=e.target.closest("[data-wl]"),d=e.target.closest("[data-wd]");if(o)openWl(o.dataset.wl);if(d&&confirm("Delete this wishlist with all its gifts and chat?"))deleteWl(d.dataset.wd);if(e.target.closest("#wlnew"))createWl()};
+$("hubbtn").onclick=()=>{say("change_event","Enter zone.");toHub()};
+function openWl(id){const w=getWl(id);if(!w)return;cur=w;gifts=allGifts.filter(inCur);msgs=allMsgs.filter(inChat);seen=null;seenL=null;quote="";quoteId="";unread.l=0;badge();$("qt").style.display="none";if(id==="main")show("holiday");else{say("event_selected","Enter zone.",sfx.ok);enterMain()}}
+function enterMain(){payShown.clear();$("ht").textContent=cur.id==="main"?hol:cur.title;$("hsub").textContent=cur.id==="main"?"Main wishlist · "+cur.ownerName:"by "+cur.ownerName;$("bm").value=budget||"";show("main");applyLook(cur);ann();$("plus").style.display=canEd()?"block":"none";render();renderChat()}
+async function createWl(){const id=me().uid,d={owner:id,ownerName:name(),title:name()+"'s wishlist",theme:null,bg:null,dim:35,music:null};
+ try{await setDoc(doc(db,"wishlists",id),{...d,created:serverTimestamp()})}catch(e){say("error","Warning. System malfunction.",sfx.err);alert("Could not create the wishlist ("+(e.code||e.message)+"). Check the Firestore rules for 'wishlists'.");return}
+ if(!wls.find(w=>w.id===id))wls.push({id,...d,created:null});openWl(id);openCust()}
+async function delChunks(id,n){for(let i=0;i<n;i++)await deleteDoc(doc(db,"blobs",id+"_"+i)).catch(()=>{})}
+async function deleteWl(id){const w=getWl(id);if(!w||id==="main")return;for(const g of allGifts.filter(g=>g.wl===id))await deleteDoc(doc(db,"gifts",g.id)).catch(()=>{});for(const m of allMsgs.filter(m=>m.wl===id))await deleteDoc(doc(db,"messages",m.id)).catch(()=>{});if(w.music&&w.music.type==="blob")await delChunks(id,w.music.n);await deleteDoc(doc(db,"wishlists",id));say("gift_deleted","Data destroyed.",sfx.del)}
+
+/* customization dialog (only in your own wishlist) */
+let dr=null;
+const PRE=[[null,"Red"],[28,"Orange"],[50,"Yellow"],[120,"Green"],[175,"Cyan"],[215,"Blue"],[275,"Purple"],[320,"Pink"]];
+const preview=()=>applyLook({id:cur.id,theme:dr.theme,bg:dr.bg,dim:dr.dim,music:dr.pm!==undefined?dr.pm:dr.music,fx:dr.fx});
+function swUI(){$("sw").innerHTML=PRE.map(([h,n])=>`<button type="button" data-h2="${h??""}" title="${n}" class="${dr.theme===h?"a":""}" style="background:${h===null?"#e0151b":`hsl(${h} 82% 50%)`};color:#000">${n}</button>`).join("");$("ch").value=dr.theme??358}
+function cmStatus(){$("cms").textContent=dr.file?"Uploaded file: "+dr.file.name:dr.url?"Link: "+dr.url:dr.music?(dr.music.type==="blob"?"Current: "+(dr.music.name||"uploaded file"):"Current: link"):"Standard music"}
+function openCust(){if(!isOwner())return;const w=cur;dr={title:w.title,theme:Number.isFinite(w.theme)?w.theme:null,bg:w.bg||null,dim:Number.isFinite(w.dim)?w.dim:35,music:w.music||null,file:null,url:"",pm:undefined,saved:false,fx:{...FXD,...(w.fx||{})}};
+ $("cn").value=dr.title;$("cd").value=dr.dim;$("cbu").value=/^https?:/.test(dr.bg||"")?dr.bg:"";$("cmu").value=dr.music&&dr.music.type==="url"?dr.music.url:"";$("cb").value="";$("cm").value="";$("cerr").textContent="";
+ cmStatus();swUI();fxUI();{const it=payItems(cur),df=[["blik","PL"],["card","UA"]];[1,2].forEach(i=>{const x=it[i-1]||{t:df[i-1][0],c:df[i-1][1],v:""};$("pt"+i).value=x.t;$("pc"+i).value=x.c||"OTHER";$("pv"+i).value=x.v;payHint(i)})}$("cdel").style.display=cur.id==="main"?"none":"inline-block";$("cust").showModal()}
+$("cbtn").onclick=()=>{sfx.open();openCust()};$("fxbtn").onclick=()=>{sfx.open();openCust();setTimeout(()=>$("fxh").scrollIntoView(),60)};
+$("sw").onclick=e=>{const b=e.target.closest("button");if(!b)return;dr.theme=b.dataset.h2===""?null:+b.dataset.h2;swUI();preview()};
+$("ch").oninput=()=>{dr.theme=+$("ch").value;swUI();preview()};
+$("cd").oninput=()=>{dr.dim=+$("cd").value;preview()};
+$("cb").onchange=async()=>{const f=$("cb").files[0];if(!f)return;$("cerr").textContent="";try{const d=await shrink(f,1280,.6);if(d.length>850000){$("cerr").textContent="That image is too detailed/big. Pick a smaller one.";return}dr.bg=d;$("cbu").value="";preview()}catch{$("cerr").textContent="Could not read that image"}};
+$("cbu").onchange=()=>{const v=$("cbu").value.trim();if(/^https?:\/\//i.test(v)){dr.bg=v;$("cb").value="";preview()}else if(v)$("cerr").textContent="Image link must start with https://"};
+$("cbx").onclick=()=>{dr.bg=null;$("cb").value="";$("cbu").value="";preview()};
+$("cm").onchange=()=>{const f=$("cm").files[0];$("cerr").textContent="";if(!f)return;
+ if(!/^audio\//.test(f.type)&&!/\.(mp3|ogg|m4a|wav|aac|opus)$/i.test(f.name)){$("cerr").textContent="That is not an audio file";$("cm").value="";return}
+ if(f.size>2.5*1024*1024){$("cerr").textContent="Music file is too big (max 2.5 MB). Use a shorter or lower-bitrate mp3.";$("cm").value="";return}
+ dr.file=f;dr.url="";$("cmu").value="";dr.pm={type:"local",src:URL.createObjectURL(f)};cmStatus();preview()};
+$("cmu").onchange=()=>{const v=$("cmu").value.trim();$("cerr").textContent="";if(!v)return;if(!/^https?:\/\//i.test(v)){$("cerr").textContent="Music link must start with https://";return}
+ dr.url=v;dr.file=null;$("cm").value="";dr.pm={type:"url",url:v};musicErr=()=>{$("cerr").textContent="This link can not be played here (the site blocks it). Upload the file instead.";dr.url="";dr.pm=undefined;cmStatus()};cmStatus();preview()};
+$("cmx").onclick=()=>{dr.file=null;dr.url="";dr.music=null;dr.pm=null;$("cm").value="";$("cmu").value="";$("cerr").textContent="";cmStatus();preview()};
+async function uploadMusic(id,file,old){const buf=new Uint8Array(await file.arrayBuffer());let bin="";for(let i=0;i<buf.length;i+=0x8000)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));
+ const b64=btoa(bin),CH=700000,n=Math.ceil(b64.length/CH),v=Date.now();
+ for(let i=0;i<n;i++)await setDoc(doc(db,"blobs",id+"_"+i),{wl:id,i,n,v,data:b64.slice(i*CH,(i+1)*CH)});
+ if(old&&old.n>n)for(let i=n;i<old.n;i++)await deleteDoc(doc(db,"blobs",id+"_"+i)).catch(()=>{});
+ blobCache.set(id+":"+v,URL.createObjectURL(file));return{type:"blob",n,v,name:file.name.slice(0,60)}}
+$("csave").onclick=async()=>{const t=$("cn").value.trim().slice(0,40);if(!t){$("cerr").textContent="Give your wishlist a title";return}
+ const items=[];for(const i of [1,2]){const t=$("pt"+i).value,v=$("pv"+i).value.trim();if(!v)continue;const er=payChk(t,v);if(er){$("cerr").textContent="Slot "+i+" - "+er;return}items.push({t,c:$("pc"+i).value,v})}
+ const pay={items};
+ $("csave").disabled=true;$("cerr").textContent="Saving...";
+ try{const old=cur.music&&cur.music.type==="blob"?cur.music:null;let music=dr.url?{type:"url",url:dr.url}:dr.music;
+  if(dr.file)music=await uploadMusic(cur.id,dr.file,old);else if(old&&!(music&&music.type==="blob"))await delChunks(cur.id,old.n);
+  await setDoc(doc(db,"wishlists",cur.id),{owner:cur.owner||me().uid,ownerName:cur.ownerName,title:t,theme:dr.theme,bg:dr.bg,dim:dr.dim,music:music||null,fx:dr.fx,pay,...(cur.created?{}:{created:serverTimestamp()})},{merge:true});
+  dr.saved=true;cur={...cur,title:t,theme:dr.theme,bg:dr.bg,dim:dr.dim,music:music||null,fx:dr.fx,pay};$("cust").close();$("ht").textContent=cur.id==="main"?hol:t;applyLook(cur);renderPay();say("gift_saved","Data entered.",sfx.ok)}
+ catch(e){say("error","Warning. System malfunction.",sfx.err);$("cerr").textContent="Save failed ("+(e.code||e.message)+"). Check the Firestore rules for 'wishlists' and 'blobs'."}
+ $("csave").disabled=false};
+$("ccancel").onclick=()=>$("cust").close();
+$("cust").onclose=()=>{musicErr=null;if(!(dr&&dr.saved))applyLook(cur&&$("main").classList.contains("on")?cur:null)};
+$("cdel").onclick=async()=>{if(!cur||cur.id==="main"||!confirm("Delete your wishlist with all its gifts and chat?"))return;const id=cur.id;dr.saved=true;$("cust").close();await deleteWl(id);cur=null;toHub()};
+
+/* ---------- screen effects (CRT): on everywhere by default; the owner of a wishlist can change / disable them in their own list ---------- */
+const FXD={off:false,scan:"lines",scanA:30,glare:40,gcol:"white",gspd:"normal",vig:30,flick:true};
+function applyFx(f){f={...FXD,...(f||{})};if(f.scanA===60&&f.vig===50&&f.glare===50)Object.assign(f,{scanA:FXD.scanA,vig:FXD.vig,glare:FXD.glare});/* old heavy defaults -> new light ones */const B=document.body,st=B.style,k=`rgba(0,0,0,${(f.scanA/100*.4).toFixed(3)})`,
+ P={lines:`repeating-linear-gradient(0deg,${k} 0 1px,transparent 1px 4px)`,grid:`repeating-linear-gradient(0deg,${k} 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,${k} 0 1px,transparent 1px 4px)`,dots:`radial-gradient(${k} 1px,transparent 1.6px) 0 0/4px 4px`,none:"none"};
+ B.classList.toggle("nofx",!!f.off);B.classList.toggle("noglare",!(f.glare>0));B.classList.toggle("nofl",!f.flick);
+ st.setProperty("--scan",P[f.scan]||P.lines);st.setProperty("--vig",(f.vig/100*.6).toFixed(2));st.setProperty("--gp",(f.glare/100*16).toFixed(1)+"%");st.setProperty("--gc",f.gcol==="accent"?"var(--r)":"#fff");st.setProperty("--gs",{slow:"11s",normal:"6s",fast:"3s"}[f.gspd]||"6s")}
+function fxUI(){const f=dr.fx;$("fxoff").checked=!!f.off;$("fxs").value=f.scan;$("fxa").value=f.scanA;$("fxg").value=f.glare;$("fxc").value=f.gcol;$("fxv").value=f.gspd;$("fxb").value=f.vig;$("fxf").checked=!!f.flick;$("fxset").style.opacity=f.off?.4:1}
+const fxIn=(id,k,get)=>{$(id).oninput=$(id).onchange=()=>{dr.fx[k]=get($(id));fxUI();preview()}};
+fxIn("fxoff","off",e=>e.checked);fxIn("fxs","scan",e=>e.value);fxIn("fxa","scanA",e=>+e.value);fxIn("fxg","glare",e=>+e.value);fxIn("fxc","gcol",e=>e.value);fxIn("fxv","gspd",e=>e.value);fxIn("fxb","vig",e=>+e.value);fxIn("fxf","flick",e=>e.checked);
+$("fxr").onclick=()=>{dr.fx={...FXD};fxUI();preview()};
+
+/* ---------- payment details (BLIK / card) per wishlist ---------- */
+const PM={blik:["BLIK","Phone number","ph","PL"],card:["Card","Card number","cd"],iban:["Bank transfer","IBAN / account number","tx"],paypal:["PayPal","E-mail or PayPal.me link","tx"],revolut:["Revolut","Revtag or phone","tx"],wise:["Wise","E-mail or account details","tx"],monobank:["Bank UA","Card number or jar link","tx","UA"],zelle:["Zelle","E-mail or phone","tx","US"],venmo:["Venmo","@username","tx","US"],cashapp:["Cash App","$cashtag","tx","US"],swish:["Swish","Phone number","ph","SE"],vipps:["Vipps","Phone number","ph","NO"],mobilepay:["MobilePay","Phone number","ph","DK"],twint:["Twint","Phone number","ph","CH"],ideal:["iDEAL","IBAN","tx","NL"],bizum:["Bizum","Phone number","ph","ES"],satispay:["Satispay","Phone number","ph","IT"],other:["Other","Payment details","tx"]};
+const MAINPAY={items:[{t:"blik",c:"PL",v:"+48 881 626 180"},{t:"card",c:"UA",v:"4441 1111 5654 2189"}]},payShown=new Set();
+const payItems=w=>{if(!w)return[];let p=w.pay;if(p===undefined&&w.id==="main")p=MAINPAY;if(!p)return[];if(Array.isArray(p.items))return p.items.filter(x=>x&&x.v&&PM[x.t]).slice(0,2);
+ const r=[];if(p.blik)r.push({t:"blik",c:p.blikC||"PL",v:p.blik});if(p.card)r.push({t:"card",c:p.cardC||"UA",v:p.card});return r};
+const payLbl=x=>PM[x.t][0]+(x.c&&x.c!=="OTHER"?" "+x.c:"");
+const payChk=(t,v)=>{const k=PM[t][2];if(k==="ph"&&!/^\+?[\d\s()-]{6,20}$/.test(v))return PM[t][0]+": enter a phone number (digits, spaces, +)";
+ if(k==="cd"&&!(/^[\d\s-]+$/.test(v)&&v.replace(/\D/g,"").length>=12&&v.replace(/\D/g,"").length<=19))return "Card: enter the card number only (12-19 digits)";
+ if(k==="tx"&&v.length<3)return PM[t][0]+": too short";return ""};
+const payHint=i=>{const t=$("pt"+i).value;$("pv"+i).placeholder=PM[t][1]+(PM[t][2]==="cd"?" (number only)":"");$("pv"+i).inputMode=PM[t][2]==="ph"?"tel":PM[t][2]==="cd"?"numeric":"text"};
+[1,2].forEach(i=>$("pt"+i).onchange=()=>{const d=PM[$("pt"+i).value][3];if(d)$("pc"+i).value=d;payHint(i)});
+function renderPay(){if(!cur)return;const it=payItems(cur);
+ $("paysec").style.display=it.length?"block":"none";
+ $("paybox").innerHTML=it.map((x,i)=>`<div class="box"><h3>${E(payLbl(x))}</h3><p>${E(PM[x.t][1])}</p><div class="st">${payShown.has(i)?E(x.v):"hidden"}</div><button data-ps="${i}">${payShown.has(i)?"Hide":"Show"}</button> <button data-pc="${E(PM[x.t][2]==="tx"?x.v:String(x.v).replace(/\s/g,""))}">Copy</button></div>`).join("")}
+$("paybox").onclick=e=>{const sh=e.target.closest("[data-ps]"),c=e.target.closest("[data-pc]");
+ if(sh){const k=+sh.dataset.ps;payShown.has(k)?payShown.delete(k):payShown.add(k);renderPay()}
+ if(c){navigator.clipboard?.writeText(c.dataset.pc).catch(()=>{});say("copied","Data entered.",sfx.copy);c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1200)}};
+
+/* keep the Sound button vertically centred on the top bar (any phone, any font size, scrolled or not) */
+/* Sound button lives inside the top bar (so it is pinned together with Wishlists / Bug) whenever the bar is shown */
+function alignMute(){const b=$("bar"),m=$("mute"),l=$("lite"),on=b.classList.contains("on");
+ if(on&&m.parentNode!==b){b.prepend(m);m.classList.add("inbar");b.classList.add("hm")}
+ if(!on&&m.parentNode!==document.body){document.body.appendChild(m);m.classList.remove("inbar");b.classList.remove("hm")}
+ if(on&&l.parentNode!==b){b.prepend(l);b.prepend(m);l.classList.add("inbar")}
+ if(!on&&l.parentNode!==document.body){document.body.appendChild(l);l.classList.remove("inbar")}
+ document.documentElement.style.setProperty("--ll",(Math.max(m.offsetWidth,innerWidth<=600?78:110)+(innerWidth<=600?12:20))+"px");
+ const t=innerWidth<=600?6:8;document.documentElement.style.setProperty("--st",(on?b.offsetHeight+6:t+m.offsetHeight+6)+"px")}
+try{new MutationObserver(alignMute).observe($("bar"),{attributes:true,attributeFilter:["class"]});new ResizeObserver(alignMute).observe($("bar"))}catch{}
+addEventListener("resize",alignMute,{passive:true});
+/* "Effects" button: one switch for everything - no CRT/animations/glow, no sound, black and white */
+let lite="0";try{const v=localStorage.getItem("lite");lite=v==="1"?"bw":(v==="bw"||v==="wb"?v:"0")}catch{}
+function setLite(m,init){const was=lite!=="0";lite=LM=m;const H=document.documentElement.classList;H.toggle("lite",m!=="0");H.toggle("lw",m==="wb");$("lite").classList.toggle("on",m!=="0");$("lite").textContent="Effects: "+({0:"on",bw:"B/W",wb:"W/B"})[m];
+ if(m==="0"&&!init)try{bgStart()}catch{}
+ if(m!=="0"){q.length=0;stopCur&&stopCur();try{eraseSub()}catch{}}
+ if(!init){try{if(m!=="0"&&!was){localStorage.setItem("litePrev",muted?"1":"0");setMute(true)}else if(m==="0")setMute(localStorage.getItem("litePrev")==="1")}catch{if(m!=="0")setMute(true)}}
+ try{localStorage.setItem("lite",m)}catch{}alignMute()}
+$("fxm").onclick=e=>{const b=e.target.closest("[data-lm]");if(b){setLite(b.dataset.lm);$("fxm").close()}if(e.target.id==="fxmx")$("fxm").close()};
+$("lite").onclick=()=>{sfx.open();$("fxm").showModal()};LM=lite;setLite(lite,true);if(lite!=="0")setMute(true);
+
+alignMute();
+if(LM!=="0")fastStart();
+</script>
+</body>
+</html>
