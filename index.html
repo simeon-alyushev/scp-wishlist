@@ -165,10 +165,10 @@ html.lw .ctabs .a,html.lw #chatbtn i{color:#fff!important}html.lw .ctabs .a i{ba
 html.lite .img{margin:10px 10px 0;border:2px solid var(--r)}html.lite .vimg{border:2px solid var(--r);box-sizing:border-box}
 #bar button.cur,#secs button.cur{border-color:var(--r);color:var(--r)}
 #secs{margin-top:10px;overflow-x:auto;flex-wrap:nowrap!important;gap:6px;padding-bottom:4px}#secs button{flex:0 0 auto;white-space:nowrap}#secs small{color:var(--m)}
-body.demo #chatbtn,body.demo #plus,body.demo #mside,body.guest #chatbtn,body.guest #plus,body.guest #mside,body.guest #bug,body.guest #cbtn,body.guest #fxbtn,body.guest #admbtn,body.guest #seed,body.guest .wl:has(#wlnew){display:none!important}
+body.demo #chatbtn,body.demo #plus,body.demo #mside,body.guest #chatbtn,body.guest #plus,body.guest #mside,body.guest #bug,body.guest #cbtn,body.guest #fxbtn,body.guest #admbtn,body.guest #seed,body.guest .wl:has(#wlnew),body.guest #paysec{display:none!important}
 html #bar.on{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;padding:8px 12px!important}
 html #bar.on>button{flex:0 0 auto!important;width:auto!important;height:auto!important;min-height:38px!important;padding:6px 14px!important;font-size:14px!important;white-space:nowrap;margin:0!important;display:inline-flex;align-items:center;justify-content:center}
-html #bar #back,html #bar #hubbtn,html #bar #navdemo,html #bar #navabout,html #bar #navlogin{order:1}
+html #bar #back,html #bar #hubbtn,html #bar #navdemo,html #bar #navlogin{order:1}
 html #bar #who{order:2;flex:1 1 140px!important;width:auto!important;grid-column:auto;margin:0!important;text-align:right!important;font-size:14px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0}
 html #bar #who:empty{display:none}
 html #bar #mute,html #bar #lite,html #bar #bug,html #bar #out{order:3}
@@ -191,7 +191,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 <label>C.A.S.S.I.E.<b id="vcv"></b><input type="range" id="vc" min="0" max="100"></label>
 <label>Effects (beeps)<b id="vfv"></b><input type="range" id="vf" min="0" max="100"></label>
 <div class="tools"><button id="mall" type="button">Mute all</button><button id="sndr" type="button">Reset</button><button id="sndx" type="button">Close</button></div></div>
-<div id="bar"><span id="who"></span><button id="back"><b class="f">← Back</b><b class="s">←</b></button><button id="hubbtn" data-go="/lists"><b class="f">Wishlists</b><b class="s">Lists</b></button><button id="navdemo" data-go="/demo"><b class="f">Preview</b><b class="s">Preview</b></button><button id="navabout" data-go="/about"><b class="f">About</b><b class="s">Info</b></button><button id="navlogin" data-go="/login"><b class="f">Log in</b><b class="s">Log in</b></button><button id="bug"><b class="f">Report a bug</b><b class="s">Bug</b></button><button id="out">Logout</button></div>
+<div id="bar"><span id="who"></span><button id="back"><b class="f">← Back</b><b class="s">←</b></button><button id="hubbtn" data-go="/lists"><b class="f">Wishlists</b><b class="s">Lists</b></button><button id="navdemo" data-go="/demo"><b class="f">Preview</b><b class="s">Preview</b></button><button id="navlogin" data-go="/login"><b class="f">Log in</b><b class="s">Log in</b></button><button id="bug"><b class="f">Report a bug</b><b class="s">Bug</b></button><button id="out">Logout</button></div>
 
 <div id="auth" class="scr"><div class="box auth">
 <h2>Identification</h2>
@@ -211,8 +211,6 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 </div></div>
 
 <div id="hub" class="scr"><div class="tools"><h2 style="margin:.3em 0">Wishlists</h2><button id="hubadm" style="display:none">Admin panel</button></div><p style="color:var(--m)">Pick a wishlist. Everyone can create their own.</p><div id="hubnote" class="err"></div><div class="wlg" id="hubg"></div></div>
-
-<div id="about" class="scr"><h2>About</h2><div class="box"><p>A wishlist where everyone can build their own list, split it into sections (pages), see what is needed most and reserve or chip in for a gift without spoiling the surprise.</p><p style="color:var(--m)">Registering takes a login and a password only, no email. Want to look around first? Open the preview.</p><div class="tools"><button id="aguest2">Continue without account (view only)</button><button data-go="/demo">Preview (sample data)</button><button data-go="/login">Log in / Register</button></div></div></div>
 
 <div id="holiday" class="scr"><h2>Select event</h2><div class="hol">
 <button data-h="Birthday">Birthday<small data-cd="Birthday"></small></button><button data-h="Boys' Day">Boys' Day<small data-cd="Boys' Day"></small></button><button data-h="New Year">New Year<small data-cd="New Year"></small></button></div></div>
@@ -276,7 +274,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 
 <dialog id="fxm"><h3>Effects</h3><p style="color:var(--m);font-size:15px;margin-top:0">Black-and-white modes turn off all effects, animations, music, sound effects and C.A.S.S.I.E. (voice and subtitles). Photos stay in colour.</p>
 <button data-lm="0" style="width:100%">Full effects</button><button data-lm="bw" style="width:100%">Black &amp; white · dark</button><button data-lm="wb" style="width:100%">White &amp; black · light</button><button type="button" id="fxmx" style="width:100%;border-color:var(--rd)">Close</button></dialog>
-<dialog id="view"><div id="vb"></div><button type="button" id="vx" style="width:100%">Close</button></dialog>
+<dialog id="gvis"><h3>Guest access</h3><p style="color:var(--m);font-size:15px;margin-top:0">People who continue without an account can only look. Untick a section to hide it from them. Payment details are always hidden from guests.</p><div id="gvl"></div><div class="err" id="gverr"></div><button type="button" id="gvs">Save</button> <button type="button" id="gvx">Cancel</button></dialog><dialog id="view"><div id="vb"></div><button type="button" id="vx" style="width:100%">Close</button></dialog>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -373,7 +371,7 @@ const show=id=>{scr=id;if(chatOpen)closeChat();document.body.classList.toggle("i
 
 /* navigation: Back button, browser back, return to START */
 function showStart(){scr="start";try{setHash("start")}catch{}document.body.classList.remove("inmain");started=false;skipped=false;$("pre").textContent="";$("con").classList.remove("on","off");document.querySelectorAll(".scr").forEach(x=>x.classList.remove("on"));$("bar").classList.remove("on");applyLook(null);$("plus").style.display="none";$("start").classList.add("on");sfx.open();scrollTo(0,0)}
-function goBack(){if(chatOpen){closeChat();return true}const t=({main:()=>demo?go("/"):cur&&cur.id==="main"?show("holiday"):toHub(),holiday:()=>toHub(),hub:()=>LM!=="0"?showStart():show("budget"),budget:()=>showStart(),auth:()=>showStart(),about:()=>me()?toHub():showStart()})[scr];if(t){t();return true}return false}
+function goBack(){if(chatOpen){closeChat();return true}const t=({main:()=>demo?go("/"):cur&&cur.id==="main"?show("holiday"):toHub(),holiday:()=>toHub(),hub:()=>LM!=="0"?showStart():show("budget"),budget:()=>showStart(),auth:()=>showStart()})[scr];if(t){t();return true}return false}
 $("back").onclick=goBack;$("aback").onclick=goBack;
 try{history.replaceState({a:1},"");history.pushState({b:1},"");addEventListener("popstate",()=>{if(scr!=="start"&&scr!=="con"){goBack();history.pushState({b:1},"")}else history.back()})}catch{}
 
@@ -383,15 +381,16 @@ const authed=()=>!!me()&&!me().isAnonymous;
 async function guestEnter(){const er=$("aerr");er.textContent="Opening guest view...";
  try{await signInAnonymously(auth)}catch(e){er.textContent="Guest mode is not enabled on the server ("+(e.code||"error")+"). Opening the preview instead.";setTimeout(()=>go("/demo"),1200);return}
  er.textContent="";$("start").classList.remove("on");$("con").classList.remove("on");guestMode=true;document.body.classList.add("guest");startData();budget=null;toHub();$("who").textContent="Guest · view only"}
-const ROUTE_OF={start:"/",about:"/about",auth:"/login",hub:"/lists",holiday:"/events",budget:"/budget"};
+const ROUTE_OF={start:"/",auth:"/login",hub:"/lists",holiday:"/events",budget:"/budget"};
 const secT=g=>(g.sec||"").trim();
-const secF=a=>curTab==="*"?a:curTab==="~"?a.filter(g=>!secT(g)):a.filter(g=>secT(g)===curTab);
-const secList=()=>{const m=[];for(const g of gifts){const s=secT(g);if(s&&!m.includes(s))m.push(s)}return m};
+const gHid=()=>guestMode&&cur&&cur.guestHide||[],gvis=g=>!gHid().includes(secT(g)),vg=()=>guestMode?gifts.filter(gvis):gifts;
+const secF=a=>{a=guestMode?a.filter(gvis):a;return curTab==="*"?a:curTab==="~"?a.filter(g=>!secT(g)):a.filter(g=>secT(g)===curTab)};
+const secList=(G=gifts)=>{const m=[];for(const g of G){const s=secT(g);if(s&&!m.includes(s))m.push(s)}return m};
 function fillSecList(){$("seclist").innerHTML=secList().map(s=>'<option value="'+E(s)+'">').join("")}
-function renderTabs(){const el=$("secs"),ss=secList();if(!ss.length&&!canEd()&&curTab==="*"){el.style.display="none";return}
- const all=curTab==="*"||curTab==="~"||ss.includes(curTab)?ss:[...ss,curTab],nO=gifts.filter(g=>!secT(g)).length,
+function renderTabs(){const el=$("secs"),G=vg(),ss=secList(G);if(guestMode&&curTab!=="*"&&curTab!=="~"&&!ss.includes(curTab))curTab="*";if(!ss.length&&!canEd()&&curTab==="*"){el.style.display="none";return}
+ const all=curTab==="*"||curTab==="~"||ss.includes(curTab)?ss:[...ss,curTab],nO=G.filter(g=>!secT(g)).length,
  tab=(k,l,n)=>'<button type="button" data-sec="'+E(k)+'" class="'+(curTab===k?"cur":"")+'">'+E(l)+' <small>'+n+'</small></button>';
- el.style.display="";el.innerHTML=tab("*","All",gifts.length)+all.map(s=>tab(s,s,gifts.filter(g=>secT(g)===s).length)).join("")+(ss.length&&nO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button>':"")}
+ el.style.display="";el.innerHTML=tab("*","All",G.length)+all.map(s=>tab(s,s,G.filter(g=>secT(g)===s).length)).join("")+(ss.length&&nO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button>'+(ss.length?'<button type="button" id="gvbtn">Guest access</button>':""):"")}
 function setSecTab(t){curTab=t;render();setHash("main")}
 function setHash(id){let p=ROUTE_OF[id];if(id!=="main")endDemo();
  if(id==="main"&&cur)p=(cur.id==="demo"?"/demo":"/list/"+cur.id)+(curTab!=="*"?"/"+encodeURIComponent(curTab):"");if(!p)return;
@@ -401,28 +400,40 @@ function setHash(id){let p=ROUTE_OF[id];if(id!=="main")endDemo();
 const DEMO=[["Mechanical keyboard","Hot-swap, quiet switches",320,9,"PC"],["Monitor light bar","For the desk",180,7,"PC"],["Headset","Closed-back, good mic",400,8,"Games"],["Controller","Wireless",230,6,"Games"],["Strategy game","Gift card",120,5,"Games"],["Desk mat","90x40 cm",90,6,"Room"],["LED strip","Warm white, 5 m",70,5,"Room"],["Bean bag","For the reading corner",350,3,"Room"]].map((a,i)=>({id:"d"+i,title:a[0],desc:a[1],price:a[2],need:a[3],sec:a[4],urls:[],ord:i,...(i===4?{reservedBy:"x",reservedByName:"Someone"}:{})}));
 function endDemo(){if(!demo)return;demo=false;document.body.classList.remove("demo");allGifts=[];gifts=[]}
 function openDemo(t){demo=true;document.body.classList.add("demo");cur={id:"demo",title:"Demo wishlist",ownerName:"demo",owner:"demo"};allGifts=DEMO;gifts=DEMO;curTab=t||"*";budget=null;$("ht").textContent="Demo wishlist";$("hsub").textContent="Preview without an account: read-only sample data";show("main");render()}
+function openGv(){const ss=secList(),h=cur.guestHide||[];$("gverr").textContent="";
+ $("gvl").innerHTML=ss.length?ss.map(s=>'<label class="ck"><input type="checkbox" data-gs="'+E(s)+'"'+(h.includes(s)?'':' checked')+'>'+E(s)+'</label>').join(""):'<p style="color:var(--m)">No sections yet.</p>';$("gvis").showModal()}
+async function saveGv(){const hide=[...document.querySelectorAll("#gvl input[data-gs]")].filter(i=>!i.checked).map(i=>i.dataset.gs);$("gvs").disabled=true;$("gverr").textContent="Saving...";
+ try{await setDoc(doc(db,"wishlists",cur.id),{owner:cur.owner||me().uid,ownerName:cur.ownerName,guestHide:hide},{merge:true});cur={...cur,guestHide:hide};$("gvis").close();render()}
+ catch(e){$("gverr").textContent=/permission/i.test(e.code||"")?"Firestore rules block the new field guestHide on wishlists. Allow it in the rules.":"Save failed ("+(e.code||e.message)+")"}
+ $("gvs").disabled=false}
+async function resume(h){await auth.authStateReady();const u=me();
+ if(!u){go(h);return}
+ $("start").classList.remove("on");$("con").classList.remove("on");started=true;
+ addEventListener("pointerdown",()=>{try{bgStart()}catch{}},{once:true});
+ if(u.isAnonymous){guestMode=true;document.body.classList.add("guest");$("who").textContent="Guest · view only"}
+ else $("who").textContent=name()+(isAdmin()?" [ADMIN]":"");
+ startData();budget=null;go(h)}
 function go(p){const [a,b,c]=String(p).replace(/^#?\/*/,"").split("/");
  const leave=()=>{$("start").classList.remove("on");$("con").classList.remove("on")};
  if(a!=="demo")endDemo();
  if(!a){showStart();return}
- if(a==="about"){leave();show("about");return}
  if(a==="demo"){if(me()){go("/lists");return}leave();openDemo(b?decodeURIComponent(b):"");return}
  if(a==="login"){if(authed()){go("/lists");return}leave();show("auth");return}
  if(!me()){pendingR="/"+[a,b,c].filter(Boolean).join("/");leave();show("auth");return}
  if(a==="events")show("holiday");
  else if(a==="budget")show("budget");
- else if(a==="list"&&b){let t=0;const iv=setInterval(()=>{if(getWl(b)){clearInterval(iv);openWl(b);if(c){curTab=decodeURIComponent(c);render();setHash("main")}}else if(++t>30){clearInterval(iv);toHub()}},200)}
+ else if(a==="list"&&b){let t=0;const iv=setInterval(()=>{if(getWl(b)){clearInterval(iv);openWl(b);if(b==="main"){try{const hs=[...document.querySelectorAll("[data-h]")].map(x=>x.dataset.h);hol=hs.includes(localStorage.lastHol)?localStorage.lastHol:(hs.includes("New Year")?"New Year":hs[0])}catch{hol="New Year"}enterMain()}if(c){curTab=decodeURIComponent(c);render();setHash("main")}}else if(++t>30){clearInterval(iv);toHub()}},200)}
  else toHub()}
 setTimeout(()=>{
  document.querySelectorAll("[data-go]").forEach(b=>{b.onclick=e=>{e.preventDefault();go(b.dataset.go)}});
  $("secs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="addsec"){const n=(prompt("Section name (e.g. Games, PC, Room):")||"").trim().slice(0,30);if(!n)return;curTab=n;render();setHash("main");newGift();return}
-  if(b.dataset.sec!==undefined)setSecTab(b.dataset.sec)};
+  if(b.id==="gvbtn"){openGv();return}if(b.dataset.sec!==undefined)setSecTab(b.dataset.sec)};
  $("grid").addEventListener("click",e=>{if((demo||guestMode)&&e.target.closest("button[data-a]")&&e.target.closest("button").dataset.a!=="view"){e.stopImmediatePropagation();alert("View only. Log in or register (login + password, no email) to reserve gifts, chip in and chat.")}},true);
- $("aguest").onclick=guestEnter;$("aguest2").onclick=guestEnter;
+ $("aguest").onclick=guestEnter;document.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.lastHol=b.dataset.h}catch{}}));$("gvs").onclick=saveGv;$("gvx").onclick=()=>$("gvis").close();
  $("out").addEventListener("click",()=>{guestMode=false;document.body.classList.remove("guest")});
  addEventListener("hashchange",()=>{const h=location.hash.replace(/^#/,"");if(h)go(h)});
- const h=location.hash.replace(/^#/,"");if(h&&h!=="/")go(h)},60);
+ const h=location.hash.replace(/^#/,"");if(h&&h!=="/")resume(h)},60);
 
 
 /* intro */
