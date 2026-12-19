@@ -274,7 +274,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 
 <dialog id="fxm"><h3>Effects</h3><p style="color:var(--m);font-size:15px;margin-top:0">Black-and-white modes turn off all effects, animations, music, sound effects and C.A.S.S.I.E. (voice and subtitles). Photos stay in colour.</p>
 <button data-lm="0" style="width:100%">Full effects</button><button data-lm="bw" style="width:100%">Black &amp; white · dark</button><button data-lm="wb" style="width:100%">White &amp; black · light</button><button type="button" id="fxmx" style="width:100%;border-color:var(--rd)">Close</button></dialog>
-<dialog id="gvis"><h3>Guest access</h3><p style="color:var(--m);font-size:15px;margin-top:0">People who continue without an account can only look. Untick a group to hide it from them. A gift that is in a hidden group stays hidden even if it is also in another group. Payment details are always hidden from guests.</p><div id="gvl"></div><div class="err" id="gverr"></div><button type="button" id="gvs">Save</button> <button type="button" id="gvx">Cancel</button></dialog><dialog id="view"><div id="vb"></div><button type="button" id="vx" style="width:100%">Close</button></dialog>
+<dialog id="gvis"><h3>Guest access</h3><p style="color:var(--m);font-size:15px;margin-top:0">People who continue without an account can only look. Untick an item to hide it from them. All hides the All tab, Other hides gifts that are in no group. A gift in a hidden group stays hidden even if it is also in another group. Payment details are always hidden from guests.</p><div id="gvl"></div><div class="err" id="gverr"></div><button type="button" id="gvs">Save</button> <button type="button" id="gvx">Cancel</button></dialog><dialog id="view"><div id="vb"></div><button type="button" id="vx" style="width:100%">Close</button></dialog>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -385,17 +385,20 @@ const ROUTE_OF={start:"/",auth:"/login",hub:"/lists",holiday:"/events",budget:"/
 const lc=s=>String(s).toLowerCase();
 const grpOf=g=>{const a=Array.isArray(g.secs)?g.secs:(g.sec?[g.sec]:[]),o=[];for(const x of a){const s=String(x).trim().replace(/\s+/g," ").slice(0,30);if(s&&!o.some(y=>lc(y)===lc(s)))o.push(s)}return o};
 const hasG=(g,s)=>grpOf(g).some(x=>lc(x)===lc(s));
-const gHid=()=>guestMode&&cur&&cur.guestHide||[],gvis=g=>!grpOf(g).some(s=>gHid().some(h=>lc(h)===lc(s))),vg=()=>guestMode?gifts.filter(gvis):gifts;
-const secF=a=>{a=guestMode?a.filter(gvis):a;return curTab==="*"?a:curTab==="~"?a.filter(g=>!grpOf(g).length):a.filter(g=>hasG(g,curTab))};
+const gHid=()=>guestMode&&cur&&cur.guestHide||[],allHid=()=>gHid().includes("*"),othHid=()=>gHid().includes("~"),gvis=g=>{const gs=grpOf(g);return gs.length?!gs.some(s=>gHid().some(h=>lc(h)===lc(s))):!othHid()},vg=()=>guestMode?gifts.filter(gvis):gifts;
+const secF=a=>{a=guestMode?a.filter(gvis):a;if(guestMode&&curTab==="*"&&allHid())return[];return curTab==="*"?a:curTab==="~"?a.filter(g=>!grpOf(g).length):a.filter(g=>hasG(g,curTab))};
 const secList=(G=gifts)=>{const m=[];for(const g of G)for(const s of grpOf(g))if(!m.some(x=>lc(x)===lc(s)))m.push(s);return m};
 let fG=[];
-function addG(v){for(let s of String(v).split(",")){s=s.trim().replace(/\s+/g," ").slice(0,30);if(!s)continue;const ex=secList().find(x=>lc(x)===lc(s));if(ex)s=ex;if(fG.some(x=>lc(x)===lc(s))||fG.length>=50)continue;fG.push(s)}$("fsec").value="";renderChips()}
+function addG(v){for(let s of String(v).split(",")){s=s.trim().replace(/\s+/g," ").slice(0,30);if(!s||s==="*"||s==="~")continue;const ex=secList().find(x=>lc(x)===lc(s));if(ex)s=ex;if(fG.some(x=>lc(x)===lc(s))||fG.length>=50)continue;fG.push(s)}$("fsec").value="";renderChips()}
 function renderChips(){$("fchips").innerHTML=fG.map((s,i)=>'<button type="button" data-fx="'+i+'">'+E(s)+' ×</button>').join("")}
 function fillSecList(){$("seclist").innerHTML=secList().map(s=>'<option value="'+E(s)+'">').join("")}
-function renderTabs(){const el=$("secs"),G=vg(),ss=secList(G);if(guestMode&&curTab!=="*"&&curTab!=="~"&&!ss.some(x=>lc(x)===lc(curTab)))curTab="*";if(!ss.length&&!canEd()&&curTab==="*"){el.style.display="none";return}
- const all=curTab==="*"||curTab==="~"||ss.some(x=>lc(x)===lc(curTab))?ss:[...ss,curTab],nO=G.filter(g=>!grpOf(g).length).length,
+function renderTabs(){const el=$("secs"),G=vg(),ss=secList(G),gA=guestMode&&allHid();
+ const hasT=t=>ss.some(x=>lc(x)===lc(t)),nO=G.filter(g=>!grpOf(g).length).length,showO=nO&&(ss.length||gA);
+ if(guestMode&&((curTab==="*"&&gA)||(curTab==="~"&&!showO)||(curTab!=="*"&&curTab!=="~"&&!hasT(curTab)))){curTab=gA?(ss[0]||(showO?"~":"*")):"*";try{setHash("main")}catch{}}
+ if((guestMode&&gA&&!ss.length&&!showO)||(!ss.length&&!canEd()&&curTab==="*")){el.style.display="none";return}
+ const all=curTab==="*"||curTab==="~"||hasT(curTab)?ss:[...ss,curTab],
  tab=(k,l,n)=>'<button type="button" data-sec="'+E(k)+'" class="'+(curTab===k?"cur":"")+'">'+E(l)+' <small>'+n+'</small></button>';
- el.style.display="";el.innerHTML=tab("*","All",G.length)+all.map(s=>tab(s,s,G.filter(g=>hasG(g,s)).length)).join("")+(ss.length&&nO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button>'+(ss.length?'<button type="button" id="gvbtn">Guest access</button>':""):"")}
+ el.style.display="";el.innerHTML=(gA?"":tab("*","All",G.length))+all.map(s=>tab(s,s,G.filter(g=>hasG(g,s)).length)).join("")+(showO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button><button type="button" id="gvbtn">Guest access</button>':"")}
 function setSecTab(t){curTab=t;render();setHash("main")}
 function setHash(id){let p=ROUTE_OF[id];if(id!=="main")endDemo();
  if(id==="main"&&cur)p=(cur.id==="demo"?"/demo":"/list/"+cur.id)+(curTab!=="*"?"/"+encodeURIComponent(curTab):"");if(!p)return;
@@ -406,7 +409,8 @@ const DEMO=[["Mechanical keyboard","Hot-swap, quiet switches",320,9,["PC"]],["Mo
 function endDemo(){if(!demo)return;demo=false;document.body.classList.remove("demo");allGifts=[];gifts=[]}
 function openDemo(t){demo=true;document.body.classList.add("demo");cur={id:"demo",title:"Demo wishlist",ownerName:"demo",owner:"demo"};allGifts=DEMO;gifts=DEMO;curTab=t||"*";budget=null;$("ht").textContent="Demo wishlist";$("hsub").textContent="Preview without an account: read-only sample data";show("main");render()}
 function openGv(){const ss=secList(),h=cur.guestHide||[];$("gverr").textContent="";
- $("gvl").innerHTML=ss.length?ss.map(s=>'<label class="ck"><input type="checkbox" data-gs="'+E(s)+'"'+(h.some(x=>lc(x)===lc(s))?'':' checked')+'>'+E(s)+'</label>').join(""):'<p style="color:var(--m)">No sections yet.</p>';$("gvis").showModal()}
+ const it=[["*","All (the All tab)"],["~","Other (gifts without a group)"],...ss.map(s=>[s,s])];
+ $("gvl").innerHTML=it.map(([k,l])=>'<label class="ck"><input type="checkbox" data-gs="'+E(k)+'"'+(h.some(x=>lc(x)===lc(k))?'':' checked')+'>'+E(l)+'</label>').join("");$("gvis").showModal()}
 async function saveGv(){const hide=[...document.querySelectorAll("#gvl input[data-gs]")].filter(i=>!i.checked).map(i=>i.dataset.gs);$("gvs").disabled=true;$("gverr").textContent="Saving...";
  try{await setDoc(doc(db,"wishlists",cur.id),{owner:cur.owner||me().uid,ownerName:cur.ownerName,guestHide:hide},{merge:true});cur={...cur,guestHide:hide};$("gvis").close();render()}
  catch(e){$("gverr").textContent=/permission/i.test(e.code||"")?"Firestore rules block the new field guestHide on wishlists. Allow it in the rules.":"Save failed ("+(e.code||e.message)+")"}
