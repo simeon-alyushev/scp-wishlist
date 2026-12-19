@@ -263,7 +263,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 <input id="pa" type="number" min="1" inputmode="numeric" placeholder="Your amount, zł"><div class="err" id="perr"></div>
 <button id="ps" type="button">Save my amount</button> <button id="pr" type="button">Remove mine</button> <button id="px" type="button">Close</button></dialog>
 <dialog id="gf"><form method="dialog" id="gform"><h3 id="gt">Gift</h3>
-<input id="f1" placeholder="Title" required><textarea id="f2" placeholder="Description" rows="3"></textarea><textarea id="fw" placeholder="Why do I need this? (optional)" rows="3"></textarea><input id="fsec" list="seclist" maxlength="30" placeholder="Section / page (e.g. Games, PC, Room)"><datalist id="seclist"></datalist>
+<input id="f1" placeholder="Title" required><textarea id="f2" placeholder="Description" rows="3"></textarea><textarea id="fw" placeholder="Why do I need this? (optional)" rows="3"></textarea><div id="fchips" class="tools"></div><input id="fsec" list="seclist" maxlength="30" placeholder="Group (Enter to add), e.g. Games, PC, Room"><button type="button" id="fsadd">+ Add group</button><datalist id="seclist"></datalist>
 <input id="f3" type="number" placeholder="Price (zł)" required><input id="f4" type="number" min="0" max="10" placeholder="Need 0-10" required>
 <input id="f5" type="hidden"><div id="lnk"></div>
 <button type="button" id="f8" style="width:100%">Auto-fill price and image from link</button><div class="st" id="f8s"></div>
@@ -274,7 +274,7 @@ html #bar #who{grid-column:1/-1;text-align:center!important;font-size:13px!impor
 
 <dialog id="fxm"><h3>Effects</h3><p style="color:var(--m);font-size:15px;margin-top:0">Black-and-white modes turn off all effects, animations, music, sound effects and C.A.S.S.I.E. (voice and subtitles). Photos stay in colour.</p>
 <button data-lm="0" style="width:100%">Full effects</button><button data-lm="bw" style="width:100%">Black &amp; white · dark</button><button data-lm="wb" style="width:100%">White &amp; black · light</button><button type="button" id="fxmx" style="width:100%;border-color:var(--rd)">Close</button></dialog>
-<dialog id="gvis"><h3>Guest access</h3><p style="color:var(--m);font-size:15px;margin-top:0">People who continue without an account can only look. Untick a section to hide it from them. Payment details are always hidden from guests.</p><div id="gvl"></div><div class="err" id="gverr"></div><button type="button" id="gvs">Save</button> <button type="button" id="gvx">Cancel</button></dialog><dialog id="view"><div id="vb"></div><button type="button" id="vx" style="width:100%">Close</button></dialog>
+<dialog id="gvis"><h3>Guest access</h3><p style="color:var(--m);font-size:15px;margin-top:0">People who continue without an account can only look. Untick a group to hide it from them. A gift that is in a hidden group stays hidden even if it is also in another group. Payment details are always hidden from guests.</p><div id="gvl"></div><div class="err" id="gverr"></div><button type="button" id="gvs">Save</button> <button type="button" id="gvx">Cancel</button></dialog><dialog id="view"><div id="vb"></div><button type="button" id="vx" style="width:100%">Close</button></dialog>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -382,26 +382,31 @@ async function guestEnter(){const er=$("aerr");er.textContent="Opening guest vie
  try{await signInAnonymously(auth)}catch(e){er.textContent="Guest mode is not enabled on the server ("+(e.code||"error")+"). Opening the preview instead.";setTimeout(()=>go("/demo"),1200);return}
  er.textContent="";$("start").classList.remove("on");$("con").classList.remove("on");guestMode=true;document.body.classList.add("guest");startData();budget=null;toHub();$("who").textContent="Guest · view only"}
 const ROUTE_OF={start:"/",auth:"/login",hub:"/lists",holiday:"/events",budget:"/budget"};
-const secT=g=>(g.sec||"").trim();
-const gHid=()=>guestMode&&cur&&cur.guestHide||[],gvis=g=>!gHid().includes(secT(g)),vg=()=>guestMode?gifts.filter(gvis):gifts;
-const secF=a=>{a=guestMode?a.filter(gvis):a;return curTab==="*"?a:curTab==="~"?a.filter(g=>!secT(g)):a.filter(g=>secT(g)===curTab)};
-const secList=(G=gifts)=>{const m=[];for(const g of G){const s=secT(g);if(s&&!m.includes(s))m.push(s)}return m};
+const lc=s=>String(s).toLowerCase();
+const grpOf=g=>{const a=Array.isArray(g.secs)?g.secs:(g.sec?[g.sec]:[]),o=[];for(const x of a){const s=String(x).trim().replace(/\s+/g," ").slice(0,30);if(s&&!o.some(y=>lc(y)===lc(s)))o.push(s)}return o};
+const hasG=(g,s)=>grpOf(g).some(x=>lc(x)===lc(s));
+const gHid=()=>guestMode&&cur&&cur.guestHide||[],gvis=g=>!grpOf(g).some(s=>gHid().some(h=>lc(h)===lc(s))),vg=()=>guestMode?gifts.filter(gvis):gifts;
+const secF=a=>{a=guestMode?a.filter(gvis):a;return curTab==="*"?a:curTab==="~"?a.filter(g=>!grpOf(g).length):a.filter(g=>hasG(g,curTab))};
+const secList=(G=gifts)=>{const m=[];for(const g of G)for(const s of grpOf(g))if(!m.some(x=>lc(x)===lc(s)))m.push(s);return m};
+let fG=[];
+function addG(v){for(let s of String(v).split(",")){s=s.trim().replace(/\s+/g," ").slice(0,30);if(!s)continue;const ex=secList().find(x=>lc(x)===lc(s));if(ex)s=ex;if(fG.some(x=>lc(x)===lc(s))||fG.length>=50)continue;fG.push(s)}$("fsec").value="";renderChips()}
+function renderChips(){$("fchips").innerHTML=fG.map((s,i)=>'<button type="button" data-fx="'+i+'">'+E(s)+' ×</button>').join("")}
 function fillSecList(){$("seclist").innerHTML=secList().map(s=>'<option value="'+E(s)+'">').join("")}
-function renderTabs(){const el=$("secs"),G=vg(),ss=secList(G);if(guestMode&&curTab!=="*"&&curTab!=="~"&&!ss.includes(curTab))curTab="*";if(!ss.length&&!canEd()&&curTab==="*"){el.style.display="none";return}
- const all=curTab==="*"||curTab==="~"||ss.includes(curTab)?ss:[...ss,curTab],nO=G.filter(g=>!secT(g)).length,
+function renderTabs(){const el=$("secs"),G=vg(),ss=secList(G);if(guestMode&&curTab!=="*"&&curTab!=="~"&&!ss.some(x=>lc(x)===lc(curTab)))curTab="*";if(!ss.length&&!canEd()&&curTab==="*"){el.style.display="none";return}
+ const all=curTab==="*"||curTab==="~"||ss.some(x=>lc(x)===lc(curTab))?ss:[...ss,curTab],nO=G.filter(g=>!grpOf(g).length).length,
  tab=(k,l,n)=>'<button type="button" data-sec="'+E(k)+'" class="'+(curTab===k?"cur":"")+'">'+E(l)+' <small>'+n+'</small></button>';
- el.style.display="";el.innerHTML=tab("*","All",G.length)+all.map(s=>tab(s,s,G.filter(g=>secT(g)===s).length)).join("")+(ss.length&&nO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button>'+(ss.length?'<button type="button" id="gvbtn">Guest access</button>':""):"")}
+ el.style.display="";el.innerHTML=tab("*","All",G.length)+all.map(s=>tab(s,s,G.filter(g=>hasG(g,s)).length)).join("")+(ss.length&&nO?tab("~","Other",nO):"")+(canEd()?'<button type="button" id="addsec">+ Section</button>'+(ss.length?'<button type="button" id="gvbtn">Guest access</button>':""):"")}
 function setSecTab(t){curTab=t;render();setHash("main")}
 function setHash(id){let p=ROUTE_OF[id];if(id!=="main")endDemo();
  if(id==="main"&&cur)p=(cur.id==="demo"?"/demo":"/list/"+cur.id)+(curTab!=="*"?"/"+encodeURIComponent(curTab):"");if(!p)return;
  if(location.hash!=="#"+p)history.replaceState(history.state,"","#"+p);
  const a=p.split("/")[1]||"";document.querySelectorAll("#bar [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go.split("/")[1]===(a==="list"?"lists":a)));
  const nl=$("navlogin");if(nl)nl.style.display=authed()?"none":"";const nd=$("navdemo");if(nd)nd.style.display=me()?"none":"";const ou=$("out");if(ou)ou.style.display=me()?"":"none"}
-const DEMO=[["Mechanical keyboard","Hot-swap, quiet switches",320,9,"PC"],["Monitor light bar","For the desk",180,7,"PC"],["Headset","Closed-back, good mic",400,8,"Games"],["Controller","Wireless",230,6,"Games"],["Strategy game","Gift card",120,5,"Games"],["Desk mat","90x40 cm",90,6,"Room"],["LED strip","Warm white, 5 m",70,5,"Room"],["Bean bag","For the reading corner",350,3,"Room"]].map((a,i)=>({id:"d"+i,title:a[0],desc:a[1],price:a[2],need:a[3],sec:a[4],urls:[],ord:i,...(i===4?{reservedBy:"x",reservedByName:"Someone"}:{})}));
+const DEMO=[["Mechanical keyboard","Hot-swap, quiet switches",320,9,["PC"]],["Monitor light bar","For the desk",180,7,["PC","Room"]],["Headset","Closed-back, good mic",400,8,["Games","PC"]],["Controller","Wireless",230,6,["Games"]],["Strategy game","Gift card",120,5,["Games"]],["Desk mat","90x40 cm",90,6,["Room","PC"]],["LED strip","Warm white, 5 m",70,5,["Room"]],["Bean bag","For the reading corner",350,3,["Room"]]].map((a,i)=>({id:"d"+i,title:a[0],desc:a[1],price:a[2],need:a[3],secs:a[4],urls:[],ord:i,...(i===4?{reservedBy:"x",reservedByName:"Someone"}:{})}));
 function endDemo(){if(!demo)return;demo=false;document.body.classList.remove("demo");allGifts=[];gifts=[]}
 function openDemo(t){demo=true;document.body.classList.add("demo");cur={id:"demo",title:"Demo wishlist",ownerName:"demo",owner:"demo"};allGifts=DEMO;gifts=DEMO;curTab=t||"*";budget=null;$("ht").textContent="Demo wishlist";$("hsub").textContent="Preview without an account: read-only sample data";show("main");render()}
 function openGv(){const ss=secList(),h=cur.guestHide||[];$("gverr").textContent="";
- $("gvl").innerHTML=ss.length?ss.map(s=>'<label class="ck"><input type="checkbox" data-gs="'+E(s)+'"'+(h.includes(s)?'':' checked')+'>'+E(s)+'</label>').join(""):'<p style="color:var(--m)">No sections yet.</p>';$("gvis").showModal()}
+ $("gvl").innerHTML=ss.length?ss.map(s=>'<label class="ck"><input type="checkbox" data-gs="'+E(s)+'"'+(h.some(x=>lc(x)===lc(s))?'':' checked')+'>'+E(s)+'</label>').join(""):'<p style="color:var(--m)">No sections yet.</p>';$("gvis").showModal()}
 async function saveGv(){const hide=[...document.querySelectorAll("#gvl input[data-gs]")].filter(i=>!i.checked).map(i=>i.dataset.gs);$("gvs").disabled=true;$("gverr").textContent="Saving...";
  try{await setDoc(doc(db,"wishlists",cur.id),{owner:cur.owner||me().uid,ownerName:cur.ownerName,guestHide:hide},{merge:true});cur={...cur,guestHide:hide};$("gvis").close();render()}
  catch(e){$("gverr").textContent=/permission/i.test(e.code||"")?"Firestore rules block the new field guestHide on wishlists. Allow it in the rules.":"Save failed ("+(e.code||e.message)+")"}
@@ -409,7 +414,7 @@ async function saveGv(){const hide=[...document.querySelectorAll("#gvl input[dat
 async function resume(h){await auth.authStateReady();const u=me();
  if(!u){go(h);return}
  $("start").classList.remove("on");$("con").classList.remove("on");started=true;
- addEventListener("pointerdown",()=>{try{bgStart()}catch{}},{once:true});
+ {const ev=["click","keydown","touchend","pointerup"],kick=()=>{try{bgStart()}catch{}setTimeout(()=>{if(!bg.paused||muted)ev.forEach(t=>removeEventListener(t,kick,true))},400)};ev.forEach(t=>addEventListener(t,kick,true));try{bgStart()}catch{}}
  if(u.isAnonymous){guestMode=true;document.body.classList.add("guest");$("who").textContent="Guest · view only"}
  else $("who").textContent=name()+(isAdmin()?" [ADMIN]":"");
  startData();budget=null;go(h)}
@@ -430,7 +435,7 @@ setTimeout(()=>{
   if(b.id==="addsec"){const n=(prompt("Section name (e.g. Games, PC, Room):")||"").trim().slice(0,30);if(!n)return;curTab=n;render();setHash("main");newGift();return}
   if(b.id==="gvbtn"){openGv();return}if(b.dataset.sec!==undefined)setSecTab(b.dataset.sec)};
  $("grid").addEventListener("click",e=>{if((demo||guestMode)&&e.target.closest("button[data-a]")&&e.target.closest("button").dataset.a!=="view"){e.stopImmediatePropagation();alert("View only. Log in or register (login + password, no email) to reserve gifts, chip in and chat.")}},true);
- $("aguest").onclick=guestEnter;document.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.lastHol=b.dataset.h}catch{}}));$("gvs").onclick=saveGv;$("gvx").onclick=()=>$("gvis").close();
+ $("aguest").onclick=guestEnter;$("fsec").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===","){e.preventDefault();addG($("fsec").value)}});$("fsec").addEventListener("input",()=>{if(/,$/.test($("fsec").value))addG($("fsec").value)});$("fsadd").onclick=()=>addG($("fsec").value);$("fchips").onclick=e=>{const b=e.target.closest("button[data-fx]");if(b){fG.splice(+b.dataset.fx,1);renderChips()}};document.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.lastHol=b.dataset.h}catch{}}));$("gvs").onclick=saveGv;$("gvx").onclick=()=>$("gvis").close();
  $("out").addEventListener("click",()=>{guestMode=false;document.body.classList.remove("guest")});
  addEventListener("hashchange",()=>{const h=location.hash.replace(/^#/,"");if(h)go(h)});
  const h=location.hash.replace(/^#/,"");if(h&&h!=="/")resume(h)},60);
@@ -538,7 +543,7 @@ async function gAct(b){const g=allGifts.find(x=>x.id===b.dataset.id),a=b.dataset
  if(a=="q"){say("discuss_open","System activated.",sfx.open);quote=g.title;quoteId=g.id;$("qt").style.display="block";$("qt").textContent="Re: "+g.title;chatTab="list";openChat("list");$("mt").focus()}
  if(a=="del"&&confirm("Delete?")){$("view").open&&$("view").close();say("gift_deleted","Data destroyed.",sfx.del);dropPool(g);deleteDoc(doc(db,"gifts",g.id))}
  if(a=="ed")editGift(g)}
-function editGift(g){editId=g.id;$("gt").textContent="Edit gift";$("gform").reset();$("f1").value=g.title;$("fsec").value=g.sec||"";fillSecList();$("f2").value=g.desc||"";$("fw").value=g.why||"";$("f3").value=g.price;$("f4").value=g.need;$("f5").value=(g.urls||[]).join(" ");setLinks(g.urls||[]);$("f7").value=/^https?:/.test(g.img||"")?g.img:"";$("f8s").textContent="";ipEdit=g.img||"";ipX=50;ipY=50;{const m=/^(\d{1,3})% (\d{1,3})%$/.exec(g.imgPos||"");if(m){ipX=+m[1];ipY=+m[2]}}imgEd(true);$("gf").showModal()}
+function editGift(g){editId=g.id;$("gt").textContent="Edit gift";$("gform").reset();$("f1").value=g.title;fG=[...grpOf(g)];$("fsec").value="";fillSecList();renderChips();$("f2").value=g.desc||"";$("fw").value=g.why||"";$("f3").value=g.price;$("f4").value=g.need;$("f5").value=(g.urls||[]).join(" ");setLinks(g.urls||[]);$("f7").value=/^https?:/.test(g.img||"")?g.img:"";$("f8s").textContent="";ipEdit=g.img||"";ipX=50;ipY=50;{const m=/^(\d{1,3})% (\d{1,3})%$/.exec(g.imgPos||"");if(m){ipX=+m[1];ipY=+m[2]}}imgEd(true);$("gf").showModal()}
 
 /* chat */
 let seen=null,lastIn=0;const inc=()=>{if(Date.now()-lastIn>8000){lastIn=Date.now();say("msg_received","New announcement activated.",sfx.recv)}else sfx.recv()};
@@ -600,12 +605,12 @@ function ipApply(){$("ip").style.backgroundPosition=ipX+"% "+ipY+"%";const[ox,oy
  const end=()=>{d=null;ip.classList.remove("dr")};ip.addEventListener("pointerup",end);ip.addEventListener("pointercancel",end)}
 $("f6").addEventListener("change",()=>imgEd());$("f7").addEventListener("input",()=>imgEd());
 $("gform").addEventListener("reset",()=>{ipEdit="";ipSrc="";ipFile=null;ipX=50;ipY=50;$("ipw").hidden=true});
-$("gform").onsubmit=async e=>{e.preventDefault();const d={title:$("f1").value,desc:$("f2").value,why:$("fw").value.trim(),price:+$("f3").value,need:Math.min(10,Math.max(0,+$("f4").value)),urls:$("f5").value.split(/\s+/).filter(Boolean)};{const sc=$("fsec").value.trim().slice(0,30),o0=editId?allGifts.find(x=>x.id===editId):null;if(sc||(o0&&o0.sec))d.sec=sc}
+$("gform").onsubmit=async e=>{e.preventDefault();const d={title:$("f1").value,desc:$("f2").value,why:$("fw").value.trim(),price:+$("f3").value,need:Math.min(10,Math.max(0,+$("f4").value)),urls:$("f5").value.split(/\s+/).filter(Boolean)};{addG($("fsec").value);const o0=editId?allGifts.find(x=>x.id===editId):null;if(fG.length||(o0&&grpOf(o0).length)){d.secs=[...fG];if(o0&&o0.sec)d.sec=""}}
  if(d.urls.length>10){$("ferr").textContent="At most 10 shop links (Buy #1 - #10).";return}$("ferr").textContent="";
  const f=$("f6").files[0];if(f)d.img=await shrink(f);else if($("f7").value.trim())d.img=$("f7").value.trim();
  if(!$("ipw").hidden)d.imgPos=Math.round(ipX)+"% "+Math.round(ipY)+"%";
  const old=editId?allGifts.find(x=>x.id===editId):null;if(old&&d.price!==old.price){d.prevPrice=old.price;d.priceAt=Date.now()}
- try{const sv=x=>editId?updGift(editId,x):addDoc(collection(db,"gifts"),{...x,ord:Date.now(),...(cur&&cur.id!=="main"?{wl:cur.id}:{})});try{await sv(d)}catch(e){if(/permission/i.test(e.code||"")&&d.sec){const {sec,...r}=d;await sv(r);alert("Gift saved, but its section was not stored: the Firestore rules block the new field \"sec\". Allow it in the rules.")}else throw e}$("gf").close();say("gift_saved","Data entered.",sfx.ok)}catch{say("error","Warning. System malfunction.",sfx.err);$("ferr").textContent="Save failed (photo too big?)"}};
+ try{const sv=x=>editId?updGift(editId,x):addDoc(collection(db,"gifts"),{...x,ord:Date.now(),...(cur&&cur.id!=="main"?{wl:cur.id}:{})});try{await sv(d)}catch(e){if(/permission/i.test(e.code||"")&&(d.secs||d.sec)){const {sec,secs,...r}=d;await sv(r);alert("Gift saved, but its groups were not stored: the Firestore rules block the new field \"secs\". Allow it in the rules.")}else throw e}$("gf").close();say("gift_saved","Data entered.",sfx.ok)}catch{say("error","Warning. System malfunction.",sfx.err);$("ferr").textContent="Save failed (photo too big?)"}};
 let viewId="";
 function refreshView(){if(!$("view").open)return;const g=allGifts.find(x=>x.id===viewId);g?openView(g,true):$("view").close()}
 function openView(g,quiet){viewId=g.id;const cl=clsOf(g.price),pl=poolInfo(g),pr=isPoolRes(g),res=!!g.reservedBy,mine=g.reservedBy===me()?.uid;
@@ -667,7 +672,7 @@ $("f8").onclick=async()=>{const url=$("f5").value.trim().split(/\s+/)[0],st=$("f
  st.className="st ok";st.textContent=got.length?"Loaded: "+got.join(", "):"Page read, but nothing new to fill in."};
 
 /* ---------- admin (global: every wishlist, pools, people, chat) ---------- */
-function newGift(){editId=null;$("gt").textContent="New gift";$("gform").reset();$("fsec").value=curTab!=="*"&&curTab!=="~"?curTab:"";fillSecList();$("f8s").textContent="";$("gf").showModal()}
+function newGift(){editId=null;$("gt").textContent="New gift";$("gform").reset();fG=curTab!=="*"&&curTab!=="~"?[curTab]:[];$("fsec").value="";fillSecList();renderChips();$("f8s").textContent="";$("gf").showModal()}
 const fmt=t=>{try{return t.toDate().toLocaleString()}catch{return "-"}};
 const money=n=>Math.round(n).toLocaleString("pl-PL")+" zł",sumP=l=>l.reduce((s,g)=>s+(+g.price||0),0);
 const dl=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
